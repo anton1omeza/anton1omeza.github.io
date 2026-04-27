@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣 Bombas de Letras - Juego Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Consolas', monospace;
+            background: #0f172a;
+            color: #f1f5f9;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        #gameCanvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Modal de Inicio */
+        #startModal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 3px solid #22c55e;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.7);
+            text-align: center;
+        }
+
+        .modal-title {
+            color: #22c55e;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.7);
+        }
+
+        .modal-instructions {
+            color: #f1f5f9;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .modal-instructions ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+
+        .modal-instructions li {
+            margin-bottom: 10px;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            color: #0f172a;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.4em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.9);
+        }
+
+        /* HUD del Juego */
+        #gameHUD {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid #22c55e;
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 1.2em;
+        }
+
+        .hud-item {
+            margin: 10px 0;
+        }
+
+        .hud-label {
+            color: #86efac;
+            font-size: 0.9em;
+        }
+
+        .hud-value {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        /* Modal de Pregunta */
+        #questionModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .question-content {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 3px solid #ef4444;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.7);
+        }
+
+        .question-title {
+            color: #ef4444;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .question-text {
+            color: #f1f5f9;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .question-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-option {
+            background: rgba(239, 68, 68, 0.15);
+            border: 2px solid #ef4444;
+            border-radius: 12px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            color: #f1f5f9;
+            text-align: left;
+        }
+
+        .question-option:hover {
+            background: rgba(239, 68, 68, 0.3);
+            transform: translateX(5px);
+            border-color: #f87171;
+        }
+
+        .question-option.correct {
+            background: rgba(34, 197, 94, 0.3);
+            border-color: #22c55e;
+            color: #22c55e;
+        }
+
+        .question-option.incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .question-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .feedback-correct {
+            background: rgba(34, 197, 94, 0.25);
+            border: 2px solid #22c55e;
+            color: #22c55e;
+        }
+
+        .feedback-incorrect {
+            background: rgba(239, 68, 68, 0.25);
+            border: 2px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* Game Over */
+        #gameOverModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gameover-content {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 3px solid #ef4444;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.7);
+            text-align: center;
+        }
+
+        .gameover-title {
+            color: #ef4444;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .gameover-stats {
+            margin: 30px 0;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+
+        .stat-label {
+            color: #86efac;
+        }
+
+        .stat-value {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            color: #0f172a;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(34, 197, 94, 0.7);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.9);
+        }
+
+        /* Línea de explosión */
+        #explosionLine {
+            position: fixed;
+            bottom: 100px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ef4444;
+            box-shadow: 0 0 10px #ef4444;
+            z-index: 50;
+        }
+
+        /* Notificación de Nivel */
+        #levelUpNotification {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+            color: #0f172a;
+            padding: 30px 60px;
+            border-radius: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            z-index: 1500;
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.9);
+            animation: levelUpPulse 0.5s ease;
+        }
+
+        @keyframes levelUpPulse {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .question-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-title {
+                font-size: 2em;
+            }
+            
+            .question-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas del Juego -->
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- Línea de Explosión -->
+    <div id="explosionLine"></div>
+    
+    <!-- Notificación de Nivel -->
+    <div id="levelUpNotification">🎉 ¡NIVEL 2!</div>
+    
+    <!-- HUD del Juego -->
+    <div id="gameHUD">
+        <div class="hud-item">
+            <div class="hud-label">PUNTOS</div>
+            <div class="hud-value" id="scoreDisplay">0</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">VIDAS</div>
+            <div class="hud-value" id="livesDisplay">❤️❤️❤️</div>
+        </div>
+        <div class="hud-item">
+            <div class="hud-label">NIVEL</div>
+            <div class="hud-value" id="levelDisplay">1</div>
+        </div>
+    </div>
+    
+    <!-- Modal de Inicio -->
+    <div id="startModal">
+        <div class="modal-content">
+            <h1 class="modal-title">💣 BOMBAS DE LETRAS</h1>
+            <div class="modal-instructions">
+                <p><strong>¡Instrucciones del Juego!</strong></p>
+                <ul>
+                    <li>🎯 Las bombas con letras caerán desde arriba</li>
+                    <li>⌨️ Presiona la letra correspondiente en tu teclado para destruirlas</li>
+                    <li>💥 Si una bomba llega a la línea roja, ¡explotará!</li>
+                    <li>❓ Al explotar O subir de nivel, deberás responder una pregunta</li>
+                    <li>❤️ Tienes 3 vidas - ¡no las pierdas todas!</li>
+                    <li>📈 Cada 100 puntos subes de nivel (¡más rápido!)</li>
+                </ul>
+                <p style="margin-top: 20px; color: #fbbf24;">¡Demuestra tus conocimientos de tecnología!</p>
+            </div>
+            <button class="btn-start" id="btnStart">▶ COMENZAR JUEGO</button>
+        </div>
+    </div>
+    
+    <!-- Modal de Pregunta -->
+    <div id="questionModal">
+        <div class="question-content">
+            <h2 class="question-title">❓ ¡PREGUNTA!</h2>
+            <p class="question-text" id="questionText">¿Qué es un sistema técnico?</p>
+            <div class="question-options" id="questionOptions"></div>
+            <div class="question-feedback" id="questionFeedback"></div>
+        </div>
+    </div>
+    
+    <!-- Modal de Game Over -->
+    <div id="gameOverModal">
+        <div class="gameover-content">
+            <h2 class="gameover-title">💀 GAME OVER</h2>
+            <div class="gameover-stats">
+                <div class="stat-row">
+                    <span class="stat-label">Puntos Finales:</span>
+                    <span class="stat-value" id="finalScore">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Nivel Alcanzado:</span>
+                    <span class="stat-value" id="finalLevel">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Preguntas Correctas:</span>
+                    <span class="stat-value" id="finalQuestions">0</span>
+                </div>
+            </div>
+            <button class="btn-restart" id="btnRestart">↺ JUGAR DE NUEVO</button>
+        </div>
+    </div>
+    
+    <script src="preguntas.js"></script>
+    <script>
+        // ===== ⚙️ VARIABLES DE VELOCIDAD (AJUSTABLES) ⚙️ =====
+        const INITIAL_SPEED = 2;           // Velocidad inicial de caída de bombas
+        const SPEED_INCREMENT = 0.5;       // Cuánto aumenta la velocidad por nivel
+        const MAX_SPEED = 8;               // Velocidad máxima (no aumenta más después de esto)
+        // =====================================================
+        
+        // ===== VARIABLES DEL JUEGO =====
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startModal = document.getElementById('startModal');
+        const questionModal = document.getElementById('questionModal');
+        const gameOverModal = document.getElementById('gameOverModal');
+        const gameHUD = document.getElementById('gameHUD');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const livesDisplay = document.getElementById('livesDisplay');
+        const levelDisplay = document.getElementById('levelDisplay');
+        const questionText = document.getElementById('questionText');
+        const questionOptions = document.getElementById('questionOptions');
+        const questionFeedback = document.getElementById('questionFeedback');
+        const finalScore = document.getElementById('finalScore');
+        const finalLevel = document.getElementById('finalLevel');
+        const finalQuestions = document.getElementById('finalQuestions');
+        const levelUpNotification = document.getElementById('levelUpNotification');
+        const btnStart = document.getElementById('btnStart');
+        const btnRestart = document.getElementById('btnRestart');
+        
+        // Configurar canvas a pantalla completa
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Estado del juego
+        let gameRunning = false;
+        let gamePaused = false;
+        let score = 0;
+        let lives = 3;
+        let level = 1;
+        let bombs = [];
+        let particles = [];
+        let spawnRate = 2000;
+        let fallSpeed = INITIAL_SPEED;
+        let lastSpawn = 0;
+        let animationFrameId = null;
+        let questionsAnswered = 0;
+        let currentBomb = null;
+        let isLevelUpQuestion = false;
+        
+        // Letras disponibles (sin Ñ para simplificar)
+        const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+        
+        // ===== INICIALIZACIÓN =====
+        btnStart.addEventListener('click', startGame);
+        btnRestart.addEventListener('click', startGame);
+        
+        // Eventos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (!gameRunning || gamePaused) return;
+            
+            const key = e.key.toUpperCase();
+            if (letters.includes(key)) {
+                checkBomb(key);
+            }
+        });
+        
+        // ===== FUNCIONES DEL JUEGO =====
+        function startGame() {
+            // Reiniciar variables
+            score = 0;
+            lives = 3;
+            level = 1;
+            bombs = [];
+            particles = [];
+            spawnRate = 2000;
+            fallSpeed = INITIAL_SPEED;
+            questionsAnswered = 0;
+            gameRunning = true;
+            gamePaused = false;
+            isLevelUpQuestion = false;
+            
+            // Actualizar HUD
+            updateHUD();
+            
+            // Ocultar modales
+            startModal.style.display = 'none';
+            gameOverModal.style.display = 'none';
+            gameHUD.style.display = 'block';
+            
+            // Iniciar bucle
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            gameLoop(0);
+        }
+        
+        function createBomb() {
+            const letter = letters[Math.floor(Math.random() * letters.length)];
+            const x = Math.random() * (canvas.width - 60) + 30;
+            
+            bombs.push({
+                x: x,
+                y: -50,
+                letter: letter,
+                radius: 30,
+                speed: fallSpeed + Math.random() * 0.5
+            });
+        }
+        
+        function updateBombs(timestamp) {
+            // Spawnear nuevas bombas
+            if (timestamp - lastSpawn > spawnRate) {
+                createBomb();
+                lastSpawn = timestamp;
+            }
+            
+            // Actualizar posición de bombas
+            for (let i = bombs.length - 1; i >= 0; i--) {
+                const bomb = bombs[i];
+                bomb.y += bomb.speed;
+                
+                // Verificar si llegó a la línea de explosión
+                if (bomb.y > canvas.height - 100) {
+                    currentBomb = bomb;
+                    bombs.splice(i, 1);
+                    isLevelUpQuestion = false;
+                    showQuestion();
+                    return;
+                }
+            }
+        }
+        
+        function drawBombs() {
+            bombs.forEach(bomb => {
+                // Cuerpo de la bomba
+                ctx.beginPath();
+                ctx.arc(bomb.x, bomb.y, bomb.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#1e293b';
+                ctx.fill();
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Mecha
+                ctx.beginPath();
+                ctx.moveTo(bomb.x, bomb.y - bomb.radius);
+                ctx.quadraticCurveTo(bomb.x + 10, bomb.y - bomb.radius - 15, bomb.x + 15, bomb.y - bomb.radius - 10);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Chispa
+                ctx.beginPath();
+                ctx.arc(bomb.x + 15, bomb.y - bomb.radius - 10, 5, 0, Math.PI * 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.fill();
+                
+                // Letra
+                ctx.fillStyle = '#22c55e';
+                ctx.font = 'bold 24px Courier New';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(bomb.letter, bomb.x, bomb.y);
+            });
+        }
+        
+        function checkBomb(key) {
+            for (let i = bombs.length - 1; i >= 0; i--) {
+                if (bombs[i].letter === key) {
+                    // Destruir bomba
+                    createExplosion(bombs[i].x, bombs[i].y);
+                    bombs.splice(i, 1);
+                    score += 10;
+                    
+                    // Verificar si sube de nivel (cada 100 puntos)
+                    const newLevel = Math.floor(score / 100) + 1;
+                    if (newLevel > level) {
+                        level = newLevel;
+                        increaseSpeed();
+                        showLevelUpNotification();
+                        updateHUD();
+                        
+                        // Pausar y mostrar pregunta de nivel
+                        setTimeout(() => {
+                            isLevelUpQuestion = true;
+                            showQuestion();
+                        }, 1500);
+                        return;
+                    }
+                    
+                    updateHUD();
+                    return;
+                }
+            }
+        }
+        
+        function increaseSpeed() {
+            // Aumentar velocidad con límite máximo
+            fallSpeed = Math.min(fallSpeed + SPEED_INCREMENT, MAX_SPEED);
+            
+            // También aumentar frecuencia de spawn
+            spawnRate = Math.max(800, spawnRate - 200);
+        }
+        
+        function showLevelUpNotification() {
+            levelUpNotification.textContent = `🎉 ¡NIVEL ${level}!`;
+            levelUpNotification.style.display = 'block';
+            
+            setTimeout(() => {
+                levelUpNotification.style.display = 'none';
+            }, 1500);
+        }
+        
+        function createExplosion(x, y) {
+            for (let i = 0; i < 20; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10,
+                    radius: Math.random() * 5 + 2,
+                    color: ['#ef4444', '#fbbf24', '#22c55e'][Math.floor(Math.random() * 3)],
+                    life: 1
+                });
+            }
+        }
+        
+        function updateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2; // Gravedad
+                p.life -= 0.02;
+                
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+        }
+        
+        function drawParticles() {
+            particles.forEach(p => {
+                ctx.globalAlpha = p.life;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+        }
+        
+        function drawExplosionLine() {
+            const lineY = canvas.height - 100;
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 10]);
+            ctx.beginPath();
+            ctx.moveTo(0, lineY);
+            ctx.lineTo(canvas.width, lineY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Texto de advertencia
+            ctx.fillStyle = '#ef4444';
+            ctx.font = 'bold 16px Courier New';
+            ctx.textAlign = 'center';
+            ctx.fillText('⚠️ ZONA DE EXPLOSIÓN', canvas.width / 2, lineY - 10);
+        }
+        
+        function updateHUD() {
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = '❤️'.repeat(lives);
+            levelDisplay.textContent = level;
+        }
+        
+        function showQuestion() {
+            gamePaused = true;
+            
+            // Seleccionar pregunta aleatoria
+            const randomIndex = Math.floor(Math.random() * preguntas.length);
+            const question = preguntas[randomIndex];
+            
+            // Mostrar modal
+            questionText.textContent = question.pregunta;
+            questionOptions.innerHTML = '';
+            
+            question.opciones.forEach((opcion, index) => {
+                const button = document.createElement('div');
+                button.className = 'question-option';
+                button.textContent = opcion.texto;
+                button.onclick = () => checkAnswer(index, question.opciones.findIndex(o => o.correcta));
+                questionOptions.appendChild(button);
+            });
+            
+            questionFeedback.style.display = 'none';
+            questionModal.style.display = 'flex';
+        }
+        
+        function checkAnswer(selectedIndex, correctIndex) {
+            const options = document.querySelectorAll('.question-option');
+            
+            // Deshabilitar opciones
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (selectedIndex === correctIndex) {
+                // Respuesta correcta
+                options[selectedIndex].classList.add('correct');
+                questionFeedback.textContent = isLevelUpQuestion ? 
+                    '✅ ¡Correcto! +30 puntos' : 
+                    '✅ ¡Correcto! +20 puntos';
+                questionFeedback.className = 'question-feedback feedback-correct';
+                questionFeedback.style.display = 'block';
+                
+                const points = isLevelUpQuestion ? 30 : 20;
+                score += points;
+                questionsAnswered++;
+                updateHUD();
+                
+                setTimeout(() => {
+                    questionModal.style.display = 'none';
+                    gamePaused = false;
+                    currentBomb = null;
+                    isLevelUpQuestion = false;
+                }, 1500);
+            } else {
+                // Respuesta incorrecta
+                options[selectedIndex].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+                questionFeedback.textContent = '❌ Incorrecto. Pierdes una vida.';
+                questionFeedback.className = 'question-feedback feedback-incorrect';
+                questionFeedback.style.display = 'block';
+                
+                lives--;
+                updateHUD();
+                
+                if (lives <= 0) {
+                    setTimeout(() => {
+                        questionModal.style.display = 'none';
+                        gameOver();
+                    }, 2000);
+                } else {
+                    setTimeout(() => {
+                        questionModal.style.display = 'none';
+                        gamePaused = false;
+                        currentBomb = null;
+                        isLevelUpQuestion = false;
+                    }, 2000);
+                }
+            }
+        }
+        
+        function gameOver() {
+            gameRunning = false;
+            finalScore.textContent = score;
+            finalLevel.textContent = level;
+            finalQuestions.textContent = questionsAnswered;
+            gameOverModal.style.display = 'flex';
+            gameHUD.style.display = 'none';
+        }
+        
+        function gameLoop(timestamp) {
+            if (!gameRunning || gamePaused) {
+                animationFrameId = requestAnimationFrame(gameLoop);
+                return;
+            }
+            
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Fondo
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Actualizar y dibujar
+            updateBombs(timestamp);
+            drawExplosionLine();
+            drawBombs();
+            updateParticles();
+            drawParticles();
+            
+            // Continuar bucle
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+    </script>
+</body>
+</html>
