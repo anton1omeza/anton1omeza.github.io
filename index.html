@@ -8,90 +8,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#071321;
-  --bg-2:#0a1a2e;
-  --bg-3:#0d2240;
-  --panel:#0f2744;
-  --panel-2:#133258;
-  --border:#1e3a5f;
-  --border-2:#2a4a73;
-  --turquoise:#31D6C6;
-  --turquoise-dim:rgba(49,214,198,.15);
-  --electric:#168BFF;
-  --orange:#FF8B45;
-  --red:#FF4D6D;
-  --white:#F2F5F8;
-  --muted:#8aa0b8;
-  --muted-2:#5a7088;
+  --bg:#071321;--bg-2:#0a1a2e;--bg-3:#0d2240;
+  --panel:#0f2744;--panel-2:#133258;
+  --border:#1e3a5f;--border-2:#2a4a73;
+  --turquoise:#31D6C6;--turquoise-dim:rgba(49,214,198,.15);
+  --electric:#168BFF;--orange:#FF8B45;--red:#FF4D6D;
+  --white:#F2F5F8;--muted:#8aa0b8;--muted-2:#5a7088;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--white);font-family:'Space Grotesk',system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 body{background:
   radial-gradient(ellipse at 20% 10%, rgba(22,139,255,.08), transparent 50%),
   radial-gradient(ellipse at 80% 80%, rgba(49,214,198,.06), transparent 50%),
-  var(--bg);
-  background-attachment:fixed;
-}
+  var(--bg);background-attachment:fixed;}
 .mono{font-family:'JetBrains Mono',monospace}
 .text-muted-c{color:var(--muted)}
 .text-turq{color:var(--turquoise)}
 .text-orange{color:var(--orange)}
 .text-red{color:var(--red)}
 
-/* Header */
-.app-header{
-  background:linear-gradient(180deg,rgba(7,19,33,.95),rgba(7,19,33,.85));
-  border-bottom:1px solid var(--border);
-  padding:1.2rem 1.5rem;
-  position:sticky;top:0;z-index:50;
-  backdrop-filter:blur(10px);
-}
+.app-header{background:linear-gradient(180deg,rgba(7,19,33,.95),rgba(7,19,33,.85));border-bottom:1px solid var(--border);padding:1.2rem 1.5rem;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
 .app-header .brand{display:flex;align-items:center;gap:.8rem}
-.app-header .brand-icon{
-  width:42px;height:42px;border-radius:10px;
-  background:linear-gradient(135deg,var(--turquoise),var(--electric));
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 20px rgba(49,214,198,.3);
-}
+.app-header .brand-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--turquoise),var(--electric));display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(49,214,198,.3)}
 .app-header .brand-icon svg{width:24px;height:24px;stroke:#071321;stroke-width:2.5;fill:none}
 .app-header h1{font-size:clamp(1rem,2.5vw,1.4rem);font-weight:700;letter-spacing:.02em;margin:0;line-height:1.1}
 .app-header .subtitle{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.3em;color:var(--turquoise);text-transform:uppercase;margin-top:.2rem}
 .user-badge{display:flex;align-items:center;gap:.6rem;padding:.4rem .8rem;background:var(--panel);border:1px solid var(--border);border-radius:100px;font-size:.82rem}
 .user-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--turquoise);box-shadow:0 0 8px var(--turquoise)}
 
-/* Tabs */
 .nav-tabs-custom{display:flex;gap:.3rem;border-bottom:1px solid var(--border);padding:0 1rem;overflow-x:auto;background:rgba(7,19,33,.6);position:sticky;top:82px;z-index:40;backdrop-filter:blur(8px)}
-.nav-tabs-custom button{
-  background:transparent;border:none;color:var(--muted);
-  padding:.9rem 1.2rem;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:500;
-  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;
-  transition:all .2s;display:flex;align-items:center;gap:.5rem;
-}
+.nav-tabs-custom button{background:transparent;border:none;color:var(--muted);padding:.9rem 1.2rem;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:500;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:.5rem}
 .nav-tabs-custom button:hover{color:var(--white)}
 .nav-tabs-custom button.active{color:var(--turquoise);border-bottom-color:var(--turquoise)}
 .nav-tabs-custom button svg{width:16px;height:16px}
 
-/* Panels */
 .tab-panel{display:none;padding:1.5rem;animation:fadeIn .4s ease}
 .tab-panel.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-.panel{
-  background:linear-gradient(145deg,var(--panel),var(--bg-2));
-  border:1px solid var(--border);
-  border-radius:14px;padding:1.3rem;
-  position:relative;overflow:hidden;
-}
+.panel{background:linear-gradient(145deg,var(--panel),var(--bg-2));border:1px solid var(--border);border-radius:14px;padding:1.3rem;position:relative;overflow:hidden}
 .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--turquoise),transparent);opacity:.4}
 .panel-title{font-size:1rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
 .panel-title .kicker{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.25em;color:var(--turquoise);text-transform:uppercase}
 
-/* Cards resumen */
-.stat-card{
-  background:linear-gradient(145deg,var(--panel),var(--bg-2));
-  border:1px solid var(--border);border-radius:14px;padding:1.2rem;
-  position:relative;overflow:hidden;transition:transform .25s, border-color .25s;
-}
+.stat-card{background:linear-gradient(145deg,var(--panel),var(--bg-2));border:1px solid var(--border);border-radius:14px;padding:1.2rem;position:relative;overflow:hidden;transition:transform .25s, border-color .25s}
 .stat-card:hover{transform:translateY(-3px);border-color:var(--turquoise)}
 .stat-card .label{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.4rem}
 .stat-card .value{font-size:2rem;font-weight:700;line-height:1;color:var(--white)}
@@ -100,12 +60,7 @@ body{background:
 .stat-card.orange .value{color:var(--orange)}
 .stat-card.electric .value{color:var(--electric)}
 
-/* Contador episodio */
-.panic-counter{
-  background:linear-gradient(135deg,rgba(255,77,109,.08),rgba(255,139,69,.05));
-  border:1px solid rgba(255,77,109,.3);
-  border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;
-}
+.panic-counter{background:linear-gradient(135deg,rgba(255,77,109,.08),rgba(255,139,69,.05));border:1px solid rgba(255,77,109,.3);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden}
 .panic-counter::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,var(--red),var(--orange))}
 .panic-counter .pc-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.25em;color:var(--orange);text-transform:uppercase;margin-bottom:.8rem}
 .panic-counter .pc-title{font-size:1.05rem;font-weight:600;margin-bottom:1rem}
@@ -115,7 +70,6 @@ body{background:
 .pc-unit .lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:.3rem}
 .pc-empty{color:var(--muted);font-size:.9rem;padding:1rem 0;text-align:center}
 
-/* Calendario */
 .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
 .cal-header h3{margin:0;font-size:1.15rem;font-weight:600;text-transform:capitalize}
 .cal-nav{display:flex;gap:.4rem}
@@ -123,28 +77,17 @@ body{background:
 .cal-nav button:hover{background:var(--panel-2);border-color:var(--turquoise)}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal-dow{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;text-align:center;padding:.4rem 0}
-.cal-day{
-  aspect-ratio:1;background:var(--panel);border:1px solid var(--border);border-radius:8px;
-  padding:.35rem;cursor:pointer;position:relative;display:flex;flex-direction:column;
-  transition:all .2s;overflow:hidden;min-height:60px;
-}
+.cal-day{aspect-ratio:1;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:.35rem;cursor:pointer;position:relative;display:flex;flex-direction:column;transition:all .2s;overflow:hidden;min-height:60px}
 .cal-day:hover{border-color:var(--turquoise);transform:scale(1.03)}
 .cal-day.empty{background:transparent;border-color:transparent;cursor:default}
 .cal-day.empty:hover{transform:none}
 .cal-day.today{border-color:var(--turquoise);box-shadow:0 0 0 1px var(--turquoise) inset}
 .cal-day .dow-num{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;color:var(--white);line-height:1}
 .cal-day .color-bar{position:absolute;top:0;left:0;right:0;height:3px;border-radius:8px 8px 0 0}
-.cal-day .emoji-grid{
-  margin-top:auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
-  gap:1px;font-size:clamp(.7rem,2vw,.95rem);line-height:1;align-items:center;justify-items:center;
-}
+.cal-day .emoji-grid{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;font-size:clamp(.75rem,2.2vw,1.05rem);line-height:1;padding:2px}
 .cal-day .emoji-grid span{display:flex;align-items:center;justify-content:center}
 
-/* Lista acontecimientos */
-.event-item{
-  display:flex;gap:.8rem;padding:.8rem;background:var(--panel);border:1px solid var(--border);
-  border-radius:10px;margin-bottom:.5rem;transition:all .2s;
-}
+.event-item{display:flex;gap:.8rem;padding:.8rem;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;transition:all .2s}
 .event-item:hover{border-color:var(--turquoise)}
 .event-item .ev-emoji{font-size:1.4rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--bg-2);border-radius:8px;flex-shrink:0}
 .event-item .ev-body{flex:1;min-width:0}
@@ -152,16 +95,13 @@ body{background:
 .event-item .ev-meta{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.1em}
 .event-item .ev-desc{font-size:.82rem;color:var(--muted);margin-top:.3rem;line-height:1.4}
 
-/* Formularios */
-.form-control,.form-select{
-  background:var(--bg-2);border:1px solid var(--border);color:var(--white);
-  border-radius:8px;padding:.6rem .8rem;font-family:'Space Grotesk',sans-serif;font-size:.9rem;
-}
+.form-control,.form-select{background:var(--bg-2);border:1px solid var(--border);color:var(--white);border-radius:8px;padding:.6rem .8rem;font-family:'Space Grotesk',sans-serif;font-size:.9rem}
 .form-control:focus,.form-select:focus{background:var(--bg-2);border-color:var(--turquoise);color:var(--white);box-shadow:0 0 0 2px rgba(49,214,198,.15)}
 .form-control::placeholder{color:var(--muted-2)}
 .form-label{font-size:.82rem;color:var(--muted);margin-bottom:.3rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
 .btn-turq{background:var(--turquoise);color:var(--bg);border:none;font-weight:600;padding:.6rem 1.2rem;border-radius:8px;transition:all .2s}
 .btn-turq:hover{background:#2bc4b5;color:var(--bg);transform:translateY(-1px)}
+.btn-turq:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn-outline-turq{background:transparent;color:var(--turquoise);border:1px solid var(--turquoise);padding:.5rem 1rem;border-radius:8px;transition:all .2s}
 .btn-outline-turq:hover{background:var(--turquoise-dim);color:var(--turquoise)}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);padding:.5rem 1rem;border-radius:8px;transition:all .2s}
@@ -169,14 +109,12 @@ body{background:
 .btn-danger-soft{background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.3);padding:.4rem .8rem;border-radius:6px;font-size:.8rem;transition:all .2s}
 .btn-danger-soft:hover{background:rgba(255,77,109,.2)}
 
-/* Medicamentos */
 .med-item{display:flex;justify-content:space-between;align-items:center;padding:.8rem;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem}
 .med-item.inactive{opacity:.5}
 .med-item .med-name{font-weight:600;font-size:.95rem}
 .med-item .med-dose{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--turquoise);margin-top:.1rem}
 .med-actions{display:flex;gap:.3rem}
 
-/* Auth */
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
 .auth-card{width:100%;max-width:420px;background:linear-gradient(145deg,var(--panel),var(--bg-2));border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden}
 .auth-card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--turquoise),var(--electric))}
@@ -184,13 +122,11 @@ body{background:
 .auth-card .auth-sub{color:var(--muted);font-size:.88rem;margin-bottom:1.5rem}
 .auth-switch{color:var(--turquoise);cursor:pointer;font-size:.85rem;text-decoration:underline}
 
-/* Modal */
 .modal-content{background:var(--bg-2);border:1px solid var(--border);color:var(--white)}
 .modal-header{border-bottom:1px solid var(--border)}
 .modal-footer{border-top:1px solid var(--border)}
 .btn-close{filter:invert(1) grayscale(1) brightness(2)}
 
-/* Toast */
 .toast-container{position:fixed;top:1rem;right:1rem;z-index:2000}
 .toast-custom{background:var(--panel);border:1px solid var(--border);color:var(--white);border-radius:10px;padding:.8rem 1rem;margin-bottom:.5rem;min-width:260px;max-width:380px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:slideIn .3s ease}
 .toast-custom.success{border-left:3px solid var(--turquoise)}
@@ -198,19 +134,16 @@ body{background:
 .toast-custom.info{border-left:3px solid var(--electric)}
 @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
 
-/* Stats */
 .stat-filter{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
 .stat-filter button{background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:.4rem .8rem;border-radius:6px;font-size:.8rem;cursor:pointer;transition:all .2s}
 .stat-filter button.active{background:var(--turquoise-dim);border-color:var(--turquoise);color:var(--turquoise)}
 .chart-wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem;min-height:260px;position:relative}
 .chart-wrap canvas{max-height:280px}
 
-/* Loading */
 .loading{display:flex;align-items:center;justify-content:center;padding:2rem;color:var(--muted);gap:.6rem}
 .spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--turquoise);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* Responsive */
 @media (max-width:768px){
   .app-header{padding:.8rem 1rem}
   .nav-tabs-custom{padding:0 .5rem;top:70px}
@@ -219,7 +152,7 @@ body{background:
   .pc-grid{grid-template-columns:repeat(4,1fr);gap:.3rem}
   .pc-unit{padding:.5rem .2rem}
   .cal-day{min-height:50px;padding:.25rem}
-  .cal-day .emoji-grid{font-size:.7rem}
+  .cal-day .emoji-grid{font-size:.75rem}
 }
 @media (max-width:480px){
   .user-badge span.uname{display:none}
@@ -267,8 +200,6 @@ body{background:
 
 <!-- ============ APP ============ -->
 <div id="appRoot" style="display:none">
-
-  <!-- Header -->
   <header class="app-header">
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
       <div class="brand">
@@ -288,7 +219,6 @@ body{background:
     </div>
   </header>
 
-  <!-- Tabs -->
   <nav class="nav-tabs-custom" role="tablist">
     <button class="active" data-tab="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -312,11 +242,9 @@ body{background:
     </button>
   </nav>
 
-  <!-- ============ TAB: DASHBOARD ============ -->
+  <!-- DASHBOARD -->
   <section class="tab-panel active" id="tab-dashboard">
     <div class="container-fluid" style="max-width:1400px">
-
-      <!-- Contador episodio de pánico -->
       <div class="panic-counter mb-4" id="panicCounterWrap">
         <div class="pc-label">⚡ SEGUIMIENTO CLÍNICO</div>
         <div class="pc-title">Tiempo desde el último episodio de pánico</div>
@@ -324,8 +252,6 @@ body{background:
           <div class="loading"><div class="spinner"></div> Cargando...</div>
         </div>
       </div>
-
-      <!-- Tarjetas resumen -->
       <div class="row g-3 mb-4">
         <div class="col-md-4">
           <div class="stat-card turq">
@@ -349,8 +275,6 @@ body{background:
           </div>
         </div>
       </div>
-
-      <!-- Acontecimientos recientes -->
       <div class="panel">
         <div class="panel-title">
           <span class="kicker">// RECENTES</span>
@@ -363,7 +287,7 @@ body{background:
     </div>
   </section>
 
-  <!-- ============ TAB: CALENDARIO ============ -->
+  <!-- CALENDARIO -->
   <section class="tab-panel" id="tab-calendario">
     <div class="container-fluid" style="max-width:1200px">
       <div class="panel">
@@ -387,7 +311,7 @@ body{background:
     </div>
   </section>
 
-  <!-- ============ TAB: REGISTRO ============ -->
+  <!-- REGISTRO -->
   <section class="tab-panel" id="tab-registro">
     <div class="container-fluid" style="max-width:900px">
       <div class="panel mb-4">
@@ -414,8 +338,6 @@ body{background:
               <textarea class="form-control" id="evDesc" rows="3" maxlength="1000" placeholder="Detalles del acontecimiento..."></textarea>
             </div>
           </div>
-
-          <!-- Sección medicamento (aparece solo si tipo = Medicamento) -->
           <div id="medSection" class="mt-3 p-3" style="background:var(--bg-2);border:1px dashed var(--border);border-radius:10px;display:none">
             <div class="mono" style="font-size:.72rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.8rem">💊 MEDICAMENTO ASOCIADO</div>
             <div class="row g-3">
@@ -441,15 +363,12 @@ body{background:
               </div>
             </div>
           </div>
-
           <div class="mt-3 d-flex gap-2">
-            <button type="submit" class="btn btn-turq">Guardar acontecimiento</button>
+            <button type="submit" class="btn btn-turq" id="btnSubmitEvento">Guardar acontecimiento</button>
             <button type="button" class="btn btn-ghost" id="btnIrEmocion">+ Añadir medición emocional</button>
           </div>
         </form>
       </div>
-
-      <!-- Registro emocional -->
       <div class="panel">
         <div class="panel-title">
           <span class="kicker">// MEDICIÓN</span>
@@ -489,12 +408,12 @@ body{background:
               <input type="text" class="form-control" id="emObs" maxlength="500">
             </div>
           </div>
-          <button type="submit" class="btn btn-turq mt-3">Guardar medición</button>
+          <button type="submit" class="btn btn-turq mt-3" id="btnSubmitEmocion">Guardar medición</button>
         </form>
       </div>
     </div>
   </section>
-    <!-- ============ TAB: ESTADÍSTICAS ============ -->
+    <!-- ESTADÍSTICAS -->
   <section class="tab-panel" id="tab-stats">
     <div class="container-fluid" style="max-width:1400px">
       <div class="panel mb-3">
@@ -531,7 +450,7 @@ body{background:
       <div class="row g-3">
         <div class="col-lg-8">
           <div class="chart-wrap">
-            <div class="mono" style="font-size:.7rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.5rem">EVOLUCIÓN DE INTENSIDADES</div>
+            <div class="mono" style="font-size:.7rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.5rem">MEDICIONES CRONOLÓGICAS (color = emoción)</div>
             <canvas id="chartIntensidades"></canvas>
           </div>
         </div>
@@ -553,11 +472,17 @@ body{background:
             <canvas id="chartMeds"></canvas>
           </div>
         </div>
+        <div class="col-12">
+          <div class="chart-wrap">
+            <div class="mono" style="font-size:.7rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.5rem">DISTRIBUCIÓN HORARIA · EPISODIOS DE PÁNICO</div>
+            <canvas id="chartHorarioPanico"></canvas>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ TAB: PERFIL ============ -->
+  <!-- PERFIL -->
   <section class="tab-panel" id="tab-perfil">
     <div class="container-fluid" style="max-width:900px">
       <div class="panel mb-3">
@@ -574,10 +499,9 @@ body{background:
             <label class="form-label">Nombre</label>
             <input type="text" class="form-control" id="pfNombre" maxlength="255" required>
           </div>
-          <button type="submit" class="btn btn-turq">Guardar cambios</button>
+          <button type="submit" class="btn btn-turq" id="btnSubmitPerfil">Guardar cambios</button>
         </form>
       </div>
-
       <div class="panel">
         <div class="panel-title">
           <span class="kicker">// MEDICAMENTOS</span>
@@ -609,10 +533,9 @@ body{background:
       </div>
     </div>
   </section>
+</div>
 
-</div><!-- /appRoot -->
-
-<!-- ============ MODAL CONFIRMACIÓN ============ -->
+<!-- MODAL CONFIRMACIÓN -->
 <div class="modal fade" id="confirmModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
@@ -629,10 +552,8 @@ body{background:
   </div>
 </div>
 
-<!-- Toast container -->
 <div class="toast-container" id="toastContainer"></div>
 
-<!-- Librerías -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -640,23 +561,25 @@ body{background:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <script>
-  'use strict';
+'use strict';
 
 /* ========================================================================
    CONFIGURACIÓN SUPABASE
+   Reemplaza estos valores por los de tu proyecto.
+   Usa SIEMPRE la publishable key (anon), NUNCA service_role.
    ======================================================================== */
-// IMPORTANTE: reemplaza estos valores por los de tu proyecto Supabase.
-// Usa SIEMPRE la publishable key (anon), NUNCA service_role.
 const SUPABASE_URL  = 'https://TU_PROYECTO.supabase.co';
 const SUPABASE_ANON = 'TU_ANON_KEY';
 
-if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON.includes('TU_ANON')) {
-  console.warn('Configura SUPABASE_URL y SUPABASE_ANON con los valores de tu proyecto.');
+let sb;
+try {
+  if (!window.supabase) throw new Error('Supabase JS no cargó');
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+    auth: { persistSession: true, autoRefreshToken: true }
+  });
+} catch(e) {
+  console.error('Error inicializando Supabase:', e);
 }
-
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
-  auth: { persistSession: true, autoRefreshToken: true }
-});
 
 /* ========================================================================
    ESTADO GLOBAL
@@ -668,13 +591,15 @@ const State = {
   tiposEvento: [],
   medicamentos: [],
   calYear: new Date().getFullYear(),
-  calMonth: new Date().getMonth(), // 0-11
+  calMonth: new Date().getMonth(),
   statRange: 30,
   statFrom: null,
   statTo: null,
   charts: {},
   panicTimer: null,
   lastPanicAt: null,
+  catalogsLoaded: false,
+  tipoChangeHandler: null,
 };
 
 /* ========================================================================
@@ -683,7 +608,6 @@ const State = {
 function $(sel, ctx=document){ return ctx.querySelector(sel); }
 function $$(sel, ctx=document){ return Array.from(ctx.querySelectorAll(sel)); }
 
-// Formato fecha local YYYY-MM-DD sin desfases UTC
 function formatLocalDate(d){
   const y = d.getFullYear();
   const m = String(d.getMonth()+1).padStart(2,'0');
@@ -705,30 +629,32 @@ function formatLocalDateTimeInput(iso){
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 function parseLocalDateTime(str){
-  // str formato "YYYY-MM-DDTHH:MM" -> Date en zona local
   if(!str) return null;
   const [dp, tp] = str.split('T');
   const [y,m,d] = dp.split('-').map(Number);
   const [h,mi] = (tp||'0:0').split(':').map(Number);
   return new Date(y, m-1, d, h, mi, 0, 0);
 }
-// Sanitizar HTML para evitar inyección
 function esc(s){
   if(s==null) return '';
   return String(s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
-// Rango de N días hacia atrás (inclusive hoy), en zona local
 function rangeDays(n){
   const hoy = new Date(); hoy.setHours(0,0,0,0);
   const desde = new Date(hoy); desde.setDate(hoy.getDate()-(n-1));
   return { desde: formatLocalDate(desde), hasta: formatLocalDate(hoy) };
 }
-function rangeMonth(y, m){ // m 0-11
+function rangeMonth(y, m){
   const desde = new Date(y, m, 1);
-  const hasta = new Date(y, m+1, 0); // último día del mes
+  const hasta = new Date(y, m+1, 0);
   return { desde: formatLocalDate(desde), hasta: formatLocalDate(hasta) };
+}
+function checkSupabase(){
+  if(!sb){ toast('Supabase no está configurado. Revisa SUPABASE_URL y SUPABASE_ANON.', 'error'); return false; }
+  if(SUPABASE_URL.includes('TU_PROYECTO')){ toast('Configura las credenciales de Supabase.', 'error'); return false; }
+  return true;
 }
 
 /* ========================================================================
@@ -759,7 +685,6 @@ function askConfirm(title, body){
     confirmModal.show();
   });
 }
-// Listeners registrados UNA sola vez
 $('#confirmOk').addEventListener('click', () => {
   confirmModal.hide();
   if(_confirmResolver){ _confirmResolver(true); _confirmResolver = null; }
@@ -767,11 +692,11 @@ $('#confirmOk').addEventListener('click', () => {
 confirmModalEl.addEventListener('hidden.bs.modal', () => {
   if(_confirmResolver){ _confirmResolver(false); _confirmResolver = null; }
 });
-
-/* ========================================================================
-   AUTH
+  /* ========================================================================
+   AUTENTICACIÓN
    ======================================================================== */
-let authMode = 'login'; // 'login' | 'register'
+let authMode = 'login';
+let authSubmitting = false;
 
 function setAuthMode(mode){
   authMode = mode;
@@ -794,6 +719,7 @@ function setAuthMode(mode){
 $('#authSwitch').addEventListener('click', () => setAuthMode(authMode==='login'?'register':'login'));
 
 $('#authRecover').addEventListener('click', async () => {
+  if(!checkSupabase()) return;
   const email = $('#authEmail').value.trim();
   if(!email){ $('#authMsg').innerHTML = '<span class="text-red">Ingresa tu correo arriba.</span>'; return; }
   try{
@@ -807,6 +733,11 @@ $('#authRecover').addEventListener('click', async () => {
 
 $('#authForm').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if(authSubmitting) return;
+  if(!checkSupabase()) return;
+  authSubmitting = true;
+  $('#authSubmit').disabled = true;
+
   const email = $('#authEmail').value.trim();
   const pass  = $('#authPass').value;
   const nombre= $('#authName').value.trim();
@@ -832,10 +763,14 @@ $('#authForm').addEventListener('submit', async (e) => {
     }
   }catch(e){
     msg.innerHTML = `<span class="text-red">${esc(e.message)}</span>`;
+  } finally {
+    authSubmitting = false;
+    $('#authSubmit').disabled = false;
   }
 });
 
 $('#btnLogout').addEventListener('click', async () => {
+  if(!checkSupabase()) return;
   const ok = await askConfirm('Cerrar sesión', '¿Deseas cerrar tu sesión actual?');
   if(!ok) return;
   await sb.auth.signOut();
@@ -843,21 +778,21 @@ $('#btnLogout').addEventListener('click', async () => {
 });
 
 /* ========================================================================
-   INICIO DE SESIÓN: cargar datos iniciales
+   SESIÓN Y CATÁLOGOS
    ======================================================================== */
 async function onSession(user){
+  if(!checkSupabase()) return;
   State.user = user;
   $('#authScreen').style.display = 'none';
   $('#appRoot').style.display = 'block';
 
-  // Cargar perfil
   try{
     const { data: perfil, error } = await sb.from('perfiles')
       .select('id,nombre,fecha_creacion')
       .eq('id', user.id)
       .maybeSingle();
     if(error) throw error;
-    State.profile = perfil || { id: user.id, nombre: user.email.split('@')[0] };
+    State.profile = perfil || { id: user.id, nombre: (user.email||'').split('@')[0] };
     $('#userName').textContent = State.profile.nombre || 'Usuario';
     $('#pfEmail').value = user.email || '';
     $('#pfNombre').value = State.profile.nombre || '';
@@ -865,28 +800,23 @@ async function onSession(user){
     toast('Error al cargar perfil: '+e.message, 'error');
   }
 
-  // Cargar catálogos
   await loadCatalogs();
-
-  // Inicializar fechas por defecto
   initDefaultDates();
-
-  // Cargar datos iniciales del dashboard
   loadDashboard();
 }
 
 async function loadCatalogs(){
+  if(State.catalogsLoaded) return;
   try{
     const [emoRes, tipRes] = await Promise.all([
-      sb.from('emociones').select('id,nombre,color_hex').eq('activo', true).order('nombre'),
-      sb.from('tipos_evento').select('id,nombre,icono').eq('activo', true).order('nombre')
+      sb.from('emociones').select('id,nombre,color_hex,descripcion').eq('activo', true).order('nombre'),
+      sb.from('tipos_evento').select('id,nombre,icono,descripcion').eq('activo', true).order('nombre')
     ]);
     if(emoRes.error) throw emoRes.error;
     if(tipRes.error) throw tipRes.error;
     State.emociones = emoRes.data || [];
     State.tiposEvento = tipRes.data || [];
 
-    // Poblar selects
     const selEmo = $('#emEmocion');
     selEmo.innerHTML = '<option value="">— Ninguna —</option>' +
       State.emociones.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('');
@@ -895,9 +825,13 @@ async function loadCatalogs(){
     selTipo.innerHTML = State.tiposEvento.map(t =>
       `<option value="${t.id}">${esc(t.icono)} ${esc(t.nombre)}</option>`).join('');
 
-    // Listener del tipo para mostrar sección medicamento
-    selTipo.addEventListener('change', onTipoChange);
+    // Listener único para cambio de tipo
+    if(State.tipoChangeHandler) selTipo.removeEventListener('change', State.tipoChangeHandler);
+    State.tipoChangeHandler = onTipoChange;
+    selTipo.addEventListener('change', State.tipoChangeHandler);
     onTipoChange();
+
+    State.catalogsLoaded = true;
   }catch(e){
     toast('Error al cargar catálogos: '+e.message, 'error');
   }
@@ -906,7 +840,7 @@ async function loadCatalogs(){
 function onTipoChange(){
   const tipoId = parseInt($('#evTipo').value, 10);
   const tipo = State.tiposEvento.find(t => t.id === tipoId);
-  const isMed = tipo && tipo.nombre.toLowerCase().includes('medicamento');
+  const isMed = tipo && /medicamento/i.test(tipo.nombre);
   $('#medSection').style.display = isMed ? 'block' : 'none';
   if(isMed) loadMedSelect();
 }
@@ -947,6 +881,7 @@ function initDefaultDates(){
    ARRANQUE
    ======================================================================== */
 (async function init(){
+  if(!checkSupabase()) return;
   try{
     const { data: { session } } = await sb.auth.getSession();
     if(session && session.user){
@@ -955,8 +890,6 @@ function initDefaultDates(){
   }catch(e){
     console.warn('Error al obtener sesión:', e);
   }
-
-  // Escuchar cambios de auth
   sb.auth.onAuthStateChange((event, session) => {
     if(event === 'SIGNED_IN' && session && session.user){
       onSession(session.user);
@@ -976,15 +909,14 @@ $$('.nav-tabs-custom button').forEach(btn => {
     btn.classList.add('active');
     $$('.tab-panel').forEach(p => p.classList.remove('active'));
     $('#tab-'+tab).classList.add('active');
-
-    // Cargar datos al cambiar de pestaña
     if(tab==='calendario') loadCalendar();
     else if(tab==='dashboard') loadDashboard();
     else if(tab==='stats') loadStats();
     else if(tab==='perfil') loadMedicamentos();
   });
 });
-  /* ========================================================================
+
+/* ========================================================================
    DASHBOARD
    ======================================================================== */
 async function loadDashboard(){
@@ -996,20 +928,28 @@ async function loadDashboard(){
 async function loadSummaryCards(){
   const r = rangeDays(30);
   try{
-    const [diasRes, evRes, regRes] = await Promise.all([
-      sb.from('dias').select('id', { count:'exact', head:true })
-        .eq('usuario_id', State.user.id)
-        .gte('fecha', r.desde).lte('fecha', r.hasta),
-      sb.from('eventos').select('id', { count:'exact', head:true })
-        .in('dia_id', (await sb.from('dias').select('id')
-          .eq('usuario_id', State.user.id)
-          .gte('fecha', r.desde).lte('fecha', r.hasta)).data.map(d=>d.id).concat(['00000000-0000-0000-0000-000000000000'])),
-      sb.from('registros_emocionales').select('id', { count:'exact', head:true })
-        .in('dia_id', (await sb.from('dias').select('id')
-          .eq('usuario_id', State.user.id)
-          .gte('fecha', r.desde).lte('fecha', r.hasta)).data.map(d=>d.id).concat(['00000000-0000-0000-0000-000000000000']))
+    const { data: dias, error: dErr } = await sb.from('dias')
+      .select('id')
+      .eq('usuario_id', State.user.id)
+      .gte('fecha', r.desde).lte('fecha', r.hasta);
+    if(dErr) throw dErr;
+
+    const diasIds = (dias || []).map(d => d.id);
+    $('#statDias').textContent = diasIds.length;
+
+    if(diasIds.length === 0){
+      $('#statEventos').textContent = '0';
+      $('#statRegistros').textContent = '0';
+      return;
+    }
+
+    const [evRes, regRes] = await Promise.all([
+      sb.from('eventos').select('id', { count:'exact', head:true }).in('dia_id', diasIds),
+      sb.from('registros_emocionales').select('id', { count:'exact', head:true }).in('dia_id', diasIds)
     ]);
-    $('#statDias').textContent = diasRes.count ?? 0;
+    if(evRes.error) throw evRes.error;
+    if(regRes.error) throw regRes.error;
+
     $('#statEventos').textContent = evRes.count ?? 0;
     $('#statRegistros').textContent = regRes.count ?? 0;
   }catch(e){
@@ -1017,6 +957,7 @@ async function loadSummaryCards(){
     $('#statDias').textContent = '—';
     $('#statEventos').textContent = '—';
     $('#statRegistros').textContent = '—';
+    toast('Error al cargar resumen: '+e.message, 'error');
   }
 }
 
@@ -1024,7 +965,6 @@ async function loadRecentEvents(){
   const wrap = $('#recentEvents');
   wrap.innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
   try{
-    // Obtener días recientes (últimos 30)
     const r = rangeDays(30);
     const { data: dias, error: dErr } = await sb.from('dias')
       .select('id')
@@ -1074,14 +1014,14 @@ async function loadPanicCounter(){
   if(State.panicTimer){ clearInterval(State.panicTimer); State.panicTimer = null; }
 
   try{
-    // Buscar tipo "Episodio de pánico"
     const tipoPanico = State.tiposEvento.find(t => /p[aá]nico/i.test(t.nombre));
     if(!tipoPanico){
       body.innerHTML = '<div class="pc-empty">No hay un tipo de acontecimiento "Episodio de pánico" configurado.</div>';
       return;
     }
-    // Obtener días del usuario
-    const { data: dias, error: dErr } = await sb.from('dias').select('id').eq('usuario_id', State.user.id);
+    const { data: dias, error: dErr } = await sb.from('dias')
+      .select('id')
+      .eq('usuario_id', State.user.id);
     if(dErr) throw dErr;
     const diasIds = (dias||[]).map(d=>d.id);
     if(diasIds.length===0){
@@ -1165,31 +1105,30 @@ async function loadCalendar(){
   try{
     const r = rangeMonth(State.calYear, State.calMonth);
 
-    // 1) Días del usuario en el mes
     const { data: dias, error: dErr } = await sb.from('dias')
       .select('id,fecha')
       .eq('usuario_id', State.user.id)
       .gte('fecha', r.desde).lte('fecha', r.hasta);
     if(dErr) throw dErr;
-    const diasMap = {}; // fecha -> dia_id
+    const diasMap = {};
     const diasIds = [];
     (dias||[]).forEach(d => { diasMap[d.fecha] = d.id; diasIds.push(d.id); });
 
-    // 2) Emoción predominante por día (usando RPC)
+    // Emoción predominante por día (RPC en paralelo)
     const emocionPorDia = {};
     if(diasIds.length>0){
       const proms = diasIds.map(id =>
-        sb.rpc('obtener_emocion_predominante', { p_dia_id: id }).then(r => ({ id, data: r.data }))
+        sb.rpc('obtener_emocion_predominante', { p_dia_id: id }).then(r => ({ id, data: r.data, error: r.error }))
       );
       const resArr = await Promise.all(proms);
       resArr.forEach(r => {
-        if(r.data && r.data.length>0){
+        if(!r.error && r.data && r.data.length>0){
           emocionPorDia[r.id] = r.data[0];
         }
       });
     }
 
-    // 3) Eventos del mes con sus tipos (para emojis)
+    // Eventos del mes con sus tipos (ordenados cronológicamente)
     let eventosDelMes = [];
     if(diasIds.length>0){
       const { data: evs, error: eErr } = await sb.from('eventos')
@@ -1201,7 +1140,7 @@ async function loadCalendar(){
     }
 
     // Agrupar eventos por día, limitando a los primeros 4 cronológicos
-    const eventosPorDia = {}; // dia_id -> [{emoji}]
+    const eventosPorDia = {};
     eventosDelMes.forEach(ev => {
       if(!eventosPorDia[ev.dia_id]) eventosPorDia[ev.dia_id] = [];
       if(eventosPorDia[ev.dia_id].length < 4){
@@ -1210,9 +1149,8 @@ async function loadCalendar(){
       }
     });
 
-    // 4) Construir cuadrícula
+    // Construir cuadrícula
     const primerDia = new Date(State.calYear, State.calMonth, 1);
-    // JS: 0=dom. Convertir a índice LUN=0..DOM=6
     let offset = primerDia.getDay() - 1;
     if(offset < 0) offset = 6;
     const diasEnMes = new Date(State.calYear, State.calMonth+1, 0).getDate();
@@ -1229,15 +1167,28 @@ async function loadCalendar(){
       const emocion = diaId ? emocionPorDia[diaId] : null;
       const colorBar = emocion ? `<div class="color-bar" style="background:${esc(emocion.color_hex || '#31D6C6')}"></div>` : '';
       const emojis = diaId ? (eventosPorDia[diaId] || []) : [];
+
+      // Cuadrícula de emojis DINÁMICA (no siempre 2x2 con vacíos)
       let emojiHtml = '';
-      if(emojis.length>0){
-        // Rellenar hasta 4 celdas con los emojis reales (sin relleno ficticio)
-        const cells = [];
-        for(let i=0;i<4;i++){
-          cells.push(emojis[i] ? `<span>${esc(emojis[i])}</span>` : '<span></span>');
+      if(emojis.length > 0){
+        let gridStyle = '';
+        let cells = '';
+        if(emojis.length === 1){
+          gridStyle = 'display:flex;justify-content:center;align-items:center;';
+          cells = `<span>${esc(emojis[0])}</span>`;
+        } else if(emojis.length === 2){
+          gridStyle = 'display:grid;grid-template-columns:1fr 1fr;align-items:center;';
+          cells = emojis.map(e => `<span>${esc(e)}</span>`).join('');
+        } else {
+          // 3 o más: cuadrícula 2x2
+          gridStyle = 'display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;';
+          for(let i=0;i<4;i++){
+            cells += emojis[i] ? `<span>${esc(emojis[i])}</span>` : '<span></span>';
+          }
         }
-        emojiHtml = `<div class="emoji-grid">${cells.join('')}</div>`;
+        emojiHtml = `<div class="emoji-grid" style="${gridStyle}">${cells}</div>`;
       }
+
       html += `
         <div class="cal-day ${isToday?'today':''}" data-fecha="${fechaStr}" data-diaid="${diaId||''}">
           ${colorBar}
@@ -1247,7 +1198,6 @@ async function loadCalendar(){
     }
     grid.innerHTML = html;
 
-    // Listeners de click
     $$('.cal-day:not(.empty)', grid).forEach(el => {
       el.addEventListener('click', () => {
         const fecha = el.dataset.fecha;
@@ -1261,10 +1211,14 @@ async function loadCalendar(){
   /* ========================================================================
    PERFIL
    ======================================================================== */
+let perfilSubmitting = false;
 $('#formPerfil').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if(perfilSubmitting) return;
+  perfilSubmitting = true;
+  $('#btnSubmitPerfil').disabled = true;
   const nombre = $('#pfNombre').value.trim();
-  if(!nombre){ toast('El nombre es obligatorio', 'error'); return; }
+  if(!nombre){ toast('El nombre es obligatorio', 'error'); perfilSubmitting=false; $('#btnSubmitPerfil').disabled=false; return; }
   try{
     const { error } = await sb.from('perfiles')
       .update({ nombre })
@@ -1275,6 +1229,9 @@ $('#formPerfil').addEventListener('submit', async (e) => {
     toast('Perfil actualizado', 'success');
   }catch(e){
     toast('Error: '+e.message, 'error');
+  } finally {
+    perfilSubmitting = false;
+    $('#btnSubmitPerfil').disabled = false;
   }
 });
 
@@ -1299,7 +1256,7 @@ async function loadMedicamentos(){
       <div class="med-item ${m.activo?'':'inactive'}">
         <div>
           <div class="med-name">${esc(m.nombre)} ${m.activo?'':'<span class="mono text-muted-c" style="font-size:.7rem">(desactivado)</span>'}</div>
-          ${m.dosis_referencia ? `<div class="med-dosis">${esc(m.dosis_referencia)}</div>` : ''}
+          ${m.dosis_referencia ? `<div class="med-dose">${esc(m.dosis_referencia)}</div>` : ''}
           ${m.observaciones ? `<div class="text-muted-c" style="font-size:.78rem;margin-top:.2rem">${esc(m.observaciones)}</div>` : ''}
         </div>
         <div class="med-actions">
@@ -1344,13 +1301,17 @@ async function toggleMed(id){
   }
 }
 
+let medSubmitting = false;
 $('#formMed').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if(medSubmitting) return;
+  medSubmitting = true;
+  $('#medSubmitBtn').disabled = true;
   const editId = $('#medEditId').value;
   const nombre = $('#medNombre').value.trim();
   const dosis  = $('#medDosis').value.trim();
   const obs    = $('#medObs').value.trim();
-  if(!nombre){ toast('El nombre es obligatorio', 'error'); return; }
+  if(!nombre){ toast('El nombre es obligatorio', 'error'); medSubmitting=false; $('#medSubmitBtn').disabled=false; return; }
 
   try{
     if(editId){
@@ -1371,7 +1332,6 @@ $('#formMed').addEventListener('submit', async (e) => {
       if(error) throw error;
       toast('Medicamento agregado', 'success');
     }
-    // Reset
     $('#medEditId').value = '';
     $('#medNombre').value = '';
     $('#medDosis').value = '';
@@ -1380,20 +1340,28 @@ $('#formMed').addEventListener('submit', async (e) => {
     loadMedicamentos();
   }catch(e){
     toast('Error: '+e.message, 'error');
+  } finally {
+    medSubmitting = false;
+    $('#medSubmitBtn').disabled = false;
   }
 });
 
 /* ========================================================================
    REGISTRO DE ACONTECIMIENTOS
    ======================================================================== */
+let eventoSubmitting = false;
 $('#formEvento').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if(eventoSubmitting) return;
+  eventoSubmitting = true;
+  $('#btnSubmitEvento').disabled = true;
+
   const tipoId    = parseInt($('#evTipo').value, 10);
   const titulo    = $('#evTitulo').value.trim();
   const desc      = $('#evDesc').value.trim();
-  const fechaStr  = $('#evFecha').value; // "YYYY-MM-DDTHH:MM"
+  const fechaStr  = $('#evFecha').value;
   const fechaHora = parseLocalDateTime(fechaStr);
-  if(!fechaHora){ toast('Fecha y hora inválidas', 'error'); return; }
+  if(!fechaHora){ toast('Fecha y hora inválidas', 'error'); eventoSubmitting=false; $('#btnSubmitEvento').disabled=false; return; }
 
   const tipo = State.tiposEvento.find(t => t.id === tipoId);
   const isMed = tipo && /medicamento/i.test(tipo.nombre);
@@ -1447,13 +1415,15 @@ $('#formEvento').addEventListener('submit', async (e) => {
       toast('Acontecimiento registrado', 'success');
     }
 
-    // Reset formulario
     $('#evTitulo').value = '';
     $('#evDesc').value = '';
     $('#evDosis').value = '';
     $('#evComentarios').value = '';
   }catch(e){
     toast('Error: '+e.message, 'error');
+  } finally {
+    eventoSubmitting = false;
+    $('#btnSubmitEvento').disabled = false;
   }
 });
 
@@ -1465,11 +1435,16 @@ $('#btnIrEmocion').addEventListener('click', () => {
   setTimeout(()=> $('#emFecha').focus(), 300);
 });
 
+let emocionSubmitting = false;
 $('#formEmocion').addEventListener('submit', async (e) => {
   e.preventDefault();
+  if(emocionSubmitting) return;
+  emocionSubmitting = true;
+  $('#btnSubmitEmocion').disabled = true;
+
   const fechaStr = $('#emFecha').value;
   const horaStr  = $('#emHora').value;
-  if(!fechaStr || !horaStr){ toast('Fecha y hora son obligatorias', 'error'); return; }
+  if(!fechaStr || !horaStr){ toast('Fecha y hora son obligatorias', 'error'); emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false; return; }
 
   const cricoso   = $('#emCricoso').value === '' ? null : parseInt($('#emCricoso').value, 10);
   const drogado   = $('#emDrogado').value === '' ? null : parseInt($('#emDrogado').value, 10);
@@ -1477,14 +1452,17 @@ $('#formEmocion').addEventListener('submit', async (e) => {
   const emocionId = $('#emEmocion').value ? parseInt($('#emEmocion').value, 10) : null;
   const obs       = $('#emObs').value.trim();
 
-  // Validación de rangos
   for(const [nom, val] of [['cricoso',cricoso],['drogado',drogado],['emocional',emocional]]){
     if(val !== null && (val < 0 || val > 10)){
-      toast(`Intensidad ${nom} fuera de rango (0-10)`, 'error'); return;
+      toast(`Intensidad ${nom} fuera de rango (0-10)`, 'error');
+      emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false;
+      return;
     }
   }
   if(cricoso===null && drogado===null && emocional===null && emocionId===null){
-    toast('Registra al menos una intensidad o emoción', 'error'); return;
+    toast('Registra al menos una intensidad o emoción', 'error');
+    emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false;
+    return;
   }
 
   const [y,m,d] = fechaStr.split('-').map(Number);
@@ -1511,7 +1489,6 @@ $('#formEmocion').addEventListener('submit', async (e) => {
     if(error) throw error;
 
     toast('Medición registrada', 'success');
-    // Reset solo valores, mantener fecha/hora
     $('#emCricoso').value = '';
     $('#emDrogado').value = '';
     $('#emEmocional').value = '';
@@ -1519,6 +1496,9 @@ $('#formEmocion').addEventListener('submit', async (e) => {
     $('#emObs').value = '';
   }catch(e){
     toast('Error: '+e.message, 'error');
+  } finally {
+    emocionSubmitting = false;
+    $('#btnSubmitEmocion').disabled = false;
   }
 });
   /* ========================================================================
@@ -1558,57 +1538,61 @@ function getStatsRange(){
 
 async function loadStats(){
   const r = getStatsRange();
+  $('#sDias').textContent = '…'; $('#sPanico').textContent = '…';
+  $('#sEventos').textContent = '…'; $('#sReg').textContent = '…';
 
-  // Obtener días del rango
-  const { data: dias, error: dErr } = await sb.from('dias')
-    .select('id,fecha')
-    .eq('usuario_id', State.user.id)
-    .gte('fecha', r.desde).lte('fecha', r.hasta);
-  if(dErr){ toast('Error al cargar estadísticas: '+dErr.message, 'error'); return; }
-  const diasIds = (dias||[]).map(d=>d.id);
+  try{
+    const { data: dias, error: dErr } = await sb.from('dias')
+      .select('id,fecha')
+      .eq('usuario_id', State.user.id)
+      .gte('fecha', r.desde).lte('fecha', r.hasta);
+    if(dErr) throw dErr;
+    const diasIds = (dias||[]).map(d=>d.id);
 
-  // Resumen
-  $('#sDias').textContent = dias.length;
+    $('#sDias').textContent = dias.length;
 
-  if(diasIds.length===0){
-    $('#sPanico').textContent = '0';
-    $('#sEventos').textContent = '0';
-    $('#sReg').textContent = '0';
-    renderEmptyCharts();
-    return;
+    if(diasIds.length===0){
+      $('#sPanico').textContent = '0';
+      $('#sEventos').textContent = '0';
+      $('#sReg').textContent = '0';
+      renderEmptyCharts();
+      return;
+    }
+
+    const [evRes, regRes] = await Promise.all([
+      sb.from('eventos').select('id,fecha_hora,tipo_evento_id,dia_id').in('dia_id', diasIds),
+      sb.from('registros_emocionales').select('id,fecha_hora,intensidad_cricoso,intensidad_drogado,intensidad_emocional,emocion_id').in('dia_id', diasIds).order('fecha_hora', { ascending: true })
+    ]);
+    if(evRes.error) throw evRes.error;
+    if(regRes.error) throw regRes.error;
+
+    const evs = evRes.data || [];
+    const regsArr = regRes.data || [];
+    $('#sEventos').textContent = evs.length;
+    $('#sReg').textContent = regsArr.length;
+
+    const tipoPanico = State.tiposEvento.find(t => /p[aá]nico/i.test(t.nombre));
+    const panicos = tipoPanico ? evs.filter(e => e.tipo_evento_id === tipoPanico.id) : [];
+    $('#sPanico').textContent = panicos.length;
+
+    renderChartIntensidades(regsArr);
+    renderChartEmociones(regsArr);
+    renderChartTipos(evs);
+    await renderChartMeds(evs);
+    renderChartHorarioPanico(panicos);
+  }catch(e){
+    toast('Error al cargar estadísticas: '+e.message, 'error');
+    $('#sDias').textContent = '—'; $('#sPanico').textContent = '—';
+    $('#sEventos').textContent = '—'; $('#sReg').textContent = '—';
   }
-
-  // Eventos
-  const { data: eventos } = await sb.from('eventos')
-    .select('id,fecha_hora,tipo_evento_id,dia_id')
-    .in('dia_id', diasIds);
-  const evs = eventos || [];
-  $('#sEventos').textContent = evs.length;
-
-  const tipoPanico = State.tiposEvento.find(t => /p[aá]nico/i.test(t.nombre));
-  const panicos = tipoPanico ? evs.filter(e => e.tipo_evento_id === tipoPanico.id).length : 0;
-  $('#sPanico').textContent = panicos;
-
-  // Registros emocionales
-  const { data: regs } = await sb.from('registros_emocionales')
-    .select('id,fecha_hora,intensidad_cricoso,intensidad_drogado,intensidad_emocional,emocion_id')
-    .in('dia_id', diasIds)
-    .order('fecha_hora', { ascending: true });
-  const regsArr = regs || [];
-  $('#sReg').textContent = regsArr.length;
-
-  // Gráficas
-  renderChartIntensidades(regsArr);
-  renderChartEmociones(regsArr);
-  renderChartTipos(evs);
-  renderChartMeds(evs, diasIds);
 }
 
 function renderEmptyCharts(){
   renderChartIntensidades([]);
   renderChartEmociones([]);
   renderChartTipos([]);
-  renderChartMeds([], []);
+  renderChartMeds([]);
+  renderChartHorarioPanico([]);
 }
 
 function destroyChart(key){
@@ -1622,41 +1606,115 @@ const chartDefaults = {
     legend: { labels: { color: '#8aa0b8', font: { family: 'Space Grotesk' } } }
   },
   scales: {
-    x: { ticks: { color: '#8aa0b8' }, grid: { color: 'rgba(30,58,95,.4)' } },
+    x: { ticks: { color: '#8aa0b8', maxRotation: 45, minRotation: 0 }, grid: { color: 'rgba(30,58,95,.4)' } },
     y: { ticks: { color: '#8aa0b8' }, grid: { color: 'rgba(30,58,95,.4)' } }
   }
 };
 
+/* Gráfica de mediciones cronológicas individuales, coloreadas por emoción */
 function renderChartIntensidades(regs){
   destroyChart('intensidades');
   const ctx = $('#chartIntensidades').getContext('2d');
-  // Agrupar por día
-  const porDia = {};
-  regs.forEach(r => {
+
+  if(!regs || regs.length === 0){
+    State.charts.intensidades = new Chart(ctx, {
+      type: 'line',
+      data: { labels: ['Sin datos'], datasets: [] },
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, title: { display: true, text: 'Sin mediciones en el periodo', color: '#8aa0b8' } } }
+    });
+    return;
+  }
+
+  const sorted = [...regs].sort((a,b) => new Date(a.fecha_hora) - new Date(b.fecha_hora));
+
+  const labels = sorted.map(r => {
     const d = new Date(r.fecha_hora);
-    const key = formatLocalDate(d);
-    if(!porDia[key]) porDia[key] = { cricoso:[], drogado:[], emocional:[] };
-    if(r.intensidad_cricoso   !== null) porDia[key].cricoso.push(r.intensidad_cricoso);
-    if(r.intensidad_drogado   !== null) porDia[key].drogado.push(r.intensidad_drogado);
-    if(r.intensidad_emocional !== null) porDia[key].emocional.push(r.intensidad_emocional);
+    return `${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   });
-  const labels = Object.keys(porDia).sort();
-  const avg = arr => arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length) : null;
-  const dataC = labels.map(l => avg(porDia[l].cricoso));
-  const dataD = labels.map(l => avg(porDia[l].drogado));
-  const dataE = labels.map(l => avg(porDia[l].emocional));
+
+  // Color por emoción (neutral si no hay)
+  const pointColors = sorted.map(r => {
+    if(r.emocion_id){
+      const emo = State.emociones.find(e => e.id === r.emocion_id);
+      return emo ? emo.color_hex : '#8aa0b8';
+    }
+    return '#8aa0b8';
+  });
+
+  const makeDataset = (key, label, lineColor) => ({
+    label,
+    data: sorted.map(r => r[key]),
+    borderColor: lineColor,
+    backgroundColor: lineColor + '33',
+    pointBackgroundColor: pointColors,
+    pointBorderColor: pointColors,
+    pointRadius: 6,
+    pointHoverRadius: 9,
+    tension: 0.15,
+    spanGaps: false,
+    borderWidth: 1.5,
+    _columnKey: key
+  });
 
   State.charts.intensidades = new Chart(ctx, {
     type: 'line',
     data: {
       labels,
       datasets: [
-        { label: 'Cricoso', data: dataC, borderColor: '#FF8B45', backgroundColor: 'rgba(255,139,69,.15)', tension: .3, spanGaps: true },
-        { label: 'Drogado', data: dataD, borderColor: '#168BFF', backgroundColor: 'rgba(22,139,255,.15)', tension: .3, spanGaps: true },
-        { label: 'Emocional', data: dataE, borderColor: '#31D6C6', backgroundColor: 'rgba(49,214,198,.15)', tension: .3, spanGaps: true }
+        makeDataset('intensidad_cricoso', 'Cricoso', '#FF8B45'),
+        makeDataset('intensidad_drogado', 'Drogado', '#168BFF'),
+        makeDataset('intensidad_emocional', 'Emocional', '#31D6C6')
       ]
     },
-    options: { ...chartDefaults, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, min: 0, max: 10 } } }
+    options: {
+      ...chartDefaults,
+      scales: {
+        ...chartDefaults.scales,
+        y: { ...chartDefaults.scales.y, min: 0, max: 10 }
+      },
+      plugins: {
+        ...chartDefaults.plugins,
+        tooltip: {
+          callbacks: {
+            title: (items) => {
+              if(!items.length) return '';
+              const idx = items[0].dataIndex;
+              return formatLocalDateTime(sorted[idx].fecha_hora);
+            },
+            label: (item) => {
+              const idx = item.dataIndex;
+              const col = item.dataset._columnKey;
+              const val = sorted[idx][col];
+              return `${item.dataset.label}: ${val === null || val === undefined ? 'N/R' : val}`;
+            },
+            afterBody: (items) => {
+              if(!items.length) return [];
+              const idx = items[0].dataIndex;
+              const r = sorted[idx];
+              const emo = r.emocion_id
+                ? (State.emociones.find(e => e.id === r.emocion_id)?.nombre || 'Sin emoción')
+                : 'Sin emoción';
+              return [`Emoción: ${emo}`];
+            }
+          }
+        },
+        legend: {
+          ...chartDefaults.plugins.legend,
+          labels: {
+            ...chartDefaults.plugins.legend.labels,
+            generateLabels: (chart) => {
+              const base = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+              base.push({
+                text: '● Color del punto = emoción registrada',
+                fillStyle: '#8aa0b8',
+                font: { style: 'italic', size: 10 }
+              });
+              return base;
+            }
+          }
+        }
+      }
+    }
   });
 }
 
@@ -1664,12 +1722,10 @@ function renderChartEmociones(regs){
   destroyChart('emociones');
   const ctx = $('#chartEmociones').getContext('2d');
   const counts = {};
-  regs.forEach(r => {
+  (regs||[]).forEach(r => {
     if(r.emocion_id){
       const emo = State.emociones.find(e => e.id === r.emocion_id);
-      if(emo){
-        counts[emo.nombre] = (counts[emo.nombre]||0) + 1;
-      }
+      if(emo) counts[emo.nombre] = (counts[emo.nombre]||0) + 1;
     }
   });
   const labels = Object.keys(counts);
@@ -1694,7 +1750,7 @@ function renderChartTipos(evs){
   const ctx = $('#chartTipos').getContext('2d');
   const counts = {};
   State.tiposEvento.forEach(t => counts[t.nombre] = 0);
-  evs.forEach(e => {
+  (evs||[]).forEach(e => {
     const t = State.tiposEvento.find(x => x.id === e.tipo_evento_id);
     if(t) counts[t.nombre]++;
   });
@@ -1711,31 +1767,82 @@ function renderChartTipos(evs){
   });
 }
 
-async function renderChartMeds(evs, diasIds){
+async function renderChartMeds(evs){
   destroyChart('meds');
   const ctx = $('#chartMeds').getContext('2d');
-  if(diasIds.length===0){
-    State.charts.meds = new Chart(ctx, { type:'bar', data:{labels:[],datasets:[]}, options: chartDefaults });
+  const evsIds = (evs||[]).map(e=>e.id);
+  if(evsIds.length===0){
+    State.charts.meds = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: ['Normal','Variación','Pendiente'], datasets: [{ data: [0,0,0], backgroundColor: ['#31D6C6','#FF8B45','#168BFF'], borderRadius: 6 }] },
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } }
+    });
     return;
   }
-  const { data: tomas } = await sb.from('tomas_medicamentos')
-    .select('estatus,medicamento_id')
-    .in('evento_id', evs.map(e=>e.id));
-  const counts = { normal:0, variacion:0, pendiente:0 };
-  (tomas||[]).forEach(t => { if(counts[t.estatus]!==undefined) counts[t.estatus]++; });
+  try{
+    const { data: tomas, error } = await sb.from('tomas_medicamentos')
+      .select('estatus')
+      .in('evento_id', evsIds);
+    if(error) throw error;
+    const counts = { normal:0, variacion:0, pendiente:0 };
+    (tomas||[]).forEach(t => { if(counts[t.estatus]!==undefined) counts[t.estatus]++; });
 
-  State.charts.meds = new Chart(ctx, {
+    State.charts.meds = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Normal', 'Variación', 'Pendiente'],
+        datasets: [{
+          label: 'Tomas',
+          data: [counts.normal, counts.variacion, counts.pendiente],
+          backgroundColor: ['#31D6C6', '#FF8B45', '#168BFF'],
+          borderRadius: 6
+        }]
+      },
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } }
+    });
+  }catch(e){
+    toast('Error al cargar tomas: '+e.message, 'error');
+  }
+}
+
+/* Distribución horaria de episodios de pánico */
+function renderChartHorarioPanico(panicos){
+  destroyChart('horarioPanico');
+  const ctx = $('#chartHorarioPanico').getContext('2d');
+
+  const horas = Array.from({length: 24}, (_,i) => i);
+  const counts = new Array(24).fill(0);
+  (panicos||[]).forEach(p => {
+    const d = new Date(p.fecha_hora);
+    if(!isNaN(d)) counts[d.getHours()]++;
+  });
+
+  const labels = horas.map(h => `${String(h).padStart(2,'0')}:00`);
+
+  State.charts.horarioPanico = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels: ['Normal', 'Variación', 'Pendiente'],
+      labels,
       datasets: [{
-        label: 'Tomas',
-        data: [counts.normal, counts.variacion, counts.pendiente],
-        backgroundColor: ['#31D6C6', '#FF8B45', '#168BFF'],
-        borderRadius: 6
+        label: 'Episodios',
+        data: counts,
+        backgroundColor: '#FF4D6D',
+        borderRadius: 4
       }]
     },
-    options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } }
+    options: {
+      ...chartDefaults,
+      plugins: {
+        ...chartDefaults.plugins,
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => items.length ? `Hora: ${items[0].label}` : '',
+            label: (item) => `Episodios: ${item.raw}`
+          }
+        }
+      }
+    }
   });
 }
 
@@ -1753,7 +1860,6 @@ $('#btnExportPDF').addEventListener('click', async () => {
     const pdf = new jsPDF('p', 'mm', 'a4');
     const r = getStatsRange();
 
-    // Encabezado
     pdf.setFillColor(7,19,33);
     pdf.rect(0,0,210,30,'F');
     pdf.setTextColor(49,214,198);
@@ -1764,13 +1870,11 @@ $('#btnExportPDF').addEventListener('click', async () => {
     pdf.text('Seguimiento terapéutico', 14, 22);
     pdf.text(`Generado: ${formatLocalDateTime(new Date().toISOString())}`, 140, 22);
 
-    // Usuario y periodo
     pdf.setTextColor(242,245,248);
     pdf.setFontSize(11);
     pdf.text(`Paciente: ${State.profile?.nombre || '—'}`, 14, 42);
     pdf.text(`Periodo: ${r.desde}  a  ${r.hasta}`, 14, 50);
 
-    // Resumen
     pdf.setFontSize(10);
     pdf.setTextColor(49,214,198);
     pdf.text('RESUMEN', 14, 62);
@@ -1784,8 +1888,7 @@ $('#btnExportPDF').addEventListener('click', async () => {
     ];
     resumen.forEach((t,i) => pdf.text(t, 14, 70 + i*6));
 
-    // Capturar gráficas
-    const charts = ['chartIntensidades','chartEmociones','chartTipos','chartMeds'];
+    const charts = ['chartIntensidades','chartEmociones','chartTipos','chartMeds','chartHorarioPanico'];
     let y = 100;
     for(const id of charts){
       const canvas = document.getElementById(id);
