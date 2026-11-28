@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#2563eb">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Día · Electrocardiograma Emocional</title>
@@ -273,7 +270,6 @@ body{
 .btn-reset:hover{background:var(--red-soft);color:var(--red);border-color:var(--red)}
 .slider-hint{font-size:.72rem;color:var(--text-muted);margin:-2px 0 10px 2px}
 
-/* ===== Tarjetas de medicamentos en formulario de evento ===== */
 .med-capture-section{
   background:var(--orange-soft);
   border:1px solid var(--orange);
@@ -340,7 +336,6 @@ body{
 .btn-add-med:hover{background:var(--surface);border-style:solid}
 .btn-add-med:disabled{opacity:.5;cursor:not-allowed}
 
-/* ===== Mini popup de evento en gráfica ===== */
 .event-popup{
   position:absolute;
   background:var(--surface);
@@ -713,7 +708,6 @@ body{
             <textarea class="form-control" id="evDesc" rows="2" maxlength="1000"></textarea>
           </div>
 
-          <!-- Sección dinámica de medicamentos (se muestra cuando el tipo es medicamento) -->
           <div class="med-capture-section" id="medCaptureSection" style="display:none">
             <div class="med-capture-title">💊 Medicamentos incluidos en esta toma</div>
             <div id="medCardsContainer"></div>
@@ -732,7 +726,7 @@ body{
   </div>
 </div>
 
-<!-- Modal agregar medicamento (selector) -->
+<!-- Modal agregar medicamento -->
 <div class="modal fade" id="modalAddMed" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered modal-sm">
     <div class="modal-content">
@@ -782,8 +776,8 @@ body{
 /* ========================================================================
    CONFIGURACIÓN SUPABASE
    ======================================================================== */
-const SUPABASE_URL      = 'https://zwnolhjvzmlwpdnmtdhj.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_djBvQF6rBsDcURvMoWoWvA_Drn15lLW';
+const SUPABASE_URL      = 'https://TU_PROYECTO.supabase.co';
+const SUPABASE_ANON_KEY = 'TU_ANON_KEY';
 
 if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON_KEY.includes('TU_ANON')) {
   console.warn('Configura SUPABASE_URL y SUPABASE_ANON_KEY con los valores de tu proyecto.');
@@ -812,11 +806,10 @@ const State = {
   savingEvento: false,
   medicionDraft: { cricoso: null, drogado: null, emocional: null },
   activePopupEventoId: null,
-  // Estado del formulario de captura de medicamentos
   medCapture: {
-    includedIds: [],    // IDs de medicamentos incluidos actualmente
-    excludedIds: [],    // IDs de medicamentos excluidos (disponibles para re-agregar)
-    drafts: {}          // { [medId]: { dosis, estatus, comentarios } }
+    includedIds: [],
+    excludedIds: [],
+    drafts: {}
   }
 };
 
@@ -1004,7 +997,6 @@ async function init(){
   $('#btnAddMed').addEventListener('click', openAddMedModal);
   $('#btnConfirmAddMed').addEventListener('click', confirmAddMed);
 
-  // Cerrar popup al hacer clic fuera (con excepción del canvas y el popup mismo)
   document.addEventListener('click', (e) => {
     const popup = $('#eventPopup');
     if(popup.style.display === 'none') return;
@@ -1184,19 +1176,16 @@ function onTipoEventoChange(){
   const isMed = tipo && /medicamento/i.test(tipo.descripcion || '');
 
   if(isMed){
-    // Ocultar título y descripción (se usan valores por defecto)
     $('#evTituloWrap').style.display = 'none';
     $('#evDescWrap').style.display = 'none';
     $('#evTitulo').value = 'Toma de dosis';
     $('#evDesc').value = '';
     $('#medCaptureSection').style.display = 'block';
-    // Inicializar captura con todos los medicamentos activos
     resetMedCapture();
   } else {
     $('#evTituloWrap').style.display = 'block';
     $('#evDescWrap').style.display = 'block';
     $('#medCaptureSection').style.display = 'none';
-    // Limpiar estado de captura
     State.medCapture = { includedIds: [], excludedIds: [], drafts: {} };
   }
 }
@@ -1207,13 +1196,12 @@ function esTipoMedicamento(tipoId){
 }
 
 /* ========================================================================
-   CAPTURA DE MEDICAMENTOS (nuevo formulario dinámico)
+   CAPTURA DE MEDICAMENTOS
    ======================================================================== */
 function resetMedCapture(){
   State.medCapture.includedIds = State.medicamentos.map(m => m.id);
   State.medCapture.excludedIds = [];
   State.medCapture.drafts = {};
-  // Precargar dosis de referencia para cada medicamento
   State.medicamentos.forEach(m => {
     State.medCapture.drafts[m.id] = {
       dosis: m.dosis_referencia || '',
@@ -1269,7 +1257,6 @@ function renderMedCards(){
       `;
     }).join('');
 
-    // Listeners de inputs
     $$('.med-dosis', container).forEach(inp => {
       inp.addEventListener('input', () => {
         const id = inp.dataset.medId;
@@ -1299,7 +1286,6 @@ function renderMedCards(){
     });
   }
 
-  // Actualizar estado del botón "Agregar"
   const btnAdd = $('#btnAddMed');
   if(State.medCapture.excludedIds.length === 0){
     btnAdd.disabled = true;
@@ -1339,14 +1325,11 @@ function confirmAddMed(){
   const medId = sel.value;
   if(!medId) return;
 
-  // Remover de excluidos
   const idx = State.medCapture.excludedIds.indexOf(medId);
   if(idx !== -1) State.medCapture.excludedIds.splice(idx, 1);
 
-  // Agregar a incluidos
   State.medCapture.includedIds.push(medId);
 
-  // Restaurar dosis de referencia
   const med = State.medicamentos.find(m => m.id === medId);
   State.medCapture.drafts[medId] = {
     dosis: med?.dosis_referencia || '',
@@ -1458,7 +1441,7 @@ function buildChartConfig(puntos, eventos){
           pointHoverRadius: ctx => ctx.raw?.y != null ? 7 : 0,
           pointBackgroundColor: CHART_COLOR_CRICOSO,
           tension: 0.25,
-          spanGaps: false,
+          spanGaps: true,
           parsing: false,
           _kind: 'cricoso'
         },
@@ -1472,7 +1455,7 @@ function buildChartConfig(puntos, eventos){
           pointHoverRadius: ctx => ctx.raw?.y != null ? 7 : 0,
           pointBackgroundColor: CHART_COLOR_DROGADO,
           tension: 0.25,
-          spanGaps: false,
+          spanGaps: true,
           parsing: false,
           _kind: 'drogado'
         },
@@ -1497,7 +1480,7 @@ function buildChartConfig(puntos, eventos){
           pointBorderColor: '#fff',
           pointBorderWidth: 2,
           tension: 0.25,
-          spanGaps: false,
+          spanGaps: true,
           parsing: false,
           fill: false,
           _kind: 'emocional'
@@ -1562,12 +1545,28 @@ function buildChartConfig(puntos, eventos){
         }
       },
       onClick: (evt, elements, chart) => {
-        // Prevenir que el click se propague al listener global
         if(evt.native) evt.native.stopPropagation();
 
-        // Prioridad 1: elementos (puntos de datos)
-        if(elements && elements.length>0){
-          const el = elements[0];
+        // PRIORIDAD 1: detectar eventos (emojis)
+        const foundEventoId = findEventoAtPixel(chart, evt);
+        if(foundEventoId){
+          const ev = State.eventos.find(e => e.id === foundEventoId);
+          if(ev){
+            showEventPopup(ev, chart, evt);
+            return;
+          }
+        }
+
+        // PRIORIDAD 2: detectar puntos de medición con intersección real
+        const points = chart.getElementsAtEventForMode(
+          evt.native,
+          'nearest',
+          { intersect: true, axis: 'xy' },
+          false
+        );
+
+        if(points && points.length > 0){
+          const el = points[0];
           const ds = chart.data.datasets[el.datasetIndex];
           const point = ds.data[el.index];
           if(point && point.raw && point.raw.y != null){
@@ -1578,16 +1577,9 @@ function buildChartConfig(puntos, eventos){
             return;
           }
         }
-        // Prioridad 2: anotaciones de eventos
-        const foundId = findEventoAtPixel(chart, evt);
-        if(foundId){
-          const ev = State.eventos.find(e => e.id === foundId);
-          if(ev){
-            showEventPopup(ev, chart, evt);
-          }
-        } else {
-          hideEventPopup();
-        }
+
+        // Zona vacía: cerrar popup
+        hideEventPopup();
       }
     },
     plugins: [window['chartjs-plugin-annotation']].filter(Boolean)
@@ -1595,19 +1587,21 @@ function buildChartConfig(puntos, eventos){
 }
 
 /* ========================================================================
-   DETECCIÓN DE EVENTOS EN LA GRÁFICA (mejorada)
+   DETECCIÓN DE EVENTOS EN LA GRÁFICA (corregida con coordenadas lógicas)
    ======================================================================== */
 function findEventoAtPixel(chart, evt){
   const annotations = chart.options.plugins.annotation.annotations;
   if(!annotations) return null;
 
-  const canvas = chart.canvas;
-  const rect = canvas.getBoundingClientRect();
-
-  // Obtener coordenadas del click relativas al canvas
-  let clientX, clientY;
-  if(evt.native){
-    // MouseEvent o TouchEvent nativo
+  // Usar coordenadas lógicas de Chart.js (independientes de devicePixelRatio)
+  let clickX, clickY;
+  if(evt.x !== undefined && evt.y !== undefined){
+    clickX = evt.x;
+    clickY = evt.y;
+  } else if(evt.native){
+    // Fallback: convertir desde coordenadas del cliente
+    const rect = chart.canvas.getBoundingClientRect();
+    let clientX, clientY;
     if(evt.native.touches && evt.native.touches.length > 0){
       clientX = evt.native.touches[0].clientX;
       clientY = evt.native.touches[0].clientY;
@@ -1618,24 +1612,17 @@ function findEventoAtPixel(chart, evt){
       clientX = evt.native.clientX;
       clientY = evt.native.clientY;
     }
+    // Convertir a coordenadas lógicas del chart
+    clickX = (clientX - rect.left) * (chart.width / rect.width);
+    clickY = (clientY - rect.top) * (chart.height / rect.height);
   } else {
-    clientX = evt.x !== undefined ? evt.x + rect.left : (evt.clientX || 0);
-    clientY = evt.y !== undefined ? evt.y + rect.top  : (evt.clientY || 0);
+    return null;
   }
 
-  const relX = clientX - rect.left;
-  const relY = clientY - rect.top;
-
-  // Escala para convertir a píxeles del canvas (considerando devicePixelRatio)
-  const scaleX = canvas.width  / rect.width;
-  const scaleY = canvas.height / rect.height;
-  const px = relX * scaleX;
-  const py = relY * scaleY;
-
   let bestId = null;
-  // Umbral más generoso para móviles (40px en píxeles del canvas)
-  const baseThreshold = 40;
-  let bestDist = baseThreshold * Math.max(scaleX, scaleY);
+  // Umbral en píxeles lógicos (30px) - cómodo pero no interfiere con puntos
+  const threshold = 30;
+  let bestDist = threshold;
 
   for(const key in annotations){
     const a = annotations[key];
@@ -1644,8 +1631,8 @@ function findEventoAtPixel(chart, evt){
     const xPix = chart.scales.x.getPixelForValue(a.xValue);
     const yPix = chart.scales.y.getPixelForValue(a.yValue);
 
-    const dx = px - xPix;
-    const dy = py - yPix;
+    const dx = clickX - xPix;
+    const dy = clickY - yPix;
     const dist = Math.sqrt(dx*dx + dy*dy);
     if(dist < bestDist){
       bestDist = dist;
@@ -1656,7 +1643,7 @@ function findEventoAtPixel(chart, evt){
 }
 
 /* ========================================================================
-   MINI POPUP DE EVENTO EN GRÁFICA (corregido)
+   MINI POPUP DE EVENTO EN GRÁFICA (corregido con coordenadas lógicas)
    ======================================================================== */
 function showEventPopup(ev, chart, evt){
   const popup = $('#eventPopup');
@@ -1680,12 +1667,11 @@ function showEventPopup(ev, chart, evt){
     </button>
   `;
 
-  // Calcular posición del emoji en píxeles del canvas
   const canvas = chart.canvas;
   const rect = canvas.getBoundingClientRect();
   const wrapRect = wrap.getBoundingClientRect();
 
-  // Encontrar la anotación de este evento para obtener su posición Y
+  // Encontrar la anotación del evento para obtener su posición exacta
   const annotations = chart.options.plugins.annotation.annotations;
   let annotationKey = null;
   for(const key in annotations){
@@ -1700,17 +1686,22 @@ function showEventPopup(ev, chart, evt){
     const a = annotations[annotationKey];
     const xPix = chart.scales.x.getPixelForValue(a.xValue);
     const yPix = chart.scales.y.getPixelForValue(a.yValue);
-    // Convertir a coordenadas relativas al wrap
-    const scaleX = rect.width / canvas.width;
-    const scaleY = rect.height / canvas.height;
+    // Convertir píxeles lógicos del chart a píxeles CSS del wrap
+    const scaleX = rect.width / chart.width;
+    const scaleY = rect.height / chart.height;
     anchorX = (rect.left - wrapRect.left) + xPix * scaleX;
     anchorY = (rect.top  - wrapRect.top)  + yPix * scaleY;
   } else {
-    // Fallback: usar coordenadas del click
-    const clientX = evt.native?.clientX ?? (evt.x + rect.left);
-    const clientY = evt.native?.clientY ?? (evt.y + rect.top);
-    anchorX = clientX - wrapRect.left;
-    anchorY = clientY - wrapRect.top;
+    // Fallback: usar coordenadas lógicas del evento
+    if(evt.x !== undefined && evt.y !== undefined){
+      const scaleX = rect.width / chart.width;
+      const scaleY = rect.height / chart.height;
+      anchorX = (rect.left - wrapRect.left) + evt.x * scaleX;
+      anchorY = (rect.top  - wrapRect.top)  + evt.y * scaleY;
+    } else {
+      anchorX = evt.native.clientX - wrapRect.left;
+      anchorY = evt.native.clientY - wrapRect.top;
+    }
   }
 
   // Mostrar temporalmente para medir
@@ -1737,7 +1728,6 @@ function showEventPopup(ev, chart, evt){
 
   State.activePopupEventoId = ev.id;
 
-  // Listener del botón "Ver detalle"
   const btn = $('#epBtnVerDetalle');
   if(btn){
     btn.addEventListener('click', (e) => {
@@ -1748,7 +1738,6 @@ function showEventPopup(ev, chart, evt){
     });
   }
 
-  // Evitar que clicks dentro del popup cierren el popup
   popup.addEventListener('click', (e) => {
     e.stopPropagation();
   });
@@ -1871,7 +1860,7 @@ function openEventoDetail(ev){
     <div class="mono" style="font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:6px">
       ${esc(formatFechaLarga(State.fecha))}
     </div>
-    <div class="d-flex align-items:center;gap:2 mb-2">
+    <div class="d-flex align-items-center gap-2 mb-2">
       <span style="font-size:1.6rem">${esc(icono)}</span>
       <div>
         <div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em">${esc(tipoDesc)}</div>
@@ -2127,7 +2116,7 @@ async function deleteMedicion(id){
 }
 
 /* ========================================================================
-   FORMULARIO: NUEVO / EDITAR EVENTO (con captura múltiple de medicamentos)
+   FORMULARIO: NUEVO / EDITAR EVENTO
    ======================================================================== */
 const modalEvento = new bootstrap.Modal($('#modalNuevoEvento'));
 
@@ -2149,20 +2138,15 @@ function openEventoForm(ev){
     $('#evDesc').value = ev.descripcion || '';
     onTipoEventoChange();
 
-    // Si es medicamento, cargar tomas existentes en el estado de captura
     const isMed = esTipoMedicamento(ev.tipo_evento_id);
     if(isMed){
       const tomasDelEvento = State.tomas.filter(t => t.evento_id === ev.id);
-      // Inicializar con todos los medicamentos
       resetMedCapture();
-      // Excluir los que no tienen toma registrada
       const medIdsConToma = tomasDelEvento.map(t => t.medicamento_id);
-      // Excluir los medicamentos que no están en las tomas
       const aExcluir = State.medicamentos
         .map(m => m.id)
         .filter(id => !medIdsConToma.includes(id));
       aExcluir.forEach(id => removeMedFromCapture(id));
-      // Cargar datos de las tomas existentes
       tomasDelEvento.forEach(t => {
         if(State.medCapture.drafts[t.medicamento_id]){
           State.medCapture.drafts[t.medicamento_id] = {
@@ -2192,7 +2176,6 @@ async function saveEvento(){
 
   const isMed = esTipoMedicamento(tipoId);
 
-  // Si es medicamento, usar título fijo y validar que haya al menos uno incluido
   let tituloFinal = titulo;
   let descFinal = desc;
   if(isMed){
@@ -2236,9 +2219,7 @@ async function saveEvento(){
       eventoId = data.id;
     }
 
-    // Gestionar tomas de medicamentos
     if(isMed){
-      // Obtener tomas existentes para este evento
       const tomasExistentes = State.tomas.filter(t => t.evento_id === eventoId);
       const tomasExistentesMap = {};
       tomasExistentes.forEach(t => { tomasExistentesMap[t.medicamento_id] = t; });
@@ -2246,7 +2227,6 @@ async function saveEvento(){
       const includedIds = State.medCapture.includedIds;
       const erroresTomas = [];
 
-      // Insertar o actualizar cada toma incluida
       for(const medId of includedIds){
         const draft = State.medCapture.drafts[medId] || { dosis:'', estatus:'normal', comentarios:'' };
         const payloadToma = {
@@ -2275,7 +2255,6 @@ async function saveEvento(){
         }
       }
 
-      // Eliminar tomas de medicamentos excluidos
       for(const medId of State.medCapture.excludedIds){
         const existente = tomasExistentesMap[medId];
         if(existente){
@@ -2290,14 +2269,12 @@ async function saveEvento(){
         }
       }
 
-      // Si hubo errores en algunas tomas, informar pero no considerar fracaso total
       if(erroresTomas.length > 0){
         toast('Evento guardado, pero fallaron algunas tomas: ' + erroresTomas.join('; '), 'warn', 7000);
       } else {
         toast(editId ? 'Evento actualizado' : 'Evento registrado', 'ok');
       }
     } else {
-      // Si el evento ya NO es de tipo medicamento, eliminar tomas huérfanas
       const tomasExistentes = State.tomas.filter(t => t.evento_id === eventoId);
       for(const toma of tomasExistentes){
         try{
@@ -2370,27 +2347,6 @@ async function saveNotes(){
     State.savingNotes = false;
     $('#btnSaveNotes').disabled = false;
   }
-}
-</script>
-  <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      const registration = await navigator.serviceWorker.register(
-        './service-worker.js'
-      );
-
-      console.log(
-        'PWA: Service Worker registrado correctamente',
-        registration.scope
-      );
-    } catch (error) {
-      console.error(
-        'PWA: Error al registrar Service Worker:',
-        error
-      );
-    }
-  });
 }
 </script>
 </body>
