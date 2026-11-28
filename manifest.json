@@ -1,24 +1,27 @@
+
 {
-  "id": "./",
+  "id": "/",
   "name": "Mental ECG",
   "short_name": "Mental ECG",
-  "description": "Registro y seguimiento personal de estados emocionales, mediciones y acontecimientos.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Registro y seguimiento emocional",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#101827",
-  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "background_color": "#F8F3E7",
+  "theme_color": "#D4A017",
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
