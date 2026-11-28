@@ -114,6 +114,36 @@ body{
   pointer-events:none;
 }
 
+/* ===== Resumen del día ===== */
+.day-summary{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.summary-item{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.summary-item .s-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.summary-item .s-icon svg{width:18px;height:18px;stroke-width:2.2;fill:none}
+.summary-item.med .s-icon{background:var(--turquoise-soft)}
+.summary-item.med .s-icon svg{stroke:var(--turquoise)}
+.summary-item.evt .s-icon{background:var(--orange-soft)}
+.summary-item.evt .s-icon svg{stroke:var(--orange)}
+.summary-item .s-text{flex:1}
+.summary-item .s-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}
+.summary-item .s-value{font-size:1.3rem;font-weight:700;color:var(--text);line-height:1}
+
 /* ===== Acciones ===== */
 .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .action-btn{
@@ -153,6 +183,16 @@ body{
   border-radius:var(--radius-sm);padding:10px 12px;transition:all .15s;
 }
 .tl-card:hover{border-color:var(--border);box-shadow:var(--shadow-sm)}
+.tl-card.highlight{
+  border-color:var(--turquoise);
+  background:var(--turquoise-soft);
+  box-shadow:0 0 0 3px rgba(43,184,171,.2);
+  animation:highlightPulse 2s ease-out;
+}
+@keyframes highlightPulse{
+  0%{box-shadow:0 0 0 3px rgba(43,184,171,.4)}
+  100%{box-shadow:0 0 0 3px rgba(43,184,171,.2)}
+}
 .tl-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
 .tl-time{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-muted);letter-spacing:.05em}
 .tl-type{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:100px}
@@ -268,6 +308,93 @@ body{
 .auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--text-soft)}
 .auth-gate .gate-card{background:var(--surface);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow-md);max-width:400px}
 
+/* ===== Mini popup de evento en gráfica ===== */
+.event-popup{
+  position:absolute;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-lg);
+  padding:12px;
+  min-width:200px;
+  max-width:260px;
+  z-index:1000;
+  animation:popupIn .2s ease;
+}
+@keyframes popupIn{
+  from{opacity:0;transform:translateY(-5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.event-popup::before{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:6px solid transparent;
+  border-right:6px solid transparent;
+  border-top:6px solid var(--border);
+}
+.event-popup::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:5px solid var(--surface);
+}
+.event-popup .ep-header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.event-popup .ep-icon{
+  font-size:1.4rem;
+  line-height:1;
+}
+.event-popup .ep-info{flex:1;min-width:0}
+.event-popup .ep-type{
+  font-size:.7rem;
+  color:var(--text-muted);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  line-height:1.2;
+}
+.event-popup .ep-time{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--text);
+}
+.event-popup .ep-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  padding:6px 10px;
+  background:var(--turquoise-soft);
+  border:1px solid var(--turquoise);
+  border-radius:6px;
+  color:var(--turquoise);
+  font-size:.8rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .15s;
+}
+.event-popup .ep-btn:hover{
+  background:var(--turquoise);
+  color:#fff;
+}
+.event-popup .ep-btn svg{
+  width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;
+}
+
 @media (max-width:600px){
   .container-main{padding:12px}
   .card-soft{padding:14px}
@@ -275,6 +402,8 @@ body{
   .brand-mini .brand-date{font-size:.95rem}
   .intensity-row{grid-template-columns: 1fr 36px 32px;gap:8px}
   .intensity-row .lbl{grid-column:1/-1;margin-bottom:2px}
+  .day-summary{grid-template-columns:1fr}
+  .event-popup{min-width:180px;max-width:220px}
 }
 </style>
 </head>
@@ -324,14 +453,36 @@ body{
         <span class="kicker">// ELECTROCARDIOGRAMA</span>
         Mediciones del día
       </div>
-      <div class="chart-wrap">
+      <div class="chart-wrap" id="chartWrap">
         <canvas id="mainChart"></canvas>
         <div class="chart-empty" id="chartEmpty" style="display:none">Sin mediciones registradas en este día</div>
+        <!-- Mini popup de evento -->
+        <div class="event-popup" id="eventPopup" style="display:none"></div>
       </div>
       <div class="chart-legend">
         <div class="leg"><span class="dot" style="background:var(--orange)"></span>Cricoso</div>
         <div class="leg"><span class="dot" style="background:var(--electric)"></span>Drogado</div>
-        <div class="leg"><span class="dot" style="background:var(--turquoise)"></span>Emocional (color según emoción)</div>
+        <div class="leg"><span class="dot" style="background:linear-gradient(135deg,var(--turquoise),var(--orange))"></span>Emoción (color dinámico)</div>
+      </div>
+      <div class="day-summary">
+        <div class="summary-item med">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="s-text">
+            <div class="s-label">Mediciones</div>
+            <div class="s-value" id="summaryMediciones">0</div>
+          </div>
+        </div>
+        <div class="summary-item evt">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14 2 9.5h7.5z"/></svg>
+          </div>
+          <div class="s-text">
+            <div class="s-label">Eventos</div>
+            <div class="s-value" id="summaryEventos">0</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -566,8 +717,8 @@ body{
    de tu proyecto Supabase (los mismos que usas en index.html).
    Usa SIEMPRE la publishable key (anon), NUNCA service_role.
    ======================================================================== */
-const SUPABASE_URL      = 'https://zwnolhjvzmlwpdnmtdhj.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_djBvQF6rBsDcURvMoWoWvA_Drn15lLW';
+const SUPABASE_URL      = 'https://TU_PROYECTO.supabase.co';
+const SUPABASE_ANON_KEY = 'TU_ANON_KEY';
 
 if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON_KEY.includes('TU_ANON')) {
   console.warn('Configura SUPABASE_URL y SUPABASE_ANON_KEY con los valores de tu proyecto.');
@@ -594,8 +745,9 @@ const State = {
   savingNotes: false,
   savingMedicion: false,
   savingEvento: false,
-  // Estado independiente de los sliders (null = sin valor registrado)
-  medicionDraft: { cricoso: null, drogado: null, emocional: null }
+  medicionDraft: { cricoso: null, drogado: null, emocional: null },
+  // Popup de evento activo
+  activePopupEventoId: null
 };
 
 /* ========================================================================
@@ -756,6 +908,7 @@ async function init(){
 
   renderChart();
   renderHistorial();
+  updateDaySummary();
 
   $('#btnPrevDay').addEventListener('click', () => navigateDay(-1));
   $('#btnNextDay').addEventListener('click', () => navigateDay(1));
@@ -765,7 +918,6 @@ async function init(){
   $('#btnSaveMedicion').addEventListener('click', saveMedicion);
   $('#btnSaveEvento').addEventListener('click', saveEvento);
 
-  // Sliders: input actualiza el draft, botones × resetean
   setupIntensitySlider('medCricoso',   'medCricosoVal',   'cricoso',   'rowCricoso');
   setupIntensitySlider('medDrogado',   'medDrogadoVal',   'drogado',   'rowDrogado');
   setupIntensitySlider('medEmocional', 'medEmocionalVal', 'emocional', 'rowEmocional');
@@ -782,6 +934,20 @@ async function init(){
   });
 
   $('#evTipo').addEventListener('change', onTipoEventoChange);
+
+  // Cerrar popup al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    const popup = $('#eventPopup');
+    if(popup.style.display === 'none') return;
+    if(popup.contains(e.target)) return;
+    // Si el clic fue sobre el canvas, el handler de la gráfica se encargará
+    const canvas = $('#mainChart');
+    if(canvas && canvas.contains(e.target)) return;
+    hideEventPopup();
+  });
+
+  // Cerrar popup al hacer scroll
+  window.addEventListener('scroll', hideEventPopup, { passive: true });
 
   sb.auth.onAuthStateChange((event) => {
     if(event === 'SIGNED_OUT') location.href = 'index.html';
@@ -905,16 +1071,23 @@ async function loadRegistrosYEventos(){
 }
 
 /* ========================================================================
-   SLIDERS DE INTENSIDAD (con estado independiente para null)
+   RESUMEN DEL DÍA
+   ======================================================================== */
+function updateDaySummary(){
+  $('#summaryMediciones').textContent = State.registros.length;
+  $('#summaryEventos').textContent = State.eventos.length;
+}
+
+/* ========================================================================
+   SLIDERS DE INTENSIDAD
    ======================================================================== */
 function setupIntensitySlider(sliderId, valId, key, rowId){
   const slider = $('#'+sliderId);
   const valEl  = $('#'+valId);
   const row    = $('#'+rowId);
 
-  // Estado inicial: sin valor
   State.medicionDraft[key] = null;
-  slider.value = 5; // valor neutro visual
+  slider.value = 5;
   valEl.textContent = '—';
   row.classList.add('is-empty');
   row.classList.remove('active');
@@ -950,7 +1123,7 @@ function setSliderValue(sliderId, valId, rowId, key, val){
 }
 
 function getSliderValue(key){
-  return State.medicionDraft[key]; // null o 0-10
+  return State.medicionDraft[key];
 }
 
 /* ========================================================================
@@ -996,6 +1169,7 @@ function renderChart(){
   const emptyEl = $('#chartEmpty');
 
   if(State.chart){ State.chart.destroy(); State.chart = null; }
+  hideEventPopup();
 
   const regs = State.registros || [];
 
@@ -1006,13 +1180,11 @@ function renderChart(){
   }
   emptyEl.style.display = 'none';
 
-  // Conservar TODOS los puntos con su posición temporal.
-  // Los valores null se mantienen como null para interrumpir las líneas.
   const puntos = regs.map(r => ({
     x: horaToMinutes(r.fecha_hora),
-    yCricoso:   r.intensidad_cricoso,   // null o 0-10
-    yDrogado:   r.intensidad_drogado,   // null o 0-10
-    yEmocional: r.intensidad_emocional, // null o 0-10
+    yCricoso:   r.intensidad_cricoso,
+    yDrogado:   r.intensidad_drogado,
+    yEmocional: r.intensidad_emocional,
     emocionId:  r.emocion_id,
     raw: r
   })).filter(p => p.x !== null);
@@ -1023,21 +1195,18 @@ function renderChart(){
 }
 
 function buildChartConfig(puntos, eventos){
-  // Conservar todos los puntos; los valores null interrumpen la línea (spanGaps:false)
   const dataCricoso = puntos.map(p => ({ x: p.x, y: p.yCricoso, raw: p.raw }));
   const dataDrogado = puntos.map(p => ({ x: p.x, y: p.yDrogado, raw: p.raw }));
   const dataEmocional = puntos.map(p => ({
     x: p.x, y: p.yEmocional, emocionId: p.emocionId, raw: p.raw
   }));
 
-  // Anotaciones de eventos (iconos sobre la línea temporal)
   const annotations = {};
   (eventos || []).forEach((ev, idx) => {
     const mins = horaToMinutes(ev.fecha_hora);
     if(mins === null) return;
     const tipo = State.tiposEvento.find(t => t.id === ev.tipo_evento_id);
     const icono = tipo ? (tipo.icono || '📌') : '📌';
-    // Alternar posición vertical para evitar encimado
     const yVal = 9.4 - (idx % 3) * 0.7;
     annotations['ev'+idx] = {
       type: 'label',
@@ -1134,7 +1303,13 @@ function buildChartConfig(puntos, eventos){
             label: it => {
               if(it.parsed.y == null) return null;
               const kind = it.dataset._kind;
-              const label = kind==='cricoso' ? 'Cricoso' : kind==='drogado' ? 'Drogado' : 'Emocional';
+              if(kind === 'emocional'){
+                const emoId = it.raw?.emocionId;
+                const emo = State.emociones.find(e => e.id === emoId);
+                const label = emo ? emo.nombre : 'Emocional';
+                return `${label}: ${it.parsed.y}`;
+              }
+              const label = kind==='cricoso' ? 'Cricoso' : 'Drogado';
               return `${label}: ${it.parsed.y}`;
             }
           },
@@ -1176,7 +1351,10 @@ function buildChartConfig(puntos, eventos){
           const ds = chart.data.datasets[el.datasetIndex];
           const point = ds.data[el.index];
           if(point && point.raw && point.raw.y != null){
-            openMedicionDetail(point.raw.raw || point.raw);
+            const reg = point.raw.raw || point.raw;
+            openMedicionDetail(reg);
+            // Highlight en historial
+            highlightTimelineItem('medicion', reg.id);
             return;
           }
         }
@@ -1184,7 +1362,11 @@ function buildChartConfig(puntos, eventos){
         const foundId = findEventoAtPixel(chart, evt);
         if(foundId){
           const ev = State.eventos.find(e => e.id === foundId);
-          if(ev) openEventoDetail(ev);
+          if(ev){
+            showEventPopup(ev, chart, evt);
+          }
+        } else {
+          hideEventPopup();
         }
       }
     },
@@ -1193,7 +1375,7 @@ function buildChartConfig(puntos, eventos){
 }
 
 /* ========================================================================
-   DETECCIÓN DE EVENTOS EN LA GRÁFICA (precisa, compatible con móvil)
+   DETECCIÓN DE EVENTOS EN LA GRÁFICA
    ======================================================================== */
 function findEventoAtPixel(chart, evt){
   const annotations = chart.options.plugins.annotation.annotations;
@@ -1203,20 +1385,18 @@ function findEventoAtPixel(chart, evt){
   const clickX = (evt.x !== undefined) ? evt.x : (evt.clientX - rect.left);
   const clickY = (evt.y !== undefined) ? evt.y : (evt.clientY - rect.top);
 
-  // Escala para tolerancia en píxeles reales
   const scaleX = chart.canvas.width  / rect.width;
   const scaleY = chart.canvas.height / rect.height;
   const px = clickX * scaleX;
   const py = clickY * scaleY;
 
   let bestId = null;
-  let bestDist = 30 * Math.max(scaleX, scaleY); // umbral en píxeles del canvas
+  let bestDist = 30 * Math.max(scaleX, scaleY);
 
   for(const key in annotations){
     const a = annotations[key];
     if(a.type !== 'label' || !a._eventoId) continue;
 
-    // Convertir coordenadas del annotation a píxeles del canvas
     const xPix = chart.scales.x.getPixelForValue(a.xValue);
     const yPix = chart.scales.y.getPixelForValue(a.yValue);
 
@@ -1232,26 +1412,136 @@ function findEventoAtPixel(chart, evt){
 }
 
 /* ========================================================================
-   MODAL: DETALLE DE MEDICIÓN
+   MINI POPUP DE EVENTO EN GRÁFICA
+   ======================================================================== */
+function showEventPopup(ev, chart, evt){
+  const popup = $('#eventPopup');
+  const wrap  = $('#chartWrap');
+
+  const tipo = State.tiposEvento.find(t => t.id === ev.tipo_evento_id);
+  const icono = tipo ? (tipo.icono || '📌') : '📌';
+  const tipoDesc = tipo ? (tipo.descripcion || 'Evento') : 'Evento';
+
+  popup.innerHTML = `
+    <div class="ep-header">
+      <span class="ep-icon">${esc(icono)}</span>
+      <div class="ep-info">
+        <div class="ep-type">${esc(tipoDesc)}</div>
+        <div class="ep-time">${esc(formatHoraLocal(ev.fecha_hora))}</div>
+      </div>
+    </div>
+    <button type="button" class="ep-btn" id="epBtnVerDetalle">
+      <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Ver detalle
+    </button>
+  `;
+
+  // Posicionar el popup cerca del emoji
+  const rect = chart.canvas.getBoundingClientRect();
+  const wrapRect = wrap.getBoundingClientRect();
+  const clickX = (evt.x !== undefined) ? evt.x : (evt.clientX - rect.left);
+  const clickY = (evt.y !== undefined) ? evt.y : (evt.clientY - rect.top);
+
+  // Calcular posición relativa al wrap
+  const offsetX = rect.left - wrapRect.left;
+  const offsetY = rect.top  - wrapRect.top;
+
+  popup.style.display = 'block';
+  const popupRect = popup.getBoundingClientRect();
+  let left = offsetX + clickX - popupRect.width/2;
+  let top  = offsetY + clickY - popupRect.height - 14;
+
+  // Ajustes para no salirse del wrap
+  const maxLeft = wrapRect.width - popupRect.width - 8;
+  if(left < 8) left = 8;
+  if(left > maxLeft) left = maxLeft;
+  if(top < 8) top = offsetY + clickY + 14; // mostrar abajo si no cabe arriba
+
+  popup.style.left = left + 'px';
+  popup.style.top  = top + 'px';
+
+  State.activePopupEventoId = ev.id;
+
+  // Listener del botón "Ver detalle"
+  const btn = $('#epBtnVerDetalle');
+  if(btn){
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideEventPopup();
+      openEventoDetail(ev);
+      highlightTimelineItem('evento', ev.id);
+    });
+  }
+}
+
+function hideEventPopup(){
+  const popup = $('#eventPopup');
+  if(!popup) return;
+  popup.style.display = 'none';
+  State.activePopupEventoId = null;
+}
+
+/* ========================================================================
+   HIGHLIGHT EN HISTORIAL
+   ======================================================================== */
+function highlightTimelineItem(kind, id){
+  // Quitar highlight previo
+  $$('.tl-card.highlight').forEach(el => el.classList.remove('highlight'));
+
+  const card = document.querySelector(`.tl-card[data-kind="${kind}"][data-id="${id}"]`);
+  if(!card) return;
+
+  card.classList.add('highlight');
+  // Scroll suave hasta el elemento
+  setTimeout(() => {
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+  // Quitar highlight tras 3 segundos
+  setTimeout(() => {
+    card.classList.remove('highlight');
+  }, 3500);
+}
+
+/* ========================================================================
+   MODAL: DETALLE DE MEDICIÓN (mejorado con nombre de emoción)
    ======================================================================== */
 function openMedicionDetail(reg){
   const emo = reg.emocion_id ? State.emociones.find(e => e.id === reg.emocion_id) : null;
   const emoColor = emo ? normalizeColor(emo.color_hex) : null;
 
-  const intensity = (label, val, color) => {
-    if(val === null || val === undefined) {
+  const intensityRow = (label, val, color, extra='') => {
+    if(val === null || val === undefined){
       return `
         <div class="d-flex justify-content-between align-items-center py-1">
-          <span style="color:var(--text-soft);font-size:.85rem">${label}</span>
+          <span style="color:var(--text-soft);font-size:.85rem">${label}${extra}</span>
           <span class="mono" style="color:var(--text-muted);font-size:.85rem">Sin registro</span>
         </div>`;
     }
     return `
       <div class="d-flex justify-content-between align-items-center py-1">
-        <span style="color:var(--text-soft);font-size:.85rem">${label}</span>
+        <span style="color:var(--text-soft);font-size:.85rem">${label}${extra}</span>
         <span class="mono" style="font-weight:600;color:${color}">${val} / 10</span>
       </div>`;
   };
+
+  // Tercera línea: emoción con su color y la intensidad emocional
+  let emocionalLine;
+  if(emo){
+    // Hay emoción: mostrar nombre + color + intensidad emocional
+    const dot = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${emoColor};margin-right:6px;vertical-align:middle"></span>`;
+    emocionalLine = intensityRow(
+      dot + esc(emo.nombre),
+      reg.intensidad_emocional,
+      emoColor
+    );
+  } else {
+    // Sin emoción: mostrar "Emoción no especificada" con intensidad emocional si existe
+    emocionalLine = intensityRow(
+      'Emoción no especificada',
+      reg.intensidad_emocional,
+      CHART_COLOR_EMOCIONAL_DEFAULT
+    );
+  }
 
   $('#medicionDetailBody').innerHTML = `
     <div class="mono" style="font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:6px">
@@ -1260,16 +1550,9 @@ function openMedicionDetail(reg){
     <div style="font-size:1.1rem;font-weight:600;margin-bottom:12px">
       ${esc(formatHoraLocal(reg.fecha_hora))}
     </div>
-    ${intensity('Cricoso',   reg.intensidad_cricoso,   CHART_COLOR_CRICOSO)}
-    ${intensity('Drogado',   reg.intensidad_drogado,   CHART_COLOR_DROGADO)}
-    ${intensity('Emocional', reg.intensidad_emocional, CHART_COLOR_EMOCIONAL_DEFAULT)}
-    <hr style="margin:10px 0;border-color:var(--border-soft)">
-    <div class="d-flex justify-content-between align-items-center">
-      <span style="color:var(--text-soft);font-size:.85rem">Emoción</span>
-      <span style="font-weight:600">
-        ${emo ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${emoColor};margin-right:6px;vertical-align:middle"></span>${esc(emo.nombre)}` : '—'}
-      </span>
-    </div>
+    ${intensityRow('Cricoso',   reg.intensidad_cricoso,   CHART_COLOR_CRICOSO)}
+    ${intensityRow('Drogado',   reg.intensidad_drogado,   CHART_COLOR_DROGADO)}
+    ${emocionalLine}
     ${reg.observaciones ? `
       <hr style="margin:10px 0;border-color:var(--border-soft)">
       <div style="font-size:.85rem;color:var(--text-soft)">
@@ -1394,6 +1677,10 @@ function renderTimelineMedicion(r){
     return `<div class="tl-int"><span class="dot" style="background:${color}"></span>${label}: <strong>${val}</strong></div>`;
   };
 
+  // Etiqueta emocional: nombre de emoción si existe, sino "Emocional"
+  const emocLabel = emo ? emo.nombre : 'Emocional';
+  const emocColor = emoColor || CHART_COLOR_EMOCIONAL_DEFAULT;
+
   return `
     <div class="tl-item medicion">
       <div class="tl-card" data-kind="medicion" data-id="${esc(r.id)}" style="cursor:pointer">
@@ -1413,7 +1700,7 @@ function renderTimelineMedicion(r){
         <div class="tl-intensities">
           ${intTag('Cricoso',   r.intensidad_cricoso,   CHART_COLOR_CRICOSO)}
           ${intTag('Drogado',   r.intensidad_drogado,   CHART_COLOR_DROGADO)}
-          ${intTag('Emocional', r.intensidad_emocional, CHART_COLOR_EMOCIONAL_DEFAULT)}
+          ${intTag(emocLabel,   r.intensidad_emocional, emocColor)}
         </div>
         ${r.observaciones ? `<div class="tl-desc">${esc(r.observaciones)}</div>` : ''}
       </div>
@@ -1502,9 +1789,9 @@ async function saveMedicion(){
 
   const editId    = $('#medEditId').value;
   const hora      = $('#medHora').value;
-  const cricoso   = getSliderValue('cricoso');    // null o 0-10
-  const drogado   = getSliderValue('drogado');    // null o 0-10
-  const emocional = getSliderValue('emocional');  // null o 0-10
+  const cricoso   = getSliderValue('cricoso');
+  const drogado   = getSliderValue('drogado');
+  const emocional = getSliderValue('emocional');
   const emocionId = $('#medEmocion').value ? parseInt($('#medEmocion').value, 10) : null;
   const obs       = $('#medObs').value.trim();
 
@@ -1528,7 +1815,6 @@ async function saveMedicion(){
   $('#btnSaveMedicion').disabled = true;
   try{
     if(editId){
-      // Seguridad: filtrar también por dia_id
       const { error } = await sb.from('registros_emocionales')
         .update(payload)
         .eq('id', editId)
@@ -1544,6 +1830,7 @@ async function saveMedicion(){
     await loadRegistrosYEventos();
     renderChart();
     renderHistorial();
+    updateDaySummary();
   }catch(e){
     toast('Error al guardar: '+e.message, 'err');
   }finally{
@@ -1554,7 +1841,6 @@ async function saveMedicion(){
 
 async function deleteMedicion(id){
   try{
-    // Seguridad: filtrar también por dia_id
     const { error } = await sb.from('registros_emocionales')
       .delete()
       .eq('id', id)
@@ -1564,6 +1850,7 @@ async function deleteMedicion(id){
     await loadRegistrosYEventos();
     renderChart();
     renderHistorial();
+    updateDaySummary();
   }catch(e){
     toast('Error al eliminar: '+e.message, 'err');
   }
@@ -1573,7 +1860,6 @@ async function deleteMedicion(id){
    FORMULARIO: NUEVO / EDITAR EVENTO
    ======================================================================== */
 const modalEvento = new bootstrap.Modal($('#modalNuevoEvento'));
-const modalEventoBS = modalEvento; // referencia
 
 function openEventoForm(ev){
   $('#evEditId').value = '';
@@ -1626,7 +1912,6 @@ async function saveEvento(){
 
   const isMed = esTipoMedicamento(tipoId);
 
-  // Si es medicamento, validar que haya uno seleccionado
   if(isMed){
     const medId = $('#evMed').value;
     if(!medId){
@@ -1650,7 +1935,6 @@ async function saveEvento(){
     let eventoId;
 
     if(editId){
-      // Actualizar evento (con filtro de dia_id por seguridad)
       const { error } = await sb.from('eventos')
         .update(payloadEvento)
         .eq('id', editId)
@@ -1666,7 +1950,6 @@ async function saveEvento(){
       eventoId = data.id;
     }
 
-    // Gestionar toma de medicamento
     if(isMed){
       const medId       = $('#evMed').value;
       const dosis       = $('#evDosis').value.trim();
@@ -1700,19 +1983,16 @@ async function saveEvento(){
       }
 
       if(!tomaOk){
-        // No cerrar el modal, informar al usuario
         toast('El evento se guardó pero la toma de medicamento no pudo registrarse: ' + (tomaErr?.message || 'error desconocido'), 'err', 6000);
-        // Recargar para reflejar el evento ya guardado
         await loadRegistrosYEventos();
         renderChart();
         renderHistorial();
-        // Mantener modal abierto para que el usuario pueda reintentar o cancelar
+        updateDaySummary();
         State.savingEvento = false;
         $('#btnSaveEvento').disabled = false;
         return;
       }
     } else {
-      // Si el evento ya NO es de tipo medicamento pero tenía una toma asociada, eliminarla
       const tomaExistente = State.tomas.find(t => t.evento_id === eventoId);
       if(tomaExistente){
         try{
@@ -1731,6 +2011,7 @@ async function saveEvento(){
     await loadRegistrosYEventos();
     renderChart();
     renderHistorial();
+    updateDaySummary();
   }catch(e){
     toast('Error al guardar: '+e.message, 'err');
   }finally{
@@ -1741,7 +2022,6 @@ async function saveEvento(){
 
 async function deleteEvento(id){
   try{
-    // Seguridad: filtrar también por dia_id. Las tomas se eliminan en cascada.
     const { error } = await sb.from('eventos')
       .delete()
       .eq('id', id)
@@ -1751,6 +2031,7 @@ async function deleteEvento(id){
     await loadRegistrosYEventos();
     renderChart();
     renderHistorial();
+    updateDaySummary();
   }catch(e){
     toast('Error al eliminar: '+e.message, 'err');
   }
@@ -1770,7 +2051,6 @@ async function saveNotes(){
   status.textContent = 'Guardando...';
 
   try{
-    // Seguridad: filtrar por id y usuario (RLS ya protege, pero reforzamos con dia_id conocido)
     const { error } = await sb.from('dias')
       .update({ notas_generales: notas || null })
       .eq('id', State.diaId);
