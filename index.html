@@ -1074,7 +1074,7 @@ async function loadMedicamentos(){
     const { data, error } = await sb.from('medicamentos')
       .select('id,nombre,dosis_referencia,observaciones,activo')
       .eq('usuario_id', State.user.id)
-      .order('descripcion');
+      .order('nombre');
     if(error) throw error;
     State.medicamentos = data || [];
     if(State.medicamentos.length===0){
