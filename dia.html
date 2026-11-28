@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Día · Electrocardiograma Emocional</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fa;
+  --surface:#ffffff;
+  --surface-2:#fafbfd;
+  --border:#e3e8ef;
+  --border-soft:#eef1f6;
+  --text:#1a2332;
+  --text-soft:#5a6578;
+  --text-muted:#8a95a8;
+  --turquoise:#2bb8ab;
+  --turquoise-soft:#e6f7f5;
+  --electric:#2f7dd6;
+  --electric-soft:#e8f1fb;
+  --orange:#ef7a3c;
+  --orange-soft:#fdefe4;
+  --red:#d9534f;
+  --red-soft:#fbe9e8;
+  --green:#3fb37f;
+  --shadow-sm:0 1px 2px rgba(20,30,50,.04), 0 1px 3px rgba(20,30,50,.06);
+  --shadow-md:0 4px 12px rgba(20,30,50,.06), 0 2px 4px rgba(20,30,50,.04);
+  --shadow-lg:0 10px 30px rgba(20,30,50,.08);
+  --radius:14px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.5;
+}
+.mono{font-family:'JetBrains Mono', ui-monospace, monospace}
+
+/* ===== Header ===== */
+.app-header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:12px 16px;
+  position:sticky;top:0;z-index:50;
+  box-shadow:var(--shadow-sm);
+}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand-mini{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand-mini .brand-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--turquoise),var(--electric));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(43,184,171,.25);
+}
+.brand-mini .brand-icon svg{width:20px;height:20px;stroke:#fff;stroke-width:2.5;fill:none}
+.brand-mini .brand-text{min-width:0}
+.brand-mini .brand-name{
+  font-size:.68rem;font-weight:600;letter-spacing:.18em;
+  color:var(--turquoise);text-transform:uppercase;line-height:1;
+}
+.brand-mini .brand-date{
+  font-size:1.05rem;font-weight:600;color:var(--text);
+  margin-top:3px;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.header-actions{display:flex;gap:6px;align-items:center}
+.btn-icon{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text-soft);
+  width:38px;height:38px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;text-decoration:none;
+}
+.btn-icon:hover{background:var(--turquoise-soft);color:var(--turquoise);border-color:var(--turquoise)}
+.btn-icon svg{width:16px;height:16px}
+
+/* ===== Layout ===== */
+.container-main{max-width:980px;margin:0 auto;padding:16px}
+
+/* ===== Card ===== */
+.card-soft{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow-sm);
+  margin-bottom:14px;
+}
+.card-title{
+  font-size:.95rem;font-weight:600;color:var(--text);
+  margin:0 0 10px;display:flex;align-items:center;gap:8px;
+}
+.card-title .kicker{
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;
+  letter-spacing:.2em;color:var(--turquoise);text-transform:uppercase;
+}
+
+/* ===== Gráfica ===== */
+.chart-wrap{position:relative;background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;min-height:280px}
+.chart-wrap canvas{max-height:320px;width:100%!important;cursor:crosshair}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--text-soft)}
+.chart-legend .leg{display:flex;align-items:center;gap:6px}
+.chart-legend .dot{width:10px;height:10px;border-radius:50%}
+.chart-empty{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);font-size:.88rem;text-align:center;padding:20px;
+  pointer-events:none;
+}
+
+/* ===== Acciones ===== */
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.action-btn{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:all .15s;text-align:left;color:var(--text);
+  box-shadow:var(--shadow-sm);
+}
+.action-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md);border-color:var(--turquoise)}
+.action-btn .a-icon{
+  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.action-btn .a-icon svg{width:20px;height:20px;stroke-width:2.2;fill:none}
+.action-btn.medicion .a-icon{background:var(--turquoise-soft);color:var(--turquoise)}
+.action-btn.medicion .a-icon svg{stroke:var(--turquoise)}
+.action-btn.evento .a-icon{background:var(--orange-soft);color:var(--orange)}
+.action-btn.evento .a-icon svg{stroke:var(--orange)}
+.action-btn .a-text strong{display:block;font-size:.92rem;font-weight:600;margin-bottom:2px}
+.action-btn .a-text span{font-size:.78rem;color:var(--text-muted)}
+
+/* ===== Historial ===== */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{
+  content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+  background:var(--border-soft);
+}
+.tl-item{position:relative;padding:10px 0 10px 4px}
+.tl-item::before{
+  content:"";position:absolute;left:-23px;top:16px;width:14px;height:14px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--border);z-index:1;
+}
+.tl-item.medicion::before{border-color:var(--turquoise);background:var(--turquoise-soft)}
+.tl-item.evento::before{border-color:var(--orange);background:var(--orange-soft)}
+.tl-card{
+  background:var(--surface-2);border:1px solid var(--border-soft);
+  border-radius:var(--radius-sm);padding:10px 12px;transition:all .15s;
+}
+.tl-card:hover{border-color:var(--border);box-shadow:var(--shadow-sm)}
+.tl-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.tl-time{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-muted);letter-spacing:.05em}
+.tl-type{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:100px}
+.tl-type.medicion{background:var(--turquoise-soft);color:var(--turquoise)}
+.tl-type.evento{background:var(--orange-soft);color:var(--orange)}
+.tl-title{font-weight:600;font-size:.92rem;color:var(--text)}
+.tl-desc{font-size:.83rem;color:var(--text-soft);margin-top:3px;line-height:1.45}
+.tl-intensities{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:.78rem}
+.tl-int{display:flex;align-items:center;gap:4px}
+.tl-int .dot{width:8px;height:8px;border-radius:50%}
+.tl-int strong{font-family:'JetBrains Mono',monospace;font-weight:600}
+.tl-actions{display:flex;gap:4px;margin-left:auto}
+.tl-actions button{
+  background:transparent;border:none;color:var(--text-muted);cursor:pointer;
+  padding:4px;border-radius:6px;transition:all .15s;display:inline-flex;align-items:center;
+}
+.tl-actions button:hover{background:var(--surface);color:var(--text)}
+.tl-actions button.del:hover{color:var(--red);background:var(--red-soft)}
+.tl-actions svg{width:14px;height:14px}
+.tl-empty{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:.88rem}
+
+/* ===== Notas ===== */
+.notes-area{
+  width:100%;min-height:110px;resize:vertical;
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 12px;
+  font-family:inherit;font-size:.9rem;color:var(--text);
+  transition:border-color .15s;
+}
+.notes-area:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 3px rgba(43,184,171,.12)}
+.notes-status{font-size:.78rem;margin-top:6px;min-height:18px}
+.notes-status.ok{color:var(--green)}
+.notes-status.err{color:var(--red)}
+.notes-status.saving{color:var(--text-muted)}
+
+/* ===== Modales ===== */
+.modal-content{border:none;border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.modal-header{border-bottom:1px solid var(--border-soft);padding:14px 18px}
+.modal-body{padding:18px}
+.modal-footer{border-top:1px solid var(--border-soft);padding:12px 18px}
+.form-label{font-size:.78rem;color:var(--text-soft);font-weight:500;margin-bottom:4px;letter-spacing:.02em}
+.form-control,.form-select{
+  background:var(--surface-2);border:1px solid var(--border);color:var(--text);
+  border-radius:var(--radius-sm);padding:9px 12px;font-family:inherit;font-size:.9rem;
+}
+.form-control:focus,.form-select:focus{
+  background:var(--surface-2);border-color:var(--turquoise);color:var(--text);
+  box-shadow:0 0 0 3px rgba(43,184,171,.12);
+}
+
+/* ===== Sliders de intensidad ===== */
+.intensity-row{
+  display:grid;
+  grid-template-columns: 90px 1fr 36px 32px;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  background:var(--surface-2);
+  border-radius:var(--radius-sm);
+  margin-bottom:8px;
+  border:1px solid transparent;
+  transition:border-color .15s;
+}
+.intensity-row.active{border-color:var(--border)}
+.intensity-row .lbl{font-size:.85rem;font-weight:500;color:var(--text-soft)}
+.intensity-row input[type=range]{width:100%;accent-color:var(--turquoise)}
+.intensity-row.cricoso input[type=range]{accent-color:var(--orange)}
+.intensity-row.drogado input[type=range]{accent-color:var(--electric)}
+.intensity-row.emocional input[type=range]{accent-color:var(--turquoise)}
+.intensity-row .val{
+  font-family:'JetBrains Mono',monospace;font-weight:600;
+  text-align:center;font-size:.95rem;color:var(--text);
+}
+.intensity-row.cricoso .val{color:var(--orange)}
+.intensity-row.drogado .val{color:var(--electric)}
+.intensity-row.emocional .val{color:var(--turquoise)}
+.intensity-row.is-empty .val{color:var(--text-muted);font-weight:400}
+.intensity-row.is-empty input[type=range]{opacity:.4}
+.btn-reset{
+  background:transparent;border:1px solid var(--border);color:var(--text-muted);
+  width:28px;height:28px;border-radius:6px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.85rem;line-height:1;padding:0;transition:all .15s;
+}
+.btn-reset:hover{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.slider-hint{font-size:.72rem;color:var(--text-muted);margin:-2px 0 10px 2px}
+
+.med-section{background:var(--orange-soft);border:1px dashed var(--orange);border-radius:var(--radius-sm);padding:12px;margin-top:10px;display:none}
+.med-section.show{display:block}
+.med-section .med-title{font-size:.75rem;font-weight:600;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+
+.btn-turq{background:var(--turquoise);color:#fff;border:none;font-weight:600;padding:9px 18px;border-radius:var(--radius-sm);transition:all .15s}
+.btn-turq:hover{background:#26a599;color:#fff}
+.btn-turq:disabled{opacity:.6;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border);padding:9px 16px;border-radius:var(--radius-sm)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+
+/* ===== Toasts ===== */
+.toast-wrap{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.toast-msg{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px 14px;box-shadow:var(--shadow-md);font-size:.88rem;
+  animation:toastIn .25s ease;border-left:3px solid var(--turquoise);
+}
+.toast-msg.err{border-left-color:var(--red)}
+.toast-msg.warn{border-left-color:var(--orange)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+.loading-block{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--text-muted);gap:8px;font-size:.88rem}
+.spinner{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--turquoise);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--text-soft)}
+.auth-gate .gate-card{background:var(--surface);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow-md);max-width:400px}
+
+@media (max-width:600px){
+  .container-main{padding:12px}
+  .card-soft{padding:14px}
+  .action-row{grid-template-columns:1fr}
+  .brand-mini .brand-date{font-size:.95rem}
+  .intensity-row{grid-template-columns: 1fr 36px 32px;gap:8px}
+  .intensity-row .lbl{grid-column:1/-1;margin-bottom:2px}
+}
+</style>
+</head>
+<body>
+  <!-- Auth gate -->
+<div id="authGate" class="auth-gate" style="display:none">
+  <div class="gate-card">
+    <div class="spinner" style="margin:0 auto 14px"></div>
+    <div id="authGateMsg">Verificando sesión...</div>
+    <a href="index.html" class="btn btn-turq mt-3" id="authGateLink" style="display:none">Ir al inicio de sesión</a>
+  </div>
+</div>
+
+<!-- App -->
+<div id="appRoot" style="display:none">
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="brand-mini">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">Electrocardiograma Emocional</div>
+          <div class="brand-date" id="headerDate">—</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="btnPrevDay" title="Día anterior">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="btn-icon" id="btnNextDay" title="Día siguiente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <a href="index.html" class="btn-icon" title="Volver al inicio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-main">
+
+    <!-- Gráfica -->
+    <section class="card-soft">
+      <div class="card-title">
+        <span class="kicker">// ELECTROCARDIOGRAMA</span>
+        Mediciones del día
+      </div>
+      <div class="chart-wrap">
+        <canvas id="mainChart"></canvas>
+        <div class="chart-empty" id="chartEmpty" style="display:none">Sin mediciones registradas en este día</div>
+      </div>
+      <div class="chart-legend">
+        <div class="leg"><span class="dot" style="background:var(--orange)"></span>Cricoso</div>
+        <div class="leg"><span class="dot" style="background:var(--electric)"></span>Drogado</div>
+        <div class="leg"><span class="dot" style="background:var(--turquoise)"></span>Emocional (color según emoción)</div>
+      </div>
+    </section>
+
+    <!-- Acciones -->
+    <div class="action-row">
+      <button class="action-btn medicion" id="btnNuevaMedicion">
+        <div class="a-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </div>
+        <div class="a-text">
+          <strong>Nueva medición</strong>
+          <span>Registrar intensidad emocional</span>
+        </div>
+      </button>
+      <button class="action-btn evento" id="btnNuevoEvento">
+        <div class="a-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14 2 9.5h7.5z"/></svg>
+        </div>
+        <div class="a-text">
+          <strong>Nuevo evento</strong>
+          <span>Medicamento, crisis, consulta...</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Historial -->
+    <section class="card-soft">
+      <div class="card-title">
+        <span class="kicker">// HISTORIAL</span>
+        Registros del día
+      </div>
+      <div id="historialWrap">
+        <div class="loading-block"><div class="spinner"></div> Cargando...</div>
+      </div>
+    </section>
+
+    <!-- Notas -->
+    <section class="card-soft">
+      <div class="card-title">
+        <span class="kicker">// NOTAS</span>
+        Notas generales del día
+      </div>
+      <textarea class="notes-area" id="notesArea" placeholder="Escribe aquí tus observaciones del día..."></textarea>
+      <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+        <div class="notes-status" id="notesStatus"></div>
+        <button class="btn btn-turq" id="btnSaveNotes">Guardar notas</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Modal detalle medición -->
+<div class="modal fade" id="modalMedicionDetail" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle de medición</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="medicionDetailBody">—</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal detalle evento -->
+<div class="modal fade" id="modalEventoDetail" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Detalle de evento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="eventoDetailBody">—</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal nueva medición -->
+<div class="modal fade" id="modalNuevaMedicion" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="medicionFormTitle">Nueva medición</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formMedicion">
+          <input type="hidden" id="medEditId">
+          <div class="mb-3">
+            <label class="form-label">Hora del registro</label>
+            <input type="time" class="form-control" id="medHora" required>
+          </div>
+
+          <div class="intensity-row cricoso is-empty" id="rowCricoso">
+            <div class="lbl">Cricoso</div>
+            <input type="range" class="form-range" id="medCricoso" min="0" max="10" step="1" value="5">
+            <div class="val" id="medCricosoVal">—</div>
+            <button type="button" class="btn-reset" data-reset="cricoso" title="Sin valor">×</button>
+          </div>
+          <div class="intensity-row drogado is-empty" id="rowDrogado">
+            <div class="lbl">Drogado</div>
+            <input type="range" class="form-range" id="medDrogado" min="0" max="10" step="1" value="5">
+            <div class="val" id="medDrogadoVal">—</div>
+            <button type="button" class="btn-reset" data-reset="drogado" title="Sin valor">×</button>
+          </div>
+          <div class="intensity-row emocional is-empty" id="rowEmocional">
+            <div class="lbl">Emocional</div>
+            <input type="range" class="form-range" id="medEmocional" min="0" max="10" step="1" value="5">
+            <div class="val" id="medEmocionalVal">—</div>
+            <button type="button" class="btn-reset" data-reset="emocional" title="Sin valor">×</button>
+          </div>
+          <div class="slider-hint">Desliza para fijar un valor (0–10). Pulsa × para dejarlo sin registrar.</div>
+
+          <div class="mb-3">
+            <label class="form-label">Emoción predominante</label>
+            <select class="form-select" id="medEmocion">
+              <option value="">— Sin emoción —</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Observaciones (opcional)</label>
+            <textarea class="form-control" id="medObs" rows="2" maxlength="500"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-turq" id="btnSaveMedicion">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal nuevo evento -->
+<div class="modal fade" id="modalNuevoEvento" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="eventoFormTitle">Nuevo evento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formEvento">
+          <input type="hidden" id="evEditId">
+          <div class="mb-3">
+            <label class="form-label">Tipo de evento</label>
+            <select class="form-select" id="evTipo" required></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Hora</label>
+            <input type="time" class="form-control" id="evHora" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input type="text" class="form-control" id="evTitulo" maxlength="255" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Descripción (opcional)</label>
+            <textarea class="form-control" id="evDesc" rows="2" maxlength="1000"></textarea>
+          </div>
+
+          <div class="med-section" id="medSection">
+            <div class="med-title">💊 Medicamento asociado</div>
+            <div class="mb-2">
+              <label class="form-label">Medicamento</label>
+              <select class="form-select" id="evMed"></select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Dosis</label>
+              <input type="text" class="form-control" id="evDosis" maxlength="100" placeholder="Ej: 50mg">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Estado de la toma</label>
+              <select class="form-select" id="evEstatus">
+                <option value="normal">Normal</option>
+                <option value="variacion">Variación</option>
+                <option value="pendiente">Pendiente</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Comentarios (opcional)</label>
+              <input type="text" class="form-control" id="evComentarios" maxlength="500">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-turq" id="btnSaveEvento">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmación -->
+<div class="modal fade" id="modalConfirm" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmTitle">Confirmar</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="confirmBody">¿Estás seguro?</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-turq" id="confirmOk" style="background:var(--red)">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+
+<script>
+  'use strict';
+
+/* ========================================================================
+   CONFIGURACIÓN SUPABASE
+   AVISO: reemplaza SUPABASE_URL y SUPABASE_ANON_KEY por los valores reales
+   de tu proyecto Supabase (los mismos que usas en index.html).
+   Usa SIEMPRE la publishable key (anon), NUNCA service_role.
+   ======================================================================== */
+const SUPABASE_URL      = 'https://zwnolhjvzmlwpdnmtdhj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_djBvQF6rBsDcURvMoWoWvA_Drn15lLW';
+
+if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON_KEY.includes('TU_ANON')) {
+  console.warn('Configura SUPABASE_URL y SUPABASE_ANON_KEY con los valores de tu proyecto.');
+}
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true }
+});
+
+/* ========================================================================
+   ESTADO GLOBAL
+   ======================================================================== */
+const State = {
+  user: null,
+  fecha: null,
+  diaId: null,
+  emociones: [],
+  tiposEvento: [],
+  medicamentos: [],
+  registros: [],
+  eventos: [],
+  tomas: [],
+  chart: null,
+  savingNotes: false,
+  savingMedicion: false,
+  savingEvento: false,
+  // Estado independiente de los sliders (null = sin valor registrado)
+  medicionDraft: { cricoso: null, drogado: null, emocional: null }
+};
+
+/* ========================================================================
+   UTILIDADES
+   ======================================================================== */
+const $  = (s, c=document) => c.querySelector(s);
+const $$ = (s, c=document) => Array.from(c.querySelectorAll(s));
+
+function formatLocalDate(d){
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function parseFecha(str){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(str||'')) return null;
+  const [y,m,d] = str.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  if(dt.getFullYear()!==y || dt.getMonth()!==m-1 || dt.getDate()!==d) return null;
+  return dt;
+}
+function formatFechaLarga(str){
+  const d = parseFecha(str);
+  if(!d) return str || '—';
+  return d.toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+}
+function formatHoraLocal(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(isNaN(d)) return '';
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function buildDateTimeISO(fechaStr, horaStr){
+  const [y,m,d] = fechaStr.split('-').map(Number);
+  const [h,mi]  = horaStr.split(':').map(Number);
+  const dt = new Date(y, m-1, d, h, mi, 0, 0);
+  return dt.toISOString();
+}
+function horaAhoraLocal(){
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function shiftDate(fechaStr, days){
+  const d = parseFecha(fechaStr);
+  if(!d) return null;
+  d.setDate(d.getDate()+days);
+  return formatLocalDate(d);
+}
+function esc(s){
+  if(s==null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+                  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function normalizeColor(hex){
+  if(!hex || typeof hex !== 'string') return '#2bb8ab';
+  const h = hex.trim();
+  return /^#[0-9A-Fa-f]{6}$/.test(h) ? h : '#2bb8ab';
+}
+
+/* ========================================================================
+   TOASTS
+   ======================================================================== */
+function toast(msg, type='ok', ms=3200){
+  const wrap = $('#toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast-msg ' + (type==='err'?'err':type==='warn'?'warn':'');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; }, ms-300);
+  setTimeout(()=> el.remove(), ms);
+}
+
+/* ========================================================================
+   MODAL CONFIRMACIÓN
+   ======================================================================== */
+let _confirmResolver = null;
+const confirmModalEl = $('#modalConfirm');
+const confirmModal = new bootstrap.Modal(confirmModalEl);
+
+function askConfirm(title, body){
+  return new Promise(resolve => {
+    $('#confirmTitle').textContent = title;
+    $('#confirmBody').textContent = body;
+    _confirmResolver = resolve;
+    confirmModal.show();
+  });
+}
+$('#confirmOk').addEventListener('click', () => {
+  confirmModal.hide();
+  if(_confirmResolver){ _confirmResolver(true); _confirmResolver = null; }
+});
+confirmModalEl.addEventListener('hidden.bs.modal', () => {
+  if(_confirmResolver){ _confirmResolver(false); _confirmResolver = null; }
+});
+
+/* ========================================================================
+   AUTENTICACIÓN
+   ======================================================================== */
+async function ensureSession(){
+  try{
+    const { data: { session }, error } = await sb.auth.getSession();
+    if(error) throw error;
+    if(!session || !session.user){
+      showAuthGate('No hay sesión activa.', true);
+      return null;
+    }
+    State.user = session.user;
+    return session.user;
+  }catch(e){
+    console.warn('Error al obtener sesión:', e);
+    showAuthGate('Error al verificar la sesión.', true);
+    return null;
+  }
+}
+
+function showAuthGate(msg, showLink){
+  $('#authGate').style.display = 'flex';
+  $('#appRoot').style.display = 'none';
+  $('#authGateMsg').textContent = msg;
+  $('#authGateLink').style.display = showLink ? 'inline-block' : 'none';
+}
+
+/* ========================================================================
+   PARÁMETROS DE URL
+   ======================================================================== */
+function readFechaParam(){
+  const params = new URLSearchParams(window.location.search);
+  const f = params.get('fecha');
+  if(!f) return null;
+  return parseFecha(f);
+}
+
+/* ========================================================================
+   CARGA INICIAL
+   ======================================================================== */
+async function init(){
+  const user = await ensureSession();
+  if(!user) return;
+
+  const fechaDate = readFechaParam();
+  if(!fechaDate){
+    showAuthGate('Parámetro "fecha" ausente o inválido en la URL.', true);
+    return;
+  }
+  State.fecha = formatLocalDate(fechaDate);
+
+  $('#authGate').style.display = 'none';
+  $('#appRoot').style.display = 'block';
+  $('#headerDate').textContent = formatFechaLarga(State.fecha);
+
+  $('#medHora').value = horaAhoraLocal();
+  $('#evHora').value  = horaAhoraLocal();
+
+  await loadCatalogs();
+  await loadMedicamentos();
+  await loadDia();
+  await loadRegistrosYEventos();
+
+  renderChart();
+  renderHistorial();
+
+  $('#btnPrevDay').addEventListener('click', () => navigateDay(-1));
+  $('#btnNextDay').addEventListener('click', () => navigateDay(1));
+  $('#btnNuevaMedicion').addEventListener('click', () => openMedicionForm());
+  $('#btnNuevoEvento').addEventListener('click', () => openEventoForm());
+  $('#btnSaveNotes').addEventListener('click', saveNotes);
+  $('#btnSaveMedicion').addEventListener('click', saveMedicion);
+  $('#btnSaveEvento').addEventListener('click', saveEvento);
+
+  // Sliders: input actualiza el draft, botones × resetean
+  setupIntensitySlider('medCricoso',   'medCricosoVal',   'cricoso',   'rowCricoso');
+  setupIntensitySlider('medDrogado',   'medDrogadoVal',   'drogado',   'rowDrogado');
+  setupIntensitySlider('medEmocional', 'medEmocionalVal', 'emocional', 'rowEmocional');
+
+  $$('.btn-reset').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const key = btn.dataset.reset;
+      const map = { cricoso:'medCricoso', drogado:'medDrogado', emocional:'medEmocional' };
+      const valMap = { cricoso:'medCricosoVal', drogado:'medDrogadoVal', emocional:'medEmocionalVal' };
+      const rowMap = { cricoso:'rowCricoso', drogado:'rowDrogado', emocional:'rowEmocional' };
+      setSliderValue(map[key], valMap[key], rowMap[key], key, null);
+    });
+  });
+
+  $('#evTipo').addEventListener('change', onTipoEventoChange);
+
+  sb.auth.onAuthStateChange((event) => {
+    if(event === 'SIGNED_OUT') location.href = 'index.html';
+  });
+}
+
+function navigateDay(delta){
+  const nueva = shiftDate(State.fecha, delta);
+  if(!nueva) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('fecha', nueva);
+  window.location.href = url.toString();
+}
+
+/* ========================================================================
+   CATÁLOGOS
+   ======================================================================== */
+async function loadCatalogs(){
+  try{
+    const [emoRes, tipRes] = await Promise.all([
+      sb.from('emociones').select('id,nombre,color_hex,descripcion').eq('activo', true).order('nombre'),
+      sb.from('tipos_evento').select('id,descripcion,icono').eq('activo', true).order('descripcion')
+    ]);
+    if(emoRes.error) throw emoRes.error;
+    if(tipRes.error) throw tipRes.error;
+    State.emociones = emoRes.data || [];
+    State.tiposEvento = tipRes.data || [];
+
+    const sel = $('#medEmocion');
+    sel.innerHTML = '<option value="">— Sin emoción —</option>' +
+      State.emociones.map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('');
+
+    const selT = $('#evTipo');
+    selT.innerHTML = State.tiposEvento.map(t =>
+      `<option value="${t.id}">${esc(t.icono||'')} ${esc(t.descripcion||'')}</option>`
+    ).join('');
+    onTipoEventoChange();
+  }catch(e){
+    toast('Error al cargar catálogos: '+e.message, 'err');
+  }
+}
+
+async function loadMedicamentos(){
+  try{
+    const { data, error } = await sb.from('medicamentos')
+      .select('id,nombre,dosis_referencia')
+      .eq('usuario_id', State.user.id)
+      .eq('activo', true)
+      .order('nombre');
+    if(error) throw error;
+    State.medicamentos = data || [];
+    const sel = $('#evMed');
+    if(State.medicamentos.length===0){
+      sel.innerHTML = '<option value="">— Sin medicamentos registrados —</option>';
+    } else {
+      sel.innerHTML = '<option value="">— Selecciona un medicamento —</option>' +
+        State.medicamentos.map(m =>
+          `<option value="${m.id}">${esc(m.nombre)}${m.dosis_referencia?' · '+esc(m.dosis_referencia):''}</option>`
+        ).join('');
+    }
+  }catch(e){
+    toast('Error al cargar medicamentos: '+e.message, 'err');
+  }
+}
+
+/* ========================================================================
+   DÍA (obtener o crear)
+   ======================================================================== */
+async function loadDia(){
+  try{
+    const { data: diaId, error } = await sb.rpc('obtener_o_crear_dia', {
+      p_usuario_id: State.user.id,
+      p_fecha: State.fecha
+    });
+    if(error) throw error;
+    State.diaId = diaId;
+
+    const { data: dia, error: dErr } = await sb.from('dias')
+      .select('notas_generales')
+      .eq('id', diaId)
+      .maybeSingle();
+    if(dErr) throw dErr;
+    $('#notesArea').value = dia?.notas_generales || '';
+  }catch(e){
+    toast('Error al cargar el día: '+e.message, 'err');
+  }
+}
+
+/* ========================================================================
+   REGISTROS Y EVENTOS
+   ======================================================================== */
+async function loadRegistrosYEventos(){
+  try{
+    const [regRes, evRes] = await Promise.all([
+      sb.from('registros_emocionales')
+        .select('id,dia_id,fecha_hora,intensidad_cricoso,intensidad_drogado,intensidad_emocional,emocion_id,observaciones')
+        .eq('dia_id', State.diaId)
+        .order('fecha_hora', { ascending: true }),
+      sb.from('eventos')
+        .select('id,dia_id,tipo_evento_id,fecha_hora,titulo,descripcion')
+        .eq('dia_id', State.diaId)
+        .order('fecha_hora', { ascending: true })
+    ]);
+    if(regRes.error) throw regRes.error;
+    if(evRes.error) throw evRes.error;
+    State.registros = regRes.data || [];
+    State.eventos   = evRes.data || [];
+
+    if(State.eventos.length>0){
+      const { data: tomas, error: tErr } = await sb.from('tomas_medicamentos')
+        .select('id,evento_id,medicamento_id,dosis_referencia,estatus,comentarios')
+        .in('evento_id', State.eventos.map(e=>e.id));
+      if(tErr) throw tErr;
+      State.tomas = tomas || [];
+    } else {
+      State.tomas = [];
+    }
+  }catch(e){
+    toast('Error al cargar registros: '+e.message, 'err');
+  }
+}
+
+/* ========================================================================
+   SLIDERS DE INTENSIDAD (con estado independiente para null)
+   ======================================================================== */
+function setupIntensitySlider(sliderId, valId, key, rowId){
+  const slider = $('#'+sliderId);
+  const valEl  = $('#'+valId);
+  const row    = $('#'+rowId);
+
+  // Estado inicial: sin valor
+  State.medicionDraft[key] = null;
+  slider.value = 5; // valor neutro visual
+  valEl.textContent = '—';
+  row.classList.add('is-empty');
+  row.classList.remove('active');
+
+  slider.addEventListener('input', () => {
+    const v = parseInt(slider.value, 10);
+    State.medicionDraft[key] = v;
+    valEl.textContent = v;
+    row.classList.remove('is-empty');
+    row.classList.add('active');
+  });
+}
+
+function setSliderValue(sliderId, valId, rowId, key, val){
+  const slider = $('#'+sliderId);
+  const valEl  = $('#'+valId);
+  const row    = $('#'+rowId);
+
+  if(val===null || val===undefined || val===''){
+    State.medicionDraft[key] = null;
+    slider.value = 5;
+    valEl.textContent = '—';
+    row.classList.add('is-empty');
+    row.classList.remove('active');
+  } else {
+    const n = parseInt(val, 10);
+    State.medicionDraft[key] = n;
+    slider.value = n;
+    valEl.textContent = n;
+    row.classList.remove('is-empty');
+    row.classList.add('active');
+  }
+}
+
+function getSliderValue(key){
+  return State.medicionDraft[key]; // null o 0-10
+}
+
+/* ========================================================================
+   TIPO DE EVENTO -> mostrar sección medicamento
+   ======================================================================== */
+function onTipoEventoChange(){
+  const tipoId = parseInt($('#evTipo').value, 10);
+  const tipo = State.tiposEvento.find(t => t.id === tipoId);
+  const isMed = tipo && /medicamento/i.test(tipo.descripcion || '');
+  $('#medSection').classList.toggle('show', !!isMed);
+}
+
+function esTipoMedicamento(tipoId){
+  const tipo = State.tiposEvento.find(t => t.id === tipoId);
+  return !!(tipo && /medicamento/i.test(tipo.descripcion || ''));
+}
+
+/* ========================================================================
+   ARRANQUE
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', init);
+  /* ========================================================================
+   GRÁFICA PRINCIPAL
+   ======================================================================== */
+const CHART_COLOR_CRICOSO   = '#ef7a3c';
+const CHART_COLOR_DROGADO   = '#2f7dd6';
+const CHART_COLOR_EMOCIONAL_DEFAULT = '#2bb8ab';
+
+function horaToMinutes(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return null;
+  return d.getHours()*60 + d.getMinutes();
+}
+
+function formatHourTick(mins){
+  const h = Math.floor(mins/60);
+  const m = mins%60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+
+function renderChart(){
+  const ctx = $('#mainChart').getContext('2d');
+  const emptyEl = $('#chartEmpty');
+
+  if(State.chart){ State.chart.destroy(); State.chart = null; }
+
+  const regs = State.registros || [];
+
+  if(regs.length===0){
+    emptyEl.style.display = 'flex';
+    State.chart = new Chart(ctx, buildChartConfig([], []));
+    return;
+  }
+  emptyEl.style.display = 'none';
+
+  // Conservar TODOS los puntos con su posición temporal.
+  // Los valores null se mantienen como null para interrumpir las líneas.
+  const puntos = regs.map(r => ({
+    x: horaToMinutes(r.fecha_hora),
+    yCricoso:   r.intensidad_cricoso,   // null o 0-10
+    yDrogado:   r.intensidad_drogado,   // null o 0-10
+    yEmocional: r.intensidad_emocional, // null o 0-10
+    emocionId:  r.emocion_id,
+    raw: r
+  })).filter(p => p.x !== null);
+
+  puntos.sort((a,b) => a.x - b.x);
+
+  State.chart = new Chart(ctx, buildChartConfig(puntos, State.eventos));
+}
+
+function buildChartConfig(puntos, eventos){
+  // Conservar todos los puntos; los valores null interrumpen la línea (spanGaps:false)
+  const dataCricoso = puntos.map(p => ({ x: p.x, y: p.yCricoso, raw: p.raw }));
+  const dataDrogado = puntos.map(p => ({ x: p.x, y: p.yDrogado, raw: p.raw }));
+  const dataEmocional = puntos.map(p => ({
+    x: p.x, y: p.yEmocional, emocionId: p.emocionId, raw: p.raw
+  }));
+
+  // Anotaciones de eventos (iconos sobre la línea temporal)
+  const annotations = {};
+  (eventos || []).forEach((ev, idx) => {
+    const mins = horaToMinutes(ev.fecha_hora);
+    if(mins === null) return;
+    const tipo = State.tiposEvento.find(t => t.id === ev.tipo_evento_id);
+    const icono = tipo ? (tipo.icono || '📌') : '📌';
+    // Alternar posición vertical para evitar encimado
+    const yVal = 9.4 - (idx % 3) * 0.7;
+    annotations['ev'+idx] = {
+      type: 'label',
+      xValue: mins,
+      yValue: yVal,
+      content: icono,
+      font: { size: 20 },
+      callout: { display: false },
+      _eventoId: ev.id
+    };
+    annotations['evLine'+idx] = {
+      type: 'line',
+      xMin: mins, xMax: mins,
+      yMin: 0, yMax: yVal - 0.4,
+      borderColor: 'rgba(239,122,60,.2)',
+      borderWidth: 1,
+      borderDash: [3,3]
+    };
+  });
+
+  return {
+    type: 'line',
+    data: {
+      datasets: [
+        {
+          label: 'Cricoso',
+          data: dataCricoso,
+          borderColor: CHART_COLOR_CRICOSO,
+          backgroundColor: CHART_COLOR_CRICOSO + '22',
+          borderWidth: 2.5,
+          pointRadius: ctx => ctx.raw?.y != null ? 5 : 0,
+          pointHoverRadius: ctx => ctx.raw?.y != null ? 7 : 0,
+          pointBackgroundColor: CHART_COLOR_CRICOSO,
+          tension: 0.25,
+          spanGaps: false,
+          parsing: false,
+          _kind: 'cricoso'
+        },
+        {
+          label: 'Drogado',
+          data: dataDrogado,
+          borderColor: CHART_COLOR_DROGADO,
+          backgroundColor: CHART_COLOR_DROGADO + '22',
+          borderWidth: 2.5,
+          pointRadius: ctx => ctx.raw?.y != null ? 5 : 0,
+          pointHoverRadius: ctx => ctx.raw?.y != null ? 7 : 0,
+          pointBackgroundColor: CHART_COLOR_DROGADO,
+          tension: 0.25,
+          spanGaps: false,
+          parsing: false,
+          _kind: 'drogado'
+        },
+        {
+          label: 'Emocional',
+          data: dataEmocional,
+          borderColor: ctx => {
+            if(!ctx.p1 || !ctx.p1.raw) return CHART_COLOR_EMOCIONAL_DEFAULT;
+            const emotionId = ctx.p1.raw.emocionId;
+            const emo = State.emociones.find(e => e.id === emotionId);
+            return emo ? normalizeColor(emo.color_hex) : CHART_COLOR_EMOCIONAL_DEFAULT;
+          },
+          borderWidth: 3,
+          pointRadius: ctx => (ctx.raw?.y != null) ? (ctx.raw?.emocionId ? 6 : 4) : 0,
+          pointHoverRadius: ctx => ctx.raw?.y != null ? 8 : 0,
+          pointBackgroundColor: ctx => {
+            if(!ctx.raw) return CHART_COLOR_EMOCIONAL_DEFAULT;
+            const emotionId = ctx.raw.emocionId;
+            const emo = State.emociones.find(e => e.id === emotionId);
+            return emo ? normalizeColor(emo.color_hex) : CHART_COLOR_EMOCIONAL_DEFAULT;
+          },
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          tension: 0.25,
+          spanGaps: false,
+          parsing: false,
+          fill: false,
+          _kind: 'emocional'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'nearest', intersect: false, axis: 'x' },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: items => {
+              const it = items[0];
+              if(!it || it.parsed.y == null) return '';
+              return formatHourTick(it.parsed.x);
+            },
+            label: it => {
+              if(it.parsed.y == null) return null;
+              const kind = it.dataset._kind;
+              const label = kind==='cricoso' ? 'Cricoso' : kind==='drogado' ? 'Drogado' : 'Emocional';
+              return `${label}: ${it.parsed.y}`;
+            }
+          },
+          filter: it => it.parsed.y != null
+        },
+        annotation: { annotations }
+      },
+      scales: {
+        x: {
+          type: 'linear',
+          min: 0,
+          max: 24*60,
+          ticks: {
+            stepSize: 120,
+            color: '#8a95a8',
+            callback: v => formatHourTick(v),
+            maxRotation: 0,
+            autoSkip: true,
+            autoSkipPadding: 14,
+            font: { family: 'JetBrains Mono', size: 10 }
+          },
+          grid: { color: 'rgba(227,232,239,.6)' }
+        },
+        y: {
+          min: 0,
+          max: 10,
+          ticks: {
+            stepSize: 1,
+            color: '#8a95a8',
+            font: { family: 'JetBrains Mono', size: 10 }
+          },
+          grid: { color: 'rgba(227,232,239,.6)' }
+        }
+      },
+      onClick: (evt, elements, chart) => {
+        // Prioridad 1: elementos (puntos de datos)
+        if(elements && elements.length>0){
+          const el = elements[0];
+          const ds = chart.data.datasets[el.datasetIndex];
+          const point = ds.data[el.index];
+          if(point && point.raw && point.raw.y != null){
+            openMedicionDetail(point.raw.raw || point.raw);
+            return;
+          }
+        }
+        // Prioridad 2: anotaciones de eventos
+        const foundId = findEventoAtPixel(chart, evt);
+        if(foundId){
+          const ev = State.eventos.find(e => e.id === foundId);
+          if(ev) openEventoDetail(ev);
+        }
+      }
+    },
+    plugins: [window['chartjs-plugin-annotation']].filter(Boolean)
+  };
+}
+
+/* ========================================================================
+   DETECCIÓN DE EVENTOS EN LA GRÁFICA (precisa, compatible con móvil)
+   ======================================================================== */
+function findEventoAtPixel(chart, evt){
+  const annotations = chart.options.plugins.annotation.annotations;
+  if(!annotations) return null;
+
+  const rect = chart.canvas.getBoundingClientRect();
+  const clickX = (evt.x !== undefined) ? evt.x : (evt.clientX - rect.left);
+  const clickY = (evt.y !== undefined) ? evt.y : (evt.clientY - rect.top);
+
+  // Escala para tolerancia en píxeles reales
+  const scaleX = chart.canvas.width  / rect.width;
+  const scaleY = chart.canvas.height / rect.height;
+  const px = clickX * scaleX;
+  const py = clickY * scaleY;
+
+  let bestId = null;
+  let bestDist = 30 * Math.max(scaleX, scaleY); // umbral en píxeles del canvas
+
+  for(const key in annotations){
+    const a = annotations[key];
+    if(a.type !== 'label' || !a._eventoId) continue;
+
+    // Convertir coordenadas del annotation a píxeles del canvas
+    const xPix = chart.scales.x.getPixelForValue(a.xValue);
+    const yPix = chart.scales.y.getPixelForValue(a.yValue);
+
+    const dx = px - xPix;
+    const dy = py - yPix;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < bestDist){
+      bestDist = dist;
+      bestId = a._eventoId;
+    }
+  }
+  return bestId;
+}
+
+/* ========================================================================
+   MODAL: DETALLE DE MEDICIÓN
+   ======================================================================== */
+function openMedicionDetail(reg){
+  const emo = reg.emocion_id ? State.emociones.find(e => e.id === reg.emocion_id) : null;
+  const emoColor = emo ? normalizeColor(emo.color_hex) : null;
+
+  const intensity = (label, val, color) => {
+    if(val === null || val === undefined) {
+      return `
+        <div class="d-flex justify-content-between align-items-center py-1">
+          <span style="color:var(--text-soft);font-size:.85rem">${label}</span>
+          <span class="mono" style="color:var(--text-muted);font-size:.85rem">Sin registro</span>
+        </div>`;
+    }
+    return `
+      <div class="d-flex justify-content-between align-items-center py-1">
+        <span style="color:var(--text-soft);font-size:.85rem">${label}</span>
+        <span class="mono" style="font-weight:600;color:${color}">${val} / 10</span>
+      </div>`;
+  };
+
+  $('#medicionDetailBody').innerHTML = `
+    <div class="mono" style="font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:6px">
+      ${esc(formatFechaLarga(State.fecha))}
+    </div>
+    <div style="font-size:1.1rem;font-weight:600;margin-bottom:12px">
+      ${esc(formatHoraLocal(reg.fecha_hora))}
+    </div>
+    ${intensity('Cricoso',   reg.intensidad_cricoso,   CHART_COLOR_CRICOSO)}
+    ${intensity('Drogado',   reg.intensidad_drogado,   CHART_COLOR_DROGADO)}
+    ${intensity('Emocional', reg.intensidad_emocional, CHART_COLOR_EMOCIONAL_DEFAULT)}
+    <hr style="margin:10px 0;border-color:var(--border-soft)">
+    <div class="d-flex justify-content-between align-items-center">
+      <span style="color:var(--text-soft);font-size:.85rem">Emoción</span>
+      <span style="font-weight:600">
+        ${emo ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${emoColor};margin-right:6px;vertical-align:middle"></span>${esc(emo.nombre)}` : '—'}
+      </span>
+    </div>
+    ${reg.observaciones ? `
+      <hr style="margin:10px 0;border-color:var(--border-soft)">
+      <div style="font-size:.85rem;color:var(--text-soft)">
+        <strong style="color:var(--text)">Observaciones:</strong><br>${esc(reg.observaciones)}
+      </div>
+    ` : ''}
+  `;
+  new bootstrap.Modal($('#modalMedicionDetail')).show();
+}
+
+/* ========================================================================
+   MODAL: DETALLE DE EVENTO
+   ======================================================================== */
+function openEventoDetail(ev){
+  const tipo = State.tiposEvento.find(t => t.id === ev.tipo_evento_id);
+  const icono = tipo ? (tipo.icono || '📌') : '📌';
+  const tipoDesc = tipo ? (tipo.descripcion || 'Evento') : 'Evento';
+
+  const isMed = /medicamento/i.test(tipoDesc);
+  const tomasDelEvento = State.tomas.filter(t => t.evento_id === ev.id);
+
+  let medHtml = '';
+  if(isMed && tomasDelEvento.length > 0){
+    const estatusLabel = { normal:'Normal', variacion:'Variación', pendiente:'Pendiente' };
+    medHtml = tomasDelEvento.map(t => {
+      const med = State.medicamentos.find(m => m.id === t.medicamento_id);
+      return `
+        <div class="p-2 mb-2" style="background:var(--orange-soft);border-radius:8px">
+          <div style="font-weight:600;color:var(--orange);font-size:.85rem">💊 ${esc(med ? med.nombre : 'Medicamento')}</div>
+          <div class="mono" style="font-size:.78rem;color:var(--text-soft);margin-top:2px">
+            Dosis: ${esc(t.dosis_referencia || '—')} · Estado: ${esc(estatusLabel[t.estatus] || t.estatus)}
+          </div>
+          ${t.comentarios ? `<div style="font-size:.82rem;color:var(--text-soft);margin-top:4px">${esc(t.comentarios)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  } else if(isMed){
+    medHtml = `<div class="p-2" style="background:var(--orange-soft);border-radius:8px;font-size:.85rem;color:var(--text-soft)">Sin registro de medicamento asociado.</div>`;
+  }
+
+  $('#eventoDetailBody').innerHTML = `
+    <div class="mono" style="font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:6px">
+      ${esc(formatFechaLarga(State.fecha))}
+    </div>
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <span style="font-size:1.6rem">${esc(icono)}</span>
+      <div>
+        <div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em">${esc(tipoDesc)}</div>
+        <div style="font-size:1.1rem;font-weight:600">${esc(formatHoraLocal(ev.fecha_hora))}</div>
+      </div>
+    </div>
+    <div style="font-weight:600;font-size:1rem;margin-bottom:6px">${esc(ev.titulo || '')}</div>
+    ${ev.descripcion ? `<div style="font-size:.88rem;color:var(--text-soft);line-height:1.5">${esc(ev.descripcion)}</div>` : ''}
+    ${medHtml}
+  `;
+  new bootstrap.Modal($('#modalEventoDetail')).show();
+}
+  /* ========================================================================
+   HISTORIAL
+   ======================================================================== */
+function renderHistorial(){
+  const wrap = $('#historialWrap');
+
+  const items = [];
+  State.registros.forEach(r => {
+    const mins = horaToMinutes(r.fecha_hora);
+    if(mins === null) return;
+    items.push({ kind:'medicion', mins, data:r });
+  });
+  State.eventos.forEach(e => {
+    const mins = horaToMinutes(e.fecha_hora);
+    if(mins === null) return;
+    items.push({ kind:'evento', mins, data:e });
+  });
+  items.sort((a,b) => a.mins - b.mins);
+
+  if(items.length === 0){
+    wrap.innerHTML = `
+      <div class="tl-empty">
+        <div style="font-size:1.4rem;margin-bottom:6px">📭</div>
+        Sin registros en este día.<br>
+        <span style="font-size:.8rem">Usa los botones de arriba para añadir mediciones o eventos.</span>
+      </div>`;
+    return;
+  }
+
+  wrap.innerHTML = '<div class="timeline">' + items.map(it => {
+    if(it.kind === 'medicion') return renderTimelineMedicion(it.data);
+    return renderTimelineEvento(it.data);
+  }).join('') + '</div>';
+
+  $$('.tl-actions [data-act]', wrap).forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleTimelineAction(btn.dataset.act, btn.dataset.kind, btn.dataset.id);
+    });
+  });
+
+  $$('.tl-card', wrap).forEach(card => {
+    card.addEventListener('click', () => {
+      const kind = card.dataset.kind;
+      const id = card.dataset.id;
+      if(kind === 'medicion'){
+        const r = State.registros.find(x => x.id === id);
+        if(r) openMedicionDetail(r);
+      } else {
+        const ev = State.eventos.find(x => x.id === id);
+        if(ev) openEventoDetail(ev);
+      }
+    });
+  });
+}
+
+function renderTimelineMedicion(r){
+  const emo = r.emocion_id ? State.emociones.find(e => e.id === r.emocion_id) : null;
+  const emoColor = emo ? normalizeColor(emo.color_hex) : null;
+
+  const intTag = (label, val, color) => {
+    if(val === null || val === undefined){
+      return `<div class="tl-int" style="opacity:.55"><span class="dot" style="background:${color}"></span>${label}: <strong>—</strong></div>`;
+    }
+    return `<div class="tl-int"><span class="dot" style="background:${color}"></span>${label}: <strong>${val}</strong></div>`;
+  };
+
+  return `
+    <div class="tl-item medicion">
+      <div class="tl-card" data-kind="medicion" data-id="${esc(r.id)}" style="cursor:pointer">
+        <div class="tl-head">
+          <span class="tl-time">${esc(formatHoraLocal(r.fecha_hora))}</span>
+          <span class="tl-type medicion">Medición</span>
+          ${emo ? `<span style="display:inline-flex;align-items:center;gap:4px;font-size:.78rem"><span style="width:8px;height:8px;border-radius:50%;background:${emoColor}"></span>${esc(emo.nombre)}</span>` : ''}
+          <div class="tl-actions">
+            <button data-act="edit" data-kind="medicion" data-id="${esc(r.id)}" title="Editar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="del" data-act="del" data-kind="medicion" data-id="${esc(r.id)}" title="Eliminar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tl-intensities">
+          ${intTag('Cricoso',   r.intensidad_cricoso,   CHART_COLOR_CRICOSO)}
+          ${intTag('Drogado',   r.intensidad_drogado,   CHART_COLOR_DROGADO)}
+          ${intTag('Emocional', r.intensidad_emocional, CHART_COLOR_EMOCIONAL_DEFAULT)}
+        </div>
+        ${r.observaciones ? `<div class="tl-desc">${esc(r.observaciones)}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderTimelineEvento(ev){
+  const tipo = State.tiposEvento.find(t => t.id === ev.tipo_evento_id);
+  const icono = tipo ? (tipo.icono || '📌') : '📌';
+  const tipoDesc = tipo ? (tipo.descripcion || 'Evento') : 'Evento';
+
+  return `
+    <div class="tl-item evento">
+      <div class="tl-card" data-kind="evento" data-id="${esc(ev.id)}" style="cursor:pointer">
+        <div class="tl-head">
+          <span class="tl-time">${esc(formatHoraLocal(ev.fecha_hora))}</span>
+          <span class="tl-type evento">${esc(icono)} ${esc(tipoDesc)}</span>
+          <div class="tl-actions">
+            <button data-act="edit" data-kind="evento" data-id="${esc(ev.id)}" title="Editar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="del" data-act="del" data-kind="evento" data-id="${esc(ev.id)}" title="Eliminar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tl-title">${esc(ev.titulo || '')}</div>
+        ${ev.descripcion ? `<div class="tl-desc">${esc(ev.descripcion)}</div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+/* ========================================================================
+   ACCIONES DEL HISTORIAL
+   ======================================================================== */
+async function handleTimelineAction(act, kind, id){
+  if(act === 'edit'){
+    if(kind === 'medicion'){
+      const r = State.registros.find(x => x.id === id);
+      if(r) openMedicionForm(r);
+    } else {
+      const ev = State.eventos.find(x => x.id === id);
+      if(ev) openEventoForm(ev);
+    }
+  } else if(act === 'del'){
+    const label = kind === 'medicion' ? 'esta medición' : 'este evento';
+    const ok = await askConfirm('Eliminar registro', `¿Deseas eliminar ${label}? Esta acción no se puede deshacer.`);
+    if(!ok) return;
+    if(kind === 'medicion') await deleteMedicion(id);
+    else await deleteEvento(id);
+  }
+}
+
+/* ========================================================================
+   FORMULARIO: NUEVA / EDITAR MEDICIÓN
+   ======================================================================== */
+const modalMedicion = new bootstrap.Modal($('#modalNuevaMedicion'));
+
+function openMedicionForm(reg){
+  $('#medEditId').value = '';
+  $('#medicionFormTitle').textContent = 'Nueva medición';
+  $('#medHora').value = horaAhoraLocal();
+  setSliderValue('medCricoso',   'medCricosoVal',   'rowCricoso',   'cricoso',   null);
+  setSliderValue('medDrogado',   'medDrogadoVal',   'rowDrogado',   'drogado',   null);
+  setSliderValue('medEmocional', 'medEmocionalVal', 'rowEmocional', 'emocional', null);
+  $('#medEmocion').value = '';
+  $('#medObs').value = '';
+
+  if(reg){
+    $('#medEditId').value = reg.id;
+    $('#medicionFormTitle').textContent = 'Editar medición';
+    $('#medHora').value = formatHoraLocal(reg.fecha_hora);
+    setSliderValue('medCricoso',   'medCricosoVal',   'rowCricoso',   'cricoso',   reg.intensidad_cricoso);
+    setSliderValue('medDrogado',   'medDrogadoVal',   'rowDrogado',   'drogado',   reg.intensidad_drogado);
+    setSliderValue('medEmocional', 'medEmocionalVal', 'rowEmocional', 'emocional', reg.intensidad_emocional);
+    $('#medEmocion').value = reg.emocion_id || '';
+    $('#medObs').value = reg.observaciones || '';
+  }
+  modalMedicion.show();
+}
+
+async function saveMedicion(){
+  if(State.savingMedicion) return;
+
+  const editId    = $('#medEditId').value;
+  const hora      = $('#medHora').value;
+  const cricoso   = getSliderValue('cricoso');    // null o 0-10
+  const drogado   = getSliderValue('drogado');    // null o 0-10
+  const emocional = getSliderValue('emocional');  // null o 0-10
+  const emocionId = $('#medEmocion').value ? parseInt($('#medEmocion').value, 10) : null;
+  const obs       = $('#medObs').value.trim();
+
+  if(!hora){ toast('La hora es obligatoria', 'err'); return; }
+  if(cricoso===null && drogado===null && emocional===null && emocionId===null){
+    toast('Registra al menos una intensidad o emoción', 'err'); return;
+  }
+
+  const fechaHoraISO = buildDateTimeISO(State.fecha, hora);
+  const payload = {
+    dia_id: State.diaId,
+    fecha_hora: fechaHoraISO,
+    intensidad_cricoso: cricoso,
+    intensidad_drogado: drogado,
+    intensidad_emocional: emocional,
+    emocion_id: emocionId,
+    observaciones: obs || null
+  };
+
+  State.savingMedicion = true;
+  $('#btnSaveMedicion').disabled = true;
+  try{
+    if(editId){
+      // Seguridad: filtrar también por dia_id
+      const { error } = await sb.from('registros_emocionales')
+        .update(payload)
+        .eq('id', editId)
+        .eq('dia_id', State.diaId);
+      if(error) throw error;
+      toast('Medición actualizada', 'ok');
+    } else {
+      const { error } = await sb.from('registros_emocionales').insert(payload);
+      if(error) throw error;
+      toast('Medición registrada', 'ok');
+    }
+    modalMedicion.hide();
+    await loadRegistrosYEventos();
+    renderChart();
+    renderHistorial();
+  }catch(e){
+    toast('Error al guardar: '+e.message, 'err');
+  }finally{
+    State.savingMedicion = false;
+    $('#btnSaveMedicion').disabled = false;
+  }
+}
+
+async function deleteMedicion(id){
+  try{
+    // Seguridad: filtrar también por dia_id
+    const { error } = await sb.from('registros_emocionales')
+      .delete()
+      .eq('id', id)
+      .eq('dia_id', State.diaId);
+    if(error) throw error;
+    toast('Medición eliminada', 'ok');
+    await loadRegistrosYEventos();
+    renderChart();
+    renderHistorial();
+  }catch(e){
+    toast('Error al eliminar: '+e.message, 'err');
+  }
+}
+
+/* ========================================================================
+   FORMULARIO: NUEVO / EDITAR EVENTO
+   ======================================================================== */
+const modalEvento = new bootstrap.Modal($('#modalNuevoEvento'));
+const modalEventoBS = modalEvento; // referencia
+
+function openEventoForm(ev){
+  $('#evEditId').value = '';
+  $('#eventoFormTitle').textContent = 'Nuevo evento';
+  $('#evHora').value = horaAhoraLocal();
+  $('#evTitulo').value = '';
+  $('#evDesc').value = '';
+  $('#evDosis').value = '';
+  $('#evEstatus').value = 'normal';
+  $('#evComentarios').value = '';
+  $('#evMed').value = '';
+  if(State.tiposEvento.length>0) $('#evTipo').value = State.tiposEvento[0].id;
+  onTipoEventoChange();
+
+  if(ev){
+    $('#evEditId').value = ev.id;
+    $('#eventoFormTitle').textContent = 'Editar evento';
+    $('#evTipo').value = ev.tipo_evento_id;
+    $('#evHora').value = formatHoraLocal(ev.fecha_hora);
+    $('#evTitulo').value = ev.titulo || '';
+    $('#evDesc').value = ev.descripcion || '';
+    onTipoEventoChange();
+
+    const isMed = esTipoMedicamento(ev.tipo_evento_id);
+    if(isMed){
+      const toma = State.tomas.find(t => t.evento_id === ev.id);
+      if(toma){
+        $('#evMed').value = toma.medicamento_id || '';
+        $('#evDosis').value = toma.dosis_referencia || '';
+        $('#evEstatus').value = toma.estatus || 'normal';
+        $('#evComentarios').value = toma.comentarios || '';
+      }
+    }
+  }
+  modalEvento.show();
+}
+
+async function saveEvento(){
+  if(State.savingEvento) return;
+
+  const editId    = $('#evEditId').value;
+  const tipoId    = parseInt($('#evTipo').value, 10);
+  const hora      = $('#evHora').value;
+  const titulo    = $('#evTitulo').value.trim();
+  const desc      = $('#evDesc').value.trim();
+
+  if(!tipoId){ toast('Selecciona un tipo de evento', 'err'); return; }
+  if(!hora){ toast('La hora es obligatoria', 'err'); return; }
+  if(!titulo){ toast('El título es obligatorio', 'err'); return; }
+
+  const isMed = esTipoMedicamento(tipoId);
+
+  // Si es medicamento, validar que haya uno seleccionado
+  if(isMed){
+    const medId = $('#evMed').value;
+    if(!medId){
+      toast('Debes seleccionar un medicamento para este tipo de evento', 'err');
+      return;
+    }
+  }
+
+  const payloadEvento = {
+    dia_id: State.diaId,
+    tipo_evento_id: tipoId,
+    fecha_hora: buildDateTimeISO(State.fecha, hora),
+    titulo,
+    descripcion: desc || null
+  };
+
+  State.savingEvento = true;
+  $('#btnSaveEvento').disabled = true;
+
+  try{
+    let eventoId;
+
+    if(editId){
+      // Actualizar evento (con filtro de dia_id por seguridad)
+      const { error } = await sb.from('eventos')
+        .update(payloadEvento)
+        .eq('id', editId)
+        .eq('dia_id', State.diaId);
+      if(error) throw error;
+      eventoId = editId;
+    } else {
+      const { data, error } = await sb.from('eventos')
+        .insert(payloadEvento)
+        .select('id')
+        .single();
+      if(error) throw error;
+      eventoId = data.id;
+    }
+
+    // Gestionar toma de medicamento
+    if(isMed){
+      const medId       = $('#evMed').value;
+      const dosis       = $('#evDosis').value.trim();
+      const estatus     = $('#evEstatus').value;
+      const comentarios = $('#evComentarios').value.trim();
+
+      const tomaExistente = State.tomas.find(t => t.evento_id === eventoId);
+      const payloadToma = {
+        evento_id: eventoId,
+        medicamento_id: medId,
+        dosis_referencia: dosis || null,
+        estatus,
+        comentarios: comentarios || null
+      };
+
+      let tomaOk = false;
+      let tomaErr = null;
+      try{
+        if(tomaExistente){
+          const { error } = await sb.from('tomas_medicamentos')
+            .update(payloadToma)
+            .eq('id', tomaExistente.id);
+          if(error) throw error;
+        } else {
+          const { error } = await sb.from('tomas_medicamentos').insert(payloadToma);
+          if(error) throw error;
+        }
+        tomaOk = true;
+      }catch(tErr){
+        tomaErr = tErr;
+      }
+
+      if(!tomaOk){
+        // No cerrar el modal, informar al usuario
+        toast('El evento se guardó pero la toma de medicamento no pudo registrarse: ' + (tomaErr?.message || 'error desconocido'), 'err', 6000);
+        // Recargar para reflejar el evento ya guardado
+        await loadRegistrosYEventos();
+        renderChart();
+        renderHistorial();
+        // Mantener modal abierto para que el usuario pueda reintentar o cancelar
+        State.savingEvento = false;
+        $('#btnSaveEvento').disabled = false;
+        return;
+      }
+    } else {
+      // Si el evento ya NO es de tipo medicamento pero tenía una toma asociada, eliminarla
+      const tomaExistente = State.tomas.find(t => t.evento_id === eventoId);
+      if(tomaExistente){
+        try{
+          await sb.from('tomas_medicamentos')
+            .delete()
+            .eq('id', tomaExistente.id)
+            .eq('evento_id', eventoId);
+        }catch(e){
+          console.warn('No se pudo eliminar toma huérfana:', e);
+        }
+      }
+    }
+
+    toast(editId ? 'Evento actualizado' : 'Evento registrado', 'ok');
+    modalEvento.hide();
+    await loadRegistrosYEventos();
+    renderChart();
+    renderHistorial();
+  }catch(e){
+    toast('Error al guardar: '+e.message, 'err');
+  }finally{
+    State.savingEvento = false;
+    $('#btnSaveEvento').disabled = false;
+  }
+}
+
+async function deleteEvento(id){
+  try{
+    // Seguridad: filtrar también por dia_id. Las tomas se eliminan en cascada.
+    const { error } = await sb.from('eventos')
+      .delete()
+      .eq('id', id)
+      .eq('dia_id', State.diaId);
+    if(error) throw error;
+    toast('Evento eliminado', 'ok');
+    await loadRegistrosYEventos();
+    renderChart();
+    renderHistorial();
+  }catch(e){
+    toast('Error al eliminar: '+e.message, 'err');
+  }
+}
+
+/* ========================================================================
+   NOTAS GENERALES
+   ======================================================================== */
+async function saveNotes(){
+  if(State.savingNotes) return;
+  const notas = $('#notesArea').value;
+  const status = $('#notesStatus');
+
+  State.savingNotes = true;
+  $('#btnSaveNotes').disabled = true;
+  status.className = 'notes-status saving';
+  status.textContent = 'Guardando...';
+
+  try{
+    // Seguridad: filtrar por id y usuario (RLS ya protege, pero reforzamos con dia_id conocido)
+    const { error } = await sb.from('dias')
+      .update({ notas_generales: notas || null })
+      .eq('id', State.diaId);
+    if(error) throw error;
+    status.className = 'notes-status ok';
+    status.textContent = '✓ Guardado';
+    setTimeout(() => { if(status.textContent === '✓ Guardado') status.textContent = ''; }, 2500);
+  }catch(e){
+    status.className = 'notes-status err';
+    status.textContent = 'Error al guardar: '+e.message;
+  }finally{
+    State.savingNotes = false;
+    $('#btnSaveNotes').disabled = false;
+  }
+}
+</script>
+</body>
+</html>
