@@ -1450,5 +1450,26 @@ $('#btnExportPDF').addEventListener('click', async () => {
   }
 });
 </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        './service-worker.js'
+      );
+
+      console.log(
+        'PWA: Service Worker registrado correctamente',
+        registration.scope
+      );
+    } catch (error) {
+      console.error(
+        'PWA: Error al registrar Service Worker:',
+        error
+      );
+    }
+  });
+}
+</script>
 </body>
 </html>
