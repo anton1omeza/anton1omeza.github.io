@@ -84,8 +84,26 @@ body{background:
 .cal-day.today{border-color:var(--turquoise);box-shadow:0 0 0 1px var(--turquoise) inset}
 .cal-day .dow-num{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;color:var(--white);line-height:1}
 .cal-day .color-bar{position:absolute;top:0;left:0;right:0;height:3px;border-radius:8px 8px 0 0}
-.cal-day .emoji-grid{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;font-size:clamp(.75rem,2.2vw,1.05rem);line-height:1;padding:2px}
-.cal-day .emoji-grid span{display:flex;align-items:center;justify-content:center}
+
+/* CORRECCIÓN 1: Cuadrícula fija 2x2 para emojis, sin relleno ficticio */
+.cal-day .emoji-grid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  font-size: clamp(.7rem, 2.2vw, 1rem);
+  line-height: 1;
+  padding: 2px;
+  gap: 2px;
+  width: 100%;
+}
+.cal-day .emoji-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .event-item{display:flex;gap:.8rem;padding:.8rem;background:var(--panel);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;transition:all .2s}
 .event-item:hover{border-color:var(--turquoise)}
@@ -152,7 +170,6 @@ body{background:
   .pc-grid{grid-template-columns:repeat(4,1fr);gap:.3rem}
   .pc-unit{padding:.5rem .2rem}
   .cal-day{min-height:50px;padding:.25rem}
-  .cal-day .emoji-grid{font-size:.75rem}
 }
 @media (max-width:480px){
   .user-badge span.uname{display:none}
@@ -450,7 +467,7 @@ body{background:
       <div class="row g-3">
         <div class="col-lg-8">
           <div class="chart-wrap">
-            <div class="mono" style="font-size:.7rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.5rem">MEDICIONES CRONOLÓGICAS (color = emoción)</div>
+            <div class="mono" style="font-size:.7rem;letter-spacing:.2em;color:var(--turquoise);margin-bottom:.5rem">MEDICIONES CRONOLÓGICAS · segmentos y puntos coloreados por emoción</div>
             <canvas id="chartIntensidades"></canvas>
           </div>
         </div>
@@ -565,8 +582,6 @@ body{background:
 
 /* ========================================================================
    CONFIGURACIÓN SUPABASE
-   Reemplaza estos valores por los de tu proyecto.
-   Usa SIEMPRE la publishable key (anon), NUNCA service_role.
    ======================================================================== */
 const SUPABASE_URL  = 'https://TU_PROYECTO.supabase.co';
 const SUPABASE_ANON = 'TU_ANON_KEY';
@@ -671,7 +686,7 @@ function toast(msg, type='info', ms=3500){
 }
 
 /* ========================================================================
-   MODAL DE CONFIRMACIÓN (listeners únicos)
+   MODAL DE CONFIRMACIÓN
    ======================================================================== */
 let _confirmResolver = null;
 const confirmModalEl = $('#confirmModal');
@@ -792,10 +807,18 @@ async function onSession(user){
       .eq('id', user.id)
       .maybeSingle();
     if(error) throw error;
-    State.profile = perfil || { id: user.id, nombre: (user.email||'').split('@')[0] };
-    $('#userName').textContent = State.profile.nombre || 'Usuario';
-    $('#pfEmail').value = user.email || '';
-    $('#pfNombre').value = State.profile.nombre || '';
+    if(!perfil){
+      State.profile = null;
+      $('#userName').textContent = 'Sin perfil';
+      toast('No se encontró tu perfil. Contacta al administrador o vuelve a iniciar sesión.', 'error', 6000);
+      $('#pfEmail').value = user.email || '';
+      $('#pfNombre').value = '';
+    } else {
+      State.profile = perfil;
+      $('#userName').textContent = perfil.nombre || 'Usuario';
+      $('#pfEmail').value = user.email || '';
+      $('#pfNombre').value = perfil.nombre || '';
+    }
   }catch(e){
     toast('Error al cargar perfil: '+e.message, 'error');
   }
@@ -825,7 +848,6 @@ async function loadCatalogs(){
     selTipo.innerHTML = State.tiposEvento.map(t =>
       `<option value="${t.id}">${esc(t.icono)} ${esc(t.nombre)}</option>`).join('');
 
-    // Listener único para cambio de tipo
     if(State.tipoChangeHandler) selTipo.removeEventListener('change', State.tipoChangeHandler);
     State.tipoChangeHandler = onTipoChange;
     selTipo.addEventListener('change', State.tipoChangeHandler);
@@ -892,9 +914,10 @@ function initDefaultDates(){
   }
   sb.auth.onAuthStateChange((event, session) => {
     if(event === 'SIGNED_IN' && session && session.user){
-      onSession(session.user);
+      const u = session.user;
+      queueMicrotask(() => { onSession(u); });
     } else if(event === 'SIGNED_OUT'){
-      location.reload();
+      queueMicrotask(() => { location.reload(); });
     }
   });
 })();
@@ -1071,6 +1094,7 @@ function renderPanicCounter(){
 
 /* ========================================================================
    CALENDARIO
+   CORRECCIÓN 1: Cuadrícula fija 2x2, solo emojis existentes, sin relleno.
    ======================================================================== */
 const DOW = ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -1114,21 +1138,23 @@ async function loadCalendar(){
     const diasIds = [];
     (dias||[]).forEach(d => { diasMap[d.fecha] = d.id; diasIds.push(d.id); });
 
-    // Emoción predominante por día (RPC en paralelo)
     const emocionPorDia = {};
+    const errorPorDia   = {};
     if(diasIds.length>0){
       const proms = diasIds.map(id =>
-        sb.rpc('obtener_emocion_predominante', { p_dia_id: id }).then(r => ({ id, data: r.data, error: r.error }))
+        sb.rpc('obtener_emocion_predominante', { p_dia_id: id })
+          .then(res => ({ id, data: res.data, error: res.error }))
       );
       const resArr = await Promise.all(proms);
-      resArr.forEach(r => {
-        if(!r.error && r.data && r.data.length>0){
-          emocionPorDia[r.id] = r.data[0];
+      resArr.forEach(res => {
+        if(res.error){
+          errorPorDia[res.id] = true;
+        } else if(res.data && res.data.length>0){
+          emocionPorDia[res.id] = res.data[0];
         }
       });
     }
 
-    // Eventos del mes con sus tipos (ordenados cronológicamente)
     let eventosDelMes = [];
     if(diasIds.length>0){
       const { data: evs, error: eErr } = await sb.from('eventos')
@@ -1139,7 +1165,6 @@ async function loadCalendar(){
       eventosDelMes = evs || [];
     }
 
-    // Agrupar eventos por día, limitando a los primeros 4 cronológicos
     const eventosPorDia = {};
     eventosDelMes.forEach(ev => {
       if(!eventosPorDia[ev.dia_id]) eventosPorDia[ev.dia_id] = [];
@@ -1149,7 +1174,6 @@ async function loadCalendar(){
       }
     });
 
-    // Construir cuadrícula
     const primerDia = new Date(State.calYear, State.calMonth, 1);
     let offset = primerDia.getDay() - 1;
     if(offset < 0) offset = 6;
@@ -1165,32 +1189,30 @@ async function loadCalendar(){
       const diaId = diasMap[fechaStr];
       const isToday = fechaStr === hoyStr;
       const emocion = diaId ? emocionPorDia[diaId] : null;
-      const colorBar = emocion ? `<div class="color-bar" style="background:${esc(emocion.color_hex || '#31D6C6')}"></div>` : '';
-      const emojis = diaId ? (eventosPorDia[diaId] || []) : [];
+      const hayErrorEmocion = diaId ? !!errorPorDia[diaId] : false;
 
-      // Cuadrícula de emojis DINÁMICA (no siempre 2x2 con vacíos)
-      let emojiHtml = '';
-      if(emojis.length > 0){
-        let gridStyle = '';
-        let cells = '';
-        if(emojis.length === 1){
-          gridStyle = 'display:flex;justify-content:center;align-items:center;';
-          cells = `<span>${esc(emojis[0])}</span>`;
-        } else if(emojis.length === 2){
-          gridStyle = 'display:grid;grid-template-columns:1fr 1fr;align-items:center;';
-          cells = emojis.map(e => `<span>${esc(e)}</span>`).join('');
-        } else {
-          // 3 o más: cuadrícula 2x2
-          gridStyle = 'display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;';
-          for(let i=0;i<4;i++){
-            cells += emojis[i] ? `<span>${esc(emojis[i])}</span>` : '<span></span>';
-          }
-        }
-        emojiHtml = `<div class="emoji-grid" style="${gridStyle}">${cells}</div>`;
+      let colorBar = '';
+      if(emocion && emocion.color_hex){
+        colorBar = `<div class="color-bar" style="background:${esc(emocion.color_hex)}"></div>`;
+      } else if(hayErrorEmocion){
+        colorBar = `<div class="color-bar" style="background:rgba(255,77,109,.5)"></div>`;
       }
 
+      const emojis = diaId ? (eventosPorDia[diaId] || []) : [];
+      let emojiHtml = '';
+      if(emojis.length > 0){
+        // CORRECCIÓN: Tomar máximo 4 y generar solo los spans existentes
+        const maxEmojis = emojis.slice(0, 4);
+        const cells = maxEmojis.map(e => `<span>${esc(e)}</span>`).join('');
+        emojiHtml = `<div class="emoji-grid">${cells}</div>`;
+      }
+
+      const titleAttr = hayErrorEmocion
+        ? 'title="No se pudo determinar la emoción predominante"'
+        : '';
+
       html += `
-        <div class="cal-day ${isToday?'today':''}" data-fecha="${fechaStr}" data-diaid="${diaId||''}">
+        <div class="cal-day ${isToday?'today':''}" data-fecha="${fechaStr}" data-diaid="${diaId||''}" ${titleAttr}>
           ${colorBar}
           <div class="dow-num">${d}</div>
           ${emojiHtml}
@@ -1208,299 +1230,6 @@ async function loadCalendar(){
     grid.innerHTML = `<div class="text-red" style="grid-column:1/-1;padding:1rem">Error: ${esc(e.message)}</div>`;
   }
 }
-  /* ========================================================================
-   PERFIL
-   ======================================================================== */
-let perfilSubmitting = false;
-$('#formPerfil').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if(perfilSubmitting) return;
-  perfilSubmitting = true;
-  $('#btnSubmitPerfil').disabled = true;
-  const nombre = $('#pfNombre').value.trim();
-  if(!nombre){ toast('El nombre es obligatorio', 'error'); perfilSubmitting=false; $('#btnSubmitPerfil').disabled=false; return; }
-  try{
-    const { error } = await sb.from('perfiles')
-      .update({ nombre })
-      .eq('id', State.user.id);
-    if(error) throw error;
-    State.profile.nombre = nombre;
-    $('#userName').textContent = nombre;
-    toast('Perfil actualizado', 'success');
-  }catch(e){
-    toast('Error: '+e.message, 'error');
-  } finally {
-    perfilSubmitting = false;
-    $('#btnSubmitPerfil').disabled = false;
-  }
-});
-
-/* ========================================================================
-   MEDICAMENTOS
-   ======================================================================== */
-async function loadMedicamentos(){
-  const wrap = $('#medList');
-  wrap.innerHTML = '<div class="loading"><div class="spinner"></div> Cargando...</div>';
-  try{
-    const { data, error } = await sb.from('medicamentos')
-      .select('id,nombre,dosis_referencia,observaciones,activo')
-      .eq('usuario_id', State.user.id)
-      .order('nombre');
-    if(error) throw error;
-    State.medicamentos = data || [];
-    if(State.medicamentos.length===0){
-      wrap.innerHTML = '<div class="text-muted-c" style="padding:1rem;text-align:center">No tienes medicamentos registrados.</div>';
-      return;
-    }
-    wrap.innerHTML = State.medicamentos.map(m => `
-      <div class="med-item ${m.activo?'':'inactive'}">
-        <div>
-          <div class="med-name">${esc(m.nombre)} ${m.activo?'':'<span class="mono text-muted-c" style="font-size:.7rem">(desactivado)</span>'}</div>
-          ${m.dosis_referencia ? `<div class="med-dose">${esc(m.dosis_referencia)}</div>` : ''}
-          ${m.observaciones ? `<div class="text-muted-c" style="font-size:.78rem;margin-top:.2rem">${esc(m.observaciones)}</div>` : ''}
-        </div>
-        <div class="med-actions">
-          <button class="btn btn-ghost" data-edit="${m.id}" style="padding:.3rem .6rem;font-size:.78rem">Editar</button>
-          <button class="btn btn-danger-soft" data-toggle="${m.id}">${m.activo?'Desactivar':'Activar'}</button>
-        </div>
-      </div>
-    `).join('');
-
-    $$('#medList [data-edit]').forEach(b => b.addEventListener('click', () => editMed(b.dataset.edit)));
-    $$('#medList [data-toggle]').forEach(b => b.addEventListener('click', () => toggleMed(b.dataset.toggle)));
-  }catch(e){
-    wrap.innerHTML = `<div class="text-red" style="padding:1rem">Error: ${esc(e.message)}</div>`;
-  }
-}
-
-function editMed(id){
-  const m = State.medicamentos.find(x => x.id === id);
-  if(!m) return;
-  $('#medEditId').value = m.id;
-  $('#medNombre').value = m.nombre || '';
-  $('#medDosis').value = m.dosis_referencia || '';
-  $('#medObs').value = m.observaciones || '';
-  $('#medSubmitBtn').textContent = 'Actualizar';
-  $('#medNombre').focus();
-}
-
-async function toggleMed(id){
-  const m = State.medicamentos.find(x => x.id === id);
-  if(!m) return;
-  const nuevoEstado = !m.activo;
-  const accion = nuevoEstado ? 'activar' : 'desactivar';
-  const ok = await askConfirm(`${accion.charAt(0).toUpperCase()+accion.slice(1)} medicamento`, `¿Deseas ${accion} "${m.nombre}"?`);
-  if(!ok) return;
-  try{
-    const { error } = await sb.from('medicamentos').update({ activo: nuevoEstado }).eq('id', id);
-    if(error) throw error;
-    toast(`Medicamento ${accion}do`, 'success');
-    loadMedicamentos();
-  }catch(e){
-    toast('Error: '+e.message, 'error');
-  }
-}
-
-let medSubmitting = false;
-$('#formMed').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if(medSubmitting) return;
-  medSubmitting = true;
-  $('#medSubmitBtn').disabled = true;
-  const editId = $('#medEditId').value;
-  const nombre = $('#medNombre').value.trim();
-  const dosis  = $('#medDosis').value.trim();
-  const obs    = $('#medObs').value.trim();
-  if(!nombre){ toast('El nombre es obligatorio', 'error'); medSubmitting=false; $('#medSubmitBtn').disabled=false; return; }
-
-  try{
-    if(editId){
-      const { error } = await sb.from('medicamentos')
-        .update({ nombre, dosis_referencia: dosis||null, observaciones: obs||null })
-        .eq('id', editId);
-      if(error) throw error;
-      toast('Medicamento actualizado', 'success');
-    } else {
-      const { error } = await sb.from('medicamentos')
-        .insert({
-          usuario_id: State.user.id,
-          nombre,
-          dosis_referencia: dosis||null,
-          observaciones: obs||null,
-          activo: true
-        });
-      if(error) throw error;
-      toast('Medicamento agregado', 'success');
-    }
-    $('#medEditId').value = '';
-    $('#medNombre').value = '';
-    $('#medDosis').value = '';
-    $('#medObs').value = '';
-    $('#medSubmitBtn').textContent = 'Agregar';
-    loadMedicamentos();
-  }catch(e){
-    toast('Error: '+e.message, 'error');
-  } finally {
-    medSubmitting = false;
-    $('#medSubmitBtn').disabled = false;
-  }
-});
-
-/* ========================================================================
-   REGISTRO DE ACONTECIMIENTOS
-   ======================================================================== */
-let eventoSubmitting = false;
-$('#formEvento').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if(eventoSubmitting) return;
-  eventoSubmitting = true;
-  $('#btnSubmitEvento').disabled = true;
-
-  const tipoId    = parseInt($('#evTipo').value, 10);
-  const titulo    = $('#evTitulo').value.trim();
-  const desc      = $('#evDesc').value.trim();
-  const fechaStr  = $('#evFecha').value;
-  const fechaHora = parseLocalDateTime(fechaStr);
-  if(!fechaHora){ toast('Fecha y hora inválidas', 'error'); eventoSubmitting=false; $('#btnSubmitEvento').disabled=false; return; }
-
-  const tipo = State.tiposEvento.find(t => t.id === tipoId);
-  const isMed = tipo && /medicamento/i.test(tipo.nombre);
-
-  try{
-    // 1) Obtener o crear el día
-    const fechaDia = formatLocalDate(fechaHora);
-    const { data: diaId, error: dErr } = await sb.rpc('obtener_o_crear_dia', {
-      p_usuario_id: State.user.id,
-      p_fecha: fechaDia
-    });
-    if(dErr) throw dErr;
-
-    // 2) Insertar evento
-    const { data: evento, error: evErr } = await sb.from('eventos')
-      .insert({
-        dia_id: diaId,
-        tipo_evento_id: tipoId,
-        titulo,
-        descripcion: desc || null,
-        fecha_hora: fechaHora.toISOString()
-      })
-      .select('id')
-      .single();
-    if(evErr) throw evErr;
-
-    // 3) Si es medicamento, insertar toma
-    if(isMed){
-      const medId   = $('#evMed').value;
-      const dosis   = $('#evDosis').value.trim();
-      const estatus = $('#evEstatus').value;
-      const coments = $('#evComentarios').value.trim();
-      if(!medId){
-        toast('Acontecimiento guardado, pero falta seleccionar el medicamento.', 'info');
-      } else {
-        const { error: tErr } = await sb.from('tomas_medicamentos')
-          .insert({
-            evento_id: evento.id,
-            medicamento_id: medId,
-            dosis_referencia: dosis || null,
-            estatus,
-            comentarios: coments || null
-          });
-        if(tErr){
-          toast('Acontecimiento guardado, pero no se pudo registrar la toma: '+tErr.message, 'info');
-        } else {
-          toast('Acontecimiento y toma registrados', 'success');
-        }
-      }
-    } else {
-      toast('Acontecimiento registrado', 'success');
-    }
-
-    $('#evTitulo').value = '';
-    $('#evDesc').value = '';
-    $('#evDosis').value = '';
-    $('#evComentarios').value = '';
-  }catch(e){
-    toast('Error: '+e.message, 'error');
-  } finally {
-    eventoSubmitting = false;
-    $('#btnSubmitEvento').disabled = false;
-  }
-});
-
-/* ========================================================================
-   REGISTRO EMOCIONAL
-   ======================================================================== */
-$('#btnIrEmocion').addEventListener('click', () => {
-  document.querySelector('[data-tab="registro"]').click();
-  setTimeout(()=> $('#emFecha').focus(), 300);
-});
-
-let emocionSubmitting = false;
-$('#formEmocion').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if(emocionSubmitting) return;
-  emocionSubmitting = true;
-  $('#btnSubmitEmocion').disabled = true;
-
-  const fechaStr = $('#emFecha').value;
-  const horaStr  = $('#emHora').value;
-  if(!fechaStr || !horaStr){ toast('Fecha y hora son obligatorias', 'error'); emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false; return; }
-
-  const cricoso   = $('#emCricoso').value === '' ? null : parseInt($('#emCricoso').value, 10);
-  const drogado   = $('#emDrogado').value === '' ? null : parseInt($('#emDrogado').value, 10);
-  const emocional = $('#emEmocional').value === '' ? null : parseInt($('#emEmocional').value, 10);
-  const emocionId = $('#emEmocion').value ? parseInt($('#emEmocion').value, 10) : null;
-  const obs       = $('#emObs').value.trim();
-
-  for(const [nom, val] of [['cricoso',cricoso],['drogado',drogado],['emocional',emocional]]){
-    if(val !== null && (val < 0 || val > 10)){
-      toast(`Intensidad ${nom} fuera de rango (0-10)`, 'error');
-      emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false;
-      return;
-    }
-  }
-  if(cricoso===null && drogado===null && emocional===null && emocionId===null){
-    toast('Registra al menos una intensidad o emoción', 'error');
-    emocionSubmitting=false; $('#btnSubmitEmocion').disabled=false;
-    return;
-  }
-
-  const [y,m,d] = fechaStr.split('-').map(Number);
-  const [h,mi]  = horaStr.split(':').map(Number);
-  const fechaHora = new Date(y, m-1, d, h, mi, 0, 0);
-
-  try{
-    const { data: diaId, error: dErr } = await sb.rpc('obtener_o_crear_dia', {
-      p_usuario_id: State.user.id,
-      p_fecha: fechaStr
-    });
-    if(dErr) throw dErr;
-
-    const { error } = await sb.from('registros_emocionales')
-      .insert({
-        dia_id: diaId,
-        fecha_hora: fechaHora.toISOString(),
-        intensidad_cricoso: cricoso,
-        intensidad_drogado: drogado,
-        intensidad_emocional: emocional,
-        emocion_id: emocionId,
-        observaciones: obs || null
-      });
-    if(error) throw error;
-
-    toast('Medición registrada', 'success');
-    $('#emCricoso').value = '';
-    $('#emDrogado').value = '';
-    $('#emEmocional').value = '';
-    $('#emEmocion').value = '';
-    $('#emObs').value = '';
-  }catch(e){
-    toast('Error: '+e.message, 'error');
-  } finally {
-    emocionSubmitting = false;
-    $('#btnSubmitEmocion').disabled = false;
-  }
-});
   /* ========================================================================
    ESTADÍSTICAS
    ======================================================================== */
@@ -1611,7 +1340,12 @@ const chartDefaults = {
   }
 };
 
-/* Gráfica de mediciones cronológicas individuales, coloreadas por emoción */
+function emotionColorFor(emocionId, fallback){
+  if(!emocionId) return fallback;
+  const emo = State.emociones.find(e => e.id === emocionId);
+  return emo ? emo.color_hex : fallback;
+}
+
 function renderChartIntensidades(regs){
   destroyChart('intensidades');
   const ctx = $('#chartIntensidades').getContext('2d');
@@ -1632,14 +1366,7 @@ function renderChartIntensidades(regs){
     return `${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   });
 
-  // Color por emoción (neutral si no hay)
-  const pointColors = sorted.map(r => {
-    if(r.emocion_id){
-      const emo = State.emociones.find(e => e.id === r.emocion_id);
-      return emo ? emo.color_hex : '#8aa0b8';
-    }
-    return '#8aa0b8';
-  });
+  const pointColors = sorted.map(r => emotionColorFor(r.emocion_id, '#8aa0b8'));
 
   const makeDataset = (key, label, lineColor) => ({
     label,
@@ -1652,8 +1379,16 @@ function renderChartIntensidades(regs){
     pointHoverRadius: 9,
     tension: 0.15,
     spanGaps: false,
-    borderWidth: 1.5,
-    _columnKey: key
+    borderWidth: 2.5,
+    _columnKey: key,
+    _baseColor: lineColor,
+    segment: {
+      borderColor: sCtx => {
+        const idx = sCtx.p0DataIndex;
+        const r = sorted[idx];
+        return emotionColorFor(r.emocion_id, lineColor);
+      }
+    }
   });
 
   State.charts.intensidades = new Chart(ctx, {
@@ -1705,7 +1440,7 @@ function renderChartIntensidades(regs){
             generateLabels: (chart) => {
               const base = Chart.defaults.plugins.legend.labels.generateLabels(chart);
               base.push({
-                text: '● Color del punto = emoción registrada',
+                text: '● Color de punto/segmento = emoción registrada',
                 fillStyle: '#8aa0b8',
                 font: { style: 'italic', size: 10 }
               });
@@ -1805,7 +1540,6 @@ async function renderChartMeds(evs){
   }
 }
 
-/* Distribución horaria de episodios de pánico */
 function renderChartHorarioPanico(panicos){
   destroyChart('horarioPanico');
   const ctx = $('#chartHorarioPanico').getContext('2d');
