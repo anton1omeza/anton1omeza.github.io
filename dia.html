@@ -44,7 +44,6 @@ body{
 }
 .mono{font-family:'JetBrains Mono', ui-monospace, monospace}
 
-/* ===== Header ===== */
 .app-header{
   background:var(--surface);
   border-bottom:1px solid var(--border);
@@ -81,10 +80,8 @@ body{
 .btn-icon:hover{background:var(--turquoise-soft);color:var(--turquoise);border-color:var(--turquoise)}
 .btn-icon svg{width:16px;height:16px}
 
-/* ===== Layout ===== */
 .container-main{max-width:980px;margin:0 auto;padding:16px}
 
-/* ===== Card ===== */
 .card-soft{
   background:var(--surface);
   border:1px solid var(--border);
@@ -102,8 +99,7 @@ body{
   letter-spacing:.2em;color:var(--turquoise);text-transform:uppercase;
 }
 
-/* ===== Gráfica ===== */
-.chart-wrap{position:relative;background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;min-height:280px}
+.chart-wrap{position:relative;background:var(--surface-2);border-radius:var(--radius-sm);padding:10px;min-height:280px;overflow:visible}
 .chart-wrap canvas{max-height:320px;width:100%!important;cursor:crosshair}
 .chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.8rem;color:var(--text-soft)}
 .chart-legend .leg{display:flex;align-items:center;gap:6px}
@@ -114,7 +110,6 @@ body{
   pointer-events:none;
 }
 
-/* ===== Resumen del día ===== */
 .day-summary{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -144,7 +139,6 @@ body{
 .summary-item .s-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em}
 .summary-item .s-value{font-size:1.3rem;font-weight:700;color:var(--text);line-height:1}
 
-/* ===== Acciones ===== */
 .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .action-btn{
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
@@ -165,7 +159,6 @@ body{
 .action-btn .a-text strong{display:block;font-size:.92rem;font-weight:600;margin-bottom:2px}
 .action-btn .a-text span{font-size:.78rem;color:var(--text-muted)}
 
-/* ===== Historial ===== */
 .timeline{position:relative;padding-left:28px}
 .timeline::before{
   content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
@@ -214,7 +207,6 @@ body{
 .tl-actions svg{width:14px;height:14px}
 .tl-empty{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:.88rem}
 
-/* ===== Notas ===== */
 .notes-area{
   width:100%;min-height:110px;resize:vertical;
   background:var(--surface-2);border:1px solid var(--border);
@@ -228,7 +220,6 @@ body{
 .notes-status.err{color:var(--red)}
 .notes-status.saving{color:var(--text-muted)}
 
-/* ===== Modales ===== */
 .modal-content{border:none;border-radius:var(--radius);box-shadow:var(--shadow-lg)}
 .modal-header{border-bottom:1px solid var(--border-soft);padding:14px 18px}
 .modal-body{padding:18px}
@@ -243,7 +234,6 @@ body{
   box-shadow:0 0 0 3px rgba(43,184,171,.12);
 }
 
-/* ===== Sliders de intensidad ===== */
 .intensity-row{
   display:grid;
   grid-template-columns: 90px 1fr 36px 32px;
@@ -280,33 +270,72 @@ body{
 .btn-reset:hover{background:var(--red-soft);color:var(--red);border-color:var(--red)}
 .slider-hint{font-size:.72rem;color:var(--text-muted);margin:-2px 0 10px 2px}
 
-.med-section{background:var(--orange-soft);border:1px dashed var(--orange);border-radius:var(--radius-sm);padding:12px;margin-top:10px;display:none}
-.med-section.show{display:block}
-.med-section .med-title{font-size:.75rem;font-weight:600;color:var(--orange);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
-
-.btn-turq{background:var(--turquoise);color:#fff;border:none;font-weight:600;padding:9px 18px;border-radius:var(--radius-sm);transition:all .15s}
-.btn-turq:hover{background:#26a599;color:#fff}
-.btn-turq:disabled{opacity:.6;cursor:not-allowed}
-.btn-ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border);padding:9px 16px;border-radius:var(--radius-sm)}
-.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
-
-/* ===== Toasts ===== */
-.toast-wrap{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;max-width:360px}
-.toast-msg{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:10px 14px;box-shadow:var(--shadow-md);font-size:.88rem;
-  animation:toastIn .25s ease;border-left:3px solid var(--turquoise);
+/* ===== Tarjetas de medicamentos en formulario de evento ===== */
+.med-capture-section{
+  background:var(--orange-soft);
+  border:1px solid var(--orange);
+  border-radius:var(--radius-sm);
+  padding:14px;
+  margin-top:12px;
 }
-.toast-msg.err{border-left-color:var(--red)}
-.toast-msg.warn{border-left-color:var(--orange)}
-@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
-
-.loading-block{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--text-muted);gap:8px;font-size:.88rem}
-.spinner{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--turquoise);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--text-soft)}
-.auth-gate .gate-card{background:var(--surface);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow-md);max-width:400px}
+.med-capture-section .med-capture-title{
+  font-size:.75rem;font-weight:600;color:var(--orange);
+  letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.med-capture-empty{
+  text-align:center;padding:14px;color:var(--text-muted);font-size:.85rem;
+  background:rgba(255,255,255,.5);border-radius:8px;
+}
+.med-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px;
+  margin-bottom:10px;
+  position:relative;
+  transition:all .15s;
+}
+.med-card:hover{border-color:var(--orange);box-shadow:var(--shadow-sm)}
+.med-card-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;
+}
+.med-card-name{
+  font-weight:600;font-size:.92rem;color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.med-card-name .med-emoji{font-size:1.1rem}
+.med-card-remove{
+  background:transparent;border:1px solid var(--border);color:var(--text-muted);
+  width:28px;height:28px;border-radius:6px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:1rem;line-height:1;padding:0;transition:all .15s;
+}
+.med-card-remove:hover{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.med-card-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:6px;
+}
+.med-card-row .form-label{font-size:.72rem;margin-bottom:2px}
+.med-card-row .form-control,
+.med-card-row .form-select{padding:6px 10px;font-size:.85rem}
+.med-card-full{margin-bottom:6px}
+.med-card-full .form-label{font-size:.72rem;margin-bottom:2px}
+.med-card-full .form-control{padding:6px 10px;font-size:.85rem}
+.btn-add-med{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;padding:10px;
+  background:rgba(255,255,255,.6);
+  border:1px dashed var(--orange);
+  border-radius:var(--radius-sm);
+  color:var(--orange);
+  font-size:.85rem;font-weight:600;
+  cursor:pointer;transition:all .15s;
+}
+.btn-add-med:hover{background:var(--surface);border-style:solid}
+.btn-add-med:disabled{opacity:.5;cursor:not-allowed}
 
 /* ===== Mini popup de evento en gráfica ===== */
 .event-popup{
@@ -318,8 +347,9 @@ body{
   padding:12px;
   min-width:200px;
   max-width:260px;
-  z-index:1000;
+  z-index:1500;
   animation:popupIn .2s ease;
+  pointer-events:auto;
 }
 @keyframes popupIn{
   from{opacity:0;transform:translateY(-5px)}
@@ -346,6 +376,16 @@ body{
   border-left:5px solid transparent;
   border-right:5px solid transparent;
   border-top:5px solid var(--surface);
+}
+.event-popup.flip::before{
+  bottom:auto;top:-6px;
+  border-top:none;
+  border-bottom:6px solid var(--border);
+}
+.event-popup.flip::after{
+  bottom:auto;top:-5px;
+  border-top:none;
+  border-bottom:5px solid var(--surface);
 }
 .event-popup .ep-header{
   display:flex;
@@ -395,6 +435,29 @@ body{
   width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;
 }
 
+.btn-turq{background:var(--turquoise);color:#fff;border:none;font-weight:600;padding:9px 18px;border-radius:var(--radius-sm);transition:all .15s}
+.btn-turq:hover{background:#26a599;color:#fff}
+.btn-turq:disabled{opacity:.6;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text-soft);border:1px solid var(--border);padding:9px 16px;border-radius:var(--radius-sm)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+
+.toast-wrap{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.toast-msg{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px 14px;box-shadow:var(--shadow-md);font-size:.88rem;
+  animation:toastIn .25s ease;border-left:3px solid var(--turquoise);
+}
+.toast-msg.err{border-left-color:var(--red)}
+.toast-msg.warn{border-left-color:var(--orange)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+.loading-block{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--text-muted);gap:8px;font-size:.88rem}
+.spinner{width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--turquoise);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.auth-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--text-soft)}
+.auth-gate .gate-card{background:var(--surface);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow-md);max-width:400px}
+
 @media (max-width:600px){
   .container-main{padding:12px}
   .card-soft{padding:14px}
@@ -404,6 +467,7 @@ body{
   .intensity-row .lbl{grid-column:1/-1;margin-bottom:2px}
   .day-summary{grid-template-columns:1fr}
   .event-popup{min-width:180px;max-width:220px}
+  .med-card-row{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -447,7 +511,6 @@ body{
 
   <main class="container-main">
 
-    <!-- Gráfica -->
     <section class="card-soft">
       <div class="card-title">
         <span class="kicker">// ELECTROCARDIOGRAMA</span>
@@ -456,7 +519,6 @@ body{
       <div class="chart-wrap" id="chartWrap">
         <canvas id="mainChart"></canvas>
         <div class="chart-empty" id="chartEmpty" style="display:none">Sin mediciones registradas en este día</div>
-        <!-- Mini popup de evento -->
         <div class="event-popup" id="eventPopup" style="display:none"></div>
       </div>
       <div class="chart-legend">
@@ -486,7 +548,6 @@ body{
       </div>
     </section>
 
-    <!-- Acciones -->
     <div class="action-row">
       <button class="action-btn medicion" id="btnNuevaMedicion">
         <div class="a-icon">
@@ -508,7 +569,6 @@ body{
       </button>
     </div>
 
-    <!-- Historial -->
     <section class="card-soft">
       <div class="card-title">
         <span class="kicker">// HISTORIAL</span>
@@ -519,7 +579,6 @@ body{
       </div>
     </section>
 
-    <!-- Notas -->
     <section class="card-soft">
       <div class="card-title">
         <span class="kicker">// NOTAS</span>
@@ -642,43 +701,49 @@ body{
             <label class="form-label">Hora</label>
             <input type="time" class="form-control" id="evHora" required>
           </div>
-          <div class="mb-3">
+          <div class="mb-3" id="evTituloWrap">
             <label class="form-label">Título</label>
             <input type="text" class="form-control" id="evTitulo" maxlength="255" required>
           </div>
-          <div class="mb-2">
+          <div class="mb-2" id="evDescWrap">
             <label class="form-label">Descripción (opcional)</label>
             <textarea class="form-control" id="evDesc" rows="2" maxlength="1000"></textarea>
           </div>
 
-          <div class="med-section" id="medSection">
-            <div class="med-title">💊 Medicamento asociado</div>
-            <div class="mb-2">
-              <label class="form-label">Medicamento</label>
-              <select class="form-select" id="evMed"></select>
-            </div>
-            <div class="mb-2">
-              <label class="form-label">Dosis</label>
-              <input type="text" class="form-control" id="evDosis" maxlength="100" placeholder="Ej: 50mg">
-            </div>
-            <div class="mb-2">
-              <label class="form-label">Estado de la toma</label>
-              <select class="form-select" id="evEstatus">
-                <option value="normal">Normal</option>
-                <option value="variacion">Variación</option>
-                <option value="pendiente">Pendiente</option>
-              </select>
-            </div>
-            <div>
-              <label class="form-label">Comentarios (opcional)</label>
-              <input type="text" class="form-control" id="evComentarios" maxlength="500">
-            </div>
+          <!-- Sección dinámica de medicamentos (se muestra cuando el tipo es medicamento) -->
+          <div class="med-capture-section" id="medCaptureSection" style="display:none">
+            <div class="med-capture-title">💊 Medicamentos incluidos en esta toma</div>
+            <div id="medCardsContainer"></div>
+            <button type="button" class="btn-add-med" id="btnAddMed">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              Agregar medicamento
+            </button>
           </div>
         </form>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
         <button type="button" class="btn btn-turq" id="btnSaveEvento">Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal agregar medicamento (selector) -->
+<div class="modal fade" id="modalAddMed" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Agregar medicamento</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Selecciona un medicamento</label>
+        <select class="form-select" id="addMedSelect"></select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-turq" id="btnConfirmAddMed">Agregar</button>
       </div>
     </div>
   </div>
@@ -713,12 +778,9 @@ body{
 
 /* ========================================================================
    CONFIGURACIÓN SUPABASE
-   AVISO: reemplaza SUPABASE_URL y SUPABASE_ANON_KEY por los valores reales
-   de tu proyecto Supabase (los mismos que usas en index.html).
-   Usa SIEMPRE la publishable key (anon), NUNCA service_role.
    ======================================================================== */
-const SUPABASE_URL      = 'https://zwnolhjvzmlwpdnmtdhj.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_djBvQF6rBsDcURvMoWoWvA_Drn15lLW';
+const SUPABASE_URL      = 'https://TU_PROYECTO.supabase.co';
+const SUPABASE_ANON_KEY = 'TU_ANON_KEY';
 
 if (SUPABASE_URL.includes('TU_PROYECTO') || SUPABASE_ANON_KEY.includes('TU_ANON')) {
   console.warn('Configura SUPABASE_URL y SUPABASE_ANON_KEY con los valores de tu proyecto.');
@@ -746,8 +808,13 @@ const State = {
   savingMedicion: false,
   savingEvento: false,
   medicionDraft: { cricoso: null, drogado: null, emocional: null },
-  // Popup de evento activo
-  activePopupEventoId: null
+  activePopupEventoId: null,
+  // Estado del formulario de captura de medicamentos
+  medCapture: {
+    includedIds: [],    // IDs de medicamentos incluidos actualmente
+    excludedIds: [],    // IDs de medicamentos excluidos (disponibles para re-agregar)
+    drafts: {}          // { [medId]: { dosis, estatus, comentarios } }
+  }
 };
 
 /* ========================================================================
@@ -870,9 +937,6 @@ function showAuthGate(msg, showLink){
   $('#authGateLink').style.display = showLink ? 'inline-block' : 'none';
 }
 
-/* ========================================================================
-   PARÁMETROS DE URL
-   ======================================================================== */
 function readFechaParam(){
   const params = new URLSearchParams(window.location.search);
   const f = params.get('fecha');
@@ -934,19 +998,19 @@ async function init(){
   });
 
   $('#evTipo').addEventListener('change', onTipoEventoChange);
+  $('#btnAddMed').addEventListener('click', openAddMedModal);
+  $('#btnConfirmAddMed').addEventListener('click', confirmAddMed);
 
-  // Cerrar popup al hacer clic fuera
+  // Cerrar popup al hacer clic fuera (con excepción del canvas y el popup mismo)
   document.addEventListener('click', (e) => {
     const popup = $('#eventPopup');
     if(popup.style.display === 'none') return;
     if(popup.contains(e.target)) return;
-    // Si el clic fue sobre el canvas, el handler de la gráfica se encargará
     const canvas = $('#mainChart');
     if(canvas && canvas.contains(e.target)) return;
     hideEventPopup();
-  });
+  }, true);
 
-  // Cerrar popup al hacer scroll
   window.addEventListener('scroll', hideEventPopup, { passive: true });
 
   sb.auth.onAuthStateChange((event) => {
@@ -999,23 +1063,11 @@ async function loadMedicamentos(){
       .order('nombre');
     if(error) throw error;
     State.medicamentos = data || [];
-    const sel = $('#evMed');
-    if(State.medicamentos.length===0){
-      sel.innerHTML = '<option value="">— Sin medicamentos registrados —</option>';
-    } else {
-      sel.innerHTML = '<option value="">— Selecciona un medicamento —</option>' +
-        State.medicamentos.map(m =>
-          `<option value="${m.id}">${esc(m.nombre)}${m.dosis_referencia?' · '+esc(m.dosis_referencia):''}</option>`
-        ).join('');
-    }
   }catch(e){
     toast('Error al cargar medicamentos: '+e.message, 'err');
   }
 }
 
-/* ========================================================================
-   DÍA (obtener o crear)
-   ======================================================================== */
 async function loadDia(){
   try{
     const { data: diaId, error } = await sb.rpc('obtener_o_crear_dia', {
@@ -1036,9 +1088,6 @@ async function loadDia(){
   }
 }
 
-/* ========================================================================
-   REGISTROS Y EVENTOS
-   ======================================================================== */
 async function loadRegistrosYEventos(){
   try{
     const [regRes, evRes] = await Promise.all([
@@ -1070,9 +1119,6 @@ async function loadRegistrosYEventos(){
   }
 }
 
-/* ========================================================================
-   RESUMEN DEL DÍA
-   ======================================================================== */
 function updateDaySummary(){
   $('#summaryMediciones').textContent = State.registros.length;
   $('#summaryEventos').textContent = State.eventos.length;
@@ -1127,18 +1173,186 @@ function getSliderValue(key){
 }
 
 /* ========================================================================
-   TIPO DE EVENTO -> mostrar sección medicamento
+   TIPO DE EVENTO -> mostrar sección de medicamentos
    ======================================================================== */
 function onTipoEventoChange(){
   const tipoId = parseInt($('#evTipo').value, 10);
   const tipo = State.tiposEvento.find(t => t.id === tipoId);
   const isMed = tipo && /medicamento/i.test(tipo.descripcion || '');
-  $('#medSection').classList.toggle('show', !!isMed);
+
+  if(isMed){
+    // Ocultar título y descripción (se usan valores por defecto)
+    $('#evTituloWrap').style.display = 'none';
+    $('#evDescWrap').style.display = 'none';
+    $('#evTitulo').value = 'Toma de dosis';
+    $('#evDesc').value = '';
+    $('#medCaptureSection').style.display = 'block';
+    // Inicializar captura con todos los medicamentos activos
+    resetMedCapture();
+  } else {
+    $('#evTituloWrap').style.display = 'block';
+    $('#evDescWrap').style.display = 'block';
+    $('#medCaptureSection').style.display = 'none';
+    // Limpiar estado de captura
+    State.medCapture = { includedIds: [], excludedIds: [], drafts: {} };
+  }
 }
 
 function esTipoMedicamento(tipoId){
   const tipo = State.tiposEvento.find(t => t.id === tipoId);
   return !!(tipo && /medicamento/i.test(tipo.descripcion || ''));
+}
+
+/* ========================================================================
+   CAPTURA DE MEDICAMENTOS (nuevo formulario dinámico)
+   ======================================================================== */
+function resetMedCapture(){
+  State.medCapture.includedIds = State.medicamentos.map(m => m.id);
+  State.medCapture.excludedIds = [];
+  State.medCapture.drafts = {};
+  // Precargar dosis de referencia para cada medicamento
+  State.medicamentos.forEach(m => {
+    State.medCapture.drafts[m.id] = {
+      dosis: m.dosis_referencia || '',
+      estatus: 'normal',
+      comentarios: ''
+    };
+  });
+  renderMedCards();
+}
+
+function renderMedCards(){
+  const container = $('#medCardsContainer');
+  const included = State.medCapture.includedIds;
+
+  if(included.length === 0){
+    container.innerHTML = `
+      <div class="med-capture-empty">
+        No hay medicamentos incluidos. Pulsa "Agregar medicamento" para incluir uno.
+      </div>`;
+  } else {
+    container.innerHTML = included.map(medId => {
+      const med = State.medicamentos.find(m => m.id === medId);
+      if(!med) return '';
+      const draft = State.medCapture.drafts[medId] || { dosis:'', estatus:'normal', comentarios:'' };
+      return `
+        <div class="med-card" data-med-id="${esc(med.id)}">
+          <div class="med-card-header">
+            <div class="med-card-name">
+              <span class="med-emoji">💊</span>
+              ${esc(med.nombre)}
+            </div>
+            <button type="button" class="med-card-remove" data-remove-med="${esc(med.id)}" title="Excluir de esta captura">×</button>
+          </div>
+          <div class="med-card-row">
+            <div>
+              <label class="form-label">Dosis</label>
+              <input type="text" class="form-control med-dosis" data-med-id="${esc(med.id)}" value="${esc(draft.dosis)}" maxlength="100" placeholder="Ej: 50mg">
+            </div>
+            <div>
+              <label class="form-label">Estado</label>
+              <select class="form-select med-estatus" data-med-id="${esc(med.id)}">
+                <option value="normal" ${draft.estatus==='normal'?'selected':''}>Normal</option>
+                <option value="variacion" ${draft.estatus==='variacion'?'selected':''}>Variación</option>
+                <option value="pendiente" ${draft.estatus==='pendiente'?'selected':''}>Pendiente</option>
+              </select>
+            </div>
+          </div>
+          <div class="med-card-full">
+            <label class="form-label">Comentarios (opcional)</label>
+            <input type="text" class="form-control med-comentarios" data-med-id="${esc(med.id)}" value="${esc(draft.comentarios)}" maxlength="500">
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Listeners de inputs
+    $$('.med-dosis', container).forEach(inp => {
+      inp.addEventListener('input', () => {
+        const id = inp.dataset.medId;
+        if(!State.medCapture.drafts[id]) State.medCapture.drafts[id] = { dosis:'', estatus:'normal', comentarios:'' };
+        State.medCapture.drafts[id].dosis = inp.value;
+      });
+    });
+    $$('.med-estatus', container).forEach(sel => {
+      sel.addEventListener('change', () => {
+        const id = sel.dataset.medId;
+        if(!State.medCapture.drafts[id]) State.medCapture.drafts[id] = { dosis:'', estatus:'normal', comentarios:'' };
+        State.medCapture.drafts[id].estatus = sel.value;
+      });
+    });
+    $$('.med-comentarios', container).forEach(inp => {
+      inp.addEventListener('input', () => {
+        const id = inp.dataset.medId;
+        if(!State.medCapture.drafts[id]) State.medCapture.drafts[id] = { dosis:'', estatus:'normal', comentarios:'' };
+        State.medCapture.drafts[id].comentarios = inp.value;
+      });
+    });
+    $$('.med-card-remove', container).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.removeMed;
+        removeMedFromCapture(id);
+      });
+    });
+  }
+
+  // Actualizar estado del botón "Agregar"
+  const btnAdd = $('#btnAddMed');
+  if(State.medCapture.excludedIds.length === 0){
+    btnAdd.disabled = true;
+    btnAdd.title = 'Todos los medicamentos están incluidos';
+  } else {
+    btnAdd.disabled = false;
+    btnAdd.title = '';
+  }
+}
+
+function removeMedFromCapture(medId){
+  const idx = State.medCapture.includedIds.indexOf(medId);
+  if(idx === -1) return;
+  State.medCapture.includedIds.splice(idx, 1);
+  State.medCapture.excludedIds.push(medId);
+  renderMedCards();
+}
+
+const modalAddMed = new bootstrap.Modal($('#modalAddMed'));
+
+function openAddMedModal(){
+  if(State.medCapture.excludedIds.length === 0){
+    toast('Todos los medicamentos ya están incluidos', 'warn');
+    return;
+  }
+  const sel = $('#addMedSelect');
+  sel.innerHTML = State.medCapture.excludedIds.map(id => {
+    const med = State.medicamentos.find(m => m.id === id);
+    if(!med) return '';
+    return `<option value="${esc(med.id)}">${esc(med.nombre)}</option>`;
+  }).join('');
+  modalAddMed.show();
+}
+
+function confirmAddMed(){
+  const sel = $('#addMedSelect');
+  const medId = sel.value;
+  if(!medId) return;
+
+  // Remover de excluidos
+  const idx = State.medCapture.excludedIds.indexOf(medId);
+  if(idx !== -1) State.medCapture.excludedIds.splice(idx, 1);
+
+  // Agregar a incluidos
+  State.medCapture.includedIds.push(medId);
+
+  // Restaurar dosis de referencia
+  const med = State.medicamentos.find(m => m.id === medId);
+  State.medCapture.drafts[medId] = {
+    dosis: med?.dosis_referencia || '',
+    estatus: 'normal',
+    comentarios: ''
+  };
+
+  modalAddMed.hide();
+  renderMedCards();
 }
 
 /* ========================================================================
@@ -1213,7 +1427,7 @@ function buildChartConfig(puntos, eventos){
       xValue: mins,
       yValue: yVal,
       content: icono,
-      font: { size: 20 },
+      font: { size: 22 },
       callout: { display: false },
       _eventoId: ev.id
     };
@@ -1345,6 +1559,9 @@ function buildChartConfig(puntos, eventos){
         }
       },
       onClick: (evt, elements, chart) => {
+        // Prevenir que el click se propague al listener global
+        if(evt.native) evt.native.stopPropagation();
+
         // Prioridad 1: elementos (puntos de datos)
         if(elements && elements.length>0){
           const el = elements[0];
@@ -1352,8 +1569,8 @@ function buildChartConfig(puntos, eventos){
           const point = ds.data[el.index];
           if(point && point.raw && point.raw.y != null){
             const reg = point.raw.raw || point.raw;
+            hideEventPopup();
             openMedicionDetail(reg);
-            // Highlight en historial
             highlightTimelineItem('medicion', reg.id);
             return;
           }
@@ -1375,23 +1592,47 @@ function buildChartConfig(puntos, eventos){
 }
 
 /* ========================================================================
-   DETECCIÓN DE EVENTOS EN LA GRÁFICA
+   DETECCIÓN DE EVENTOS EN LA GRÁFICA (mejorada)
    ======================================================================== */
 function findEventoAtPixel(chart, evt){
   const annotations = chart.options.plugins.annotation.annotations;
   if(!annotations) return null;
 
-  const rect = chart.canvas.getBoundingClientRect();
-  const clickX = (evt.x !== undefined) ? evt.x : (evt.clientX - rect.left);
-  const clickY = (evt.y !== undefined) ? evt.y : (evt.clientY - rect.top);
+  const canvas = chart.canvas;
+  const rect = canvas.getBoundingClientRect();
 
-  const scaleX = chart.canvas.width  / rect.width;
-  const scaleY = chart.canvas.height / rect.height;
-  const px = clickX * scaleX;
-  const py = clickY * scaleY;
+  // Obtener coordenadas del click relativas al canvas
+  let clientX, clientY;
+  if(evt.native){
+    // MouseEvent o TouchEvent nativo
+    if(evt.native.touches && evt.native.touches.length > 0){
+      clientX = evt.native.touches[0].clientX;
+      clientY = evt.native.touches[0].clientY;
+    } else if(evt.native.changedTouches && evt.native.changedTouches.length > 0){
+      clientX = evt.native.changedTouches[0].clientX;
+      clientY = evt.native.changedTouches[0].clientY;
+    } else {
+      clientX = evt.native.clientX;
+      clientY = evt.native.clientY;
+    }
+  } else {
+    clientX = evt.x !== undefined ? evt.x + rect.left : (evt.clientX || 0);
+    clientY = evt.y !== undefined ? evt.y + rect.top  : (evt.clientY || 0);
+  }
+
+  const relX = clientX - rect.left;
+  const relY = clientY - rect.top;
+
+  // Escala para convertir a píxeles del canvas (considerando devicePixelRatio)
+  const scaleX = canvas.width  / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const px = relX * scaleX;
+  const py = relY * scaleY;
 
   let bestId = null;
-  let bestDist = 30 * Math.max(scaleX, scaleY);
+  // Umbral más generoso para móviles (40px en píxeles del canvas)
+  const baseThreshold = 40;
+  let bestDist = baseThreshold * Math.max(scaleX, scaleY);
 
   for(const key in annotations){
     const a = annotations[key];
@@ -1412,7 +1653,7 @@ function findEventoAtPixel(chart, evt){
 }
 
 /* ========================================================================
-   MINI POPUP DE EVENTO EN GRÁFICA
+   MINI POPUP DE EVENTO EN GRÁFICA (corregido)
    ======================================================================== */
 function showEventPopup(ev, chart, evt){
   const popup = $('#eventPopup');
@@ -1436,26 +1677,57 @@ function showEventPopup(ev, chart, evt){
     </button>
   `;
 
-  // Posicionar el popup cerca del emoji
-  const rect = chart.canvas.getBoundingClientRect();
+  // Calcular posición del emoji en píxeles del canvas
+  const canvas = chart.canvas;
+  const rect = canvas.getBoundingClientRect();
   const wrapRect = wrap.getBoundingClientRect();
-  const clickX = (evt.x !== undefined) ? evt.x : (evt.clientX - rect.left);
-  const clickY = (evt.y !== undefined) ? evt.y : (evt.clientY - rect.top);
 
-  // Calcular posición relativa al wrap
-  const offsetX = rect.left - wrapRect.left;
-  const offsetY = rect.top  - wrapRect.top;
+  // Encontrar la anotación de este evento para obtener su posición Y
+  const annotations = chart.options.plugins.annotation.annotations;
+  let annotationKey = null;
+  for(const key in annotations){
+    if(annotations[key]._eventoId === ev.id && annotations[key].type === 'label'){
+      annotationKey = key;
+      break;
+    }
+  }
 
+  let anchorX, anchorY;
+  if(annotationKey){
+    const a = annotations[annotationKey];
+    const xPix = chart.scales.x.getPixelForValue(a.xValue);
+    const yPix = chart.scales.y.getPixelForValue(a.yValue);
+    // Convertir a coordenadas relativas al wrap
+    const scaleX = rect.width / canvas.width;
+    const scaleY = rect.height / canvas.height;
+    anchorX = (rect.left - wrapRect.left) + xPix * scaleX;
+    anchorY = (rect.top  - wrapRect.top)  + yPix * scaleY;
+  } else {
+    // Fallback: usar coordenadas del click
+    const clientX = evt.native?.clientX ?? (evt.x + rect.left);
+    const clientY = evt.native?.clientY ?? (evt.y + rect.top);
+    anchorX = clientX - wrapRect.left;
+    anchorY = clientY - wrapRect.top;
+  }
+
+  // Mostrar temporalmente para medir
   popup.style.display = 'block';
+  popup.classList.remove('flip');
   const popupRect = popup.getBoundingClientRect();
-  let left = offsetX + clickX - popupRect.width/2;
-  let top  = offsetY + clickY - popupRect.height - 14;
+
+  let left = anchorX - popupRect.width/2;
+  let top  = anchorY - popupRect.height - 14;
 
   // Ajustes para no salirse del wrap
   const maxLeft = wrapRect.width - popupRect.width - 8;
   if(left < 8) left = 8;
   if(left > maxLeft) left = maxLeft;
-  if(top < 8) top = offsetY + clickY + 14; // mostrar abajo si no cabe arriba
+
+  // Si no cabe arriba, mostrar abajo
+  if(top < 8){
+    top = anchorY + 14;
+    popup.classList.add('flip');
+  }
 
   popup.style.left = left + 'px';
   popup.style.top  = top + 'px';
@@ -1472,6 +1744,11 @@ function showEventPopup(ev, chart, evt){
       highlightTimelineItem('evento', ev.id);
     });
   }
+
+  // Evitar que clicks dentro del popup cierren el popup
+  popup.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
 }
 
 function hideEventPopup(){
@@ -1485,25 +1762,22 @@ function hideEventPopup(){
    HIGHLIGHT EN HISTORIAL
    ======================================================================== */
 function highlightTimelineItem(kind, id){
-  // Quitar highlight previo
   $$('.tl-card.highlight').forEach(el => el.classList.remove('highlight'));
 
   const card = document.querySelector(`.tl-card[data-kind="${kind}"][data-id="${id}"]`);
   if(!card) return;
 
   card.classList.add('highlight');
-  // Scroll suave hasta el elemento
   setTimeout(() => {
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, 100);
-  // Quitar highlight tras 3 segundos
   setTimeout(() => {
     card.classList.remove('highlight');
   }, 3500);
 }
 
 /* ========================================================================
-   MODAL: DETALLE DE MEDICIÓN (mejorado con nombre de emoción)
+   MODAL: DETALLE DE MEDICIÓN
    ======================================================================== */
 function openMedicionDetail(reg){
   const emo = reg.emocion_id ? State.emociones.find(e => e.id === reg.emocion_id) : null;
@@ -1524,10 +1798,8 @@ function openMedicionDetail(reg){
       </div>`;
   };
 
-  // Tercera línea: emoción con su color y la intensidad emocional
   let emocionalLine;
   if(emo){
-    // Hay emoción: mostrar nombre + color + intensidad emocional
     const dot = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${emoColor};margin-right:6px;vertical-align:middle"></span>`;
     emocionalLine = intensityRow(
       dot + esc(emo.nombre),
@@ -1535,7 +1807,6 @@ function openMedicionDetail(reg){
       emoColor
     );
   } else {
-    // Sin emoción: mostrar "Emoción no especificada" con intensidad emocional si existe
     emocionalLine = intensityRow(
       'Emoción no especificada',
       reg.intensidad_emocional,
@@ -1597,7 +1868,7 @@ function openEventoDetail(ev){
     <div class="mono" style="font-size:.75rem;color:var(--text-muted);letter-spacing:.1em;margin-bottom:6px">
       ${esc(formatFechaLarga(State.fecha))}
     </div>
-    <div class="d-flex align-items-center gap-2 mb-2">
+    <div class="d-flex align-items:center;gap:2 mb-2">
       <span style="font-size:1.6rem">${esc(icono)}</span>
       <div>
         <div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em">${esc(tipoDesc)}</div>
@@ -1677,7 +1948,6 @@ function renderTimelineMedicion(r){
     return `<div class="tl-int"><span class="dot" style="background:${color}"></span>${label}: <strong>${val}</strong></div>`;
   };
 
-  // Etiqueta emocional: nombre de emoción si existe, sino "Emocional"
   const emocLabel = emo ? emo.nombre : 'Emocional';
   const emocColor = emoColor || CHART_COLOR_EMOCIONAL_DEFAULT;
 
@@ -1735,9 +2005,6 @@ function renderTimelineEvento(ev){
   `;
 }
 
-/* ========================================================================
-   ACCIONES DEL HISTORIAL
-   ======================================================================== */
 async function handleTimelineAction(act, kind, id){
   if(act === 'edit'){
     if(kind === 'medicion'){
@@ -1857,7 +2124,7 @@ async function deleteMedicion(id){
 }
 
 /* ========================================================================
-   FORMULARIO: NUEVO / EDITAR EVENTO
+   FORMULARIO: NUEVO / EDITAR EVENTO (con captura múltiple de medicamentos)
    ======================================================================== */
 const modalEvento = new bootstrap.Modal($('#modalNuevoEvento'));
 
@@ -1867,10 +2134,6 @@ function openEventoForm(ev){
   $('#evHora').value = horaAhoraLocal();
   $('#evTitulo').value = '';
   $('#evDesc').value = '';
-  $('#evDosis').value = '';
-  $('#evEstatus').value = 'normal';
-  $('#evComentarios').value = '';
-  $('#evMed').value = '';
   if(State.tiposEvento.length>0) $('#evTipo').value = State.tiposEvento[0].id;
   onTipoEventoChange();
 
@@ -1883,15 +2146,30 @@ function openEventoForm(ev){
     $('#evDesc').value = ev.descripcion || '';
     onTipoEventoChange();
 
+    // Si es medicamento, cargar tomas existentes en el estado de captura
     const isMed = esTipoMedicamento(ev.tipo_evento_id);
     if(isMed){
-      const toma = State.tomas.find(t => t.evento_id === ev.id);
-      if(toma){
-        $('#evMed').value = toma.medicamento_id || '';
-        $('#evDosis').value = toma.dosis_referencia || '';
-        $('#evEstatus').value = toma.estatus || 'normal';
-        $('#evComentarios').value = toma.comentarios || '';
-      }
+      const tomasDelEvento = State.tomas.filter(t => t.evento_id === ev.id);
+      // Inicializar con todos los medicamentos
+      resetMedCapture();
+      // Excluir los que no tienen toma registrada
+      const medIdsConToma = tomasDelEvento.map(t => t.medicamento_id);
+      // Excluir los medicamentos que no están en las tomas
+      const aExcluir = State.medicamentos
+        .map(m => m.id)
+        .filter(id => !medIdsConToma.includes(id));
+      aExcluir.forEach(id => removeMedFromCapture(id));
+      // Cargar datos de las tomas existentes
+      tomasDelEvento.forEach(t => {
+        if(State.medCapture.drafts[t.medicamento_id]){
+          State.medCapture.drafts[t.medicamento_id] = {
+            dosis: t.dosis_referencia || '',
+            estatus: t.estatus || 'normal',
+            comentarios: t.comentarios || ''
+          };
+        }
+      });
+      renderMedCards();
     }
   }
   modalEvento.show();
@@ -1908,24 +2186,29 @@ async function saveEvento(){
 
   if(!tipoId){ toast('Selecciona un tipo de evento', 'err'); return; }
   if(!hora){ toast('La hora es obligatoria', 'err'); return; }
-  if(!titulo){ toast('El título es obligatorio', 'err'); return; }
 
   const isMed = esTipoMedicamento(tipoId);
 
+  // Si es medicamento, usar título fijo y validar que haya al menos uno incluido
+  let tituloFinal = titulo;
+  let descFinal = desc;
   if(isMed){
-    const medId = $('#evMed').value;
-    if(!medId){
-      toast('Debes seleccionar un medicamento para este tipo de evento', 'err');
+    tituloFinal = 'Toma de dosis';
+    descFinal = '';
+    if(State.medCapture.includedIds.length === 0){
+      toast('Debes incluir al menos un medicamento', 'err');
       return;
     }
+  } else {
+    if(!tituloFinal){ toast('El título es obligatorio', 'err'); return; }
   }
 
   const payloadEvento = {
     dia_id: State.diaId,
     tipo_evento_id: tipoId,
     fecha_hora: buildDateTimeISO(State.fecha, hora),
-    titulo,
-    descripcion: desc || null
+    titulo: tituloFinal,
+    descripcion: descFinal || null
   };
 
   State.savingEvento = true;
@@ -1950,63 +2233,82 @@ async function saveEvento(){
       eventoId = data.id;
     }
 
+    // Gestionar tomas de medicamentos
     if(isMed){
-      const medId       = $('#evMed').value;
-      const dosis       = $('#evDosis').value.trim();
-      const estatus     = $('#evEstatus').value;
-      const comentarios = $('#evComentarios').value.trim();
+      // Obtener tomas existentes para este evento
+      const tomasExistentes = State.tomas.filter(t => t.evento_id === eventoId);
+      const tomasExistentesMap = {};
+      tomasExistentes.forEach(t => { tomasExistentesMap[t.medicamento_id] = t; });
 
-      const tomaExistente = State.tomas.find(t => t.evento_id === eventoId);
-      const payloadToma = {
-        evento_id: eventoId,
-        medicamento_id: medId,
-        dosis_referencia: dosis || null,
-        estatus,
-        comentarios: comentarios || null
-      };
+      const includedIds = State.medCapture.includedIds;
+      const erroresTomas = [];
 
-      let tomaOk = false;
-      let tomaErr = null;
-      try{
-        if(tomaExistente){
-          const { error } = await sb.from('tomas_medicamentos')
-            .update(payloadToma)
-            .eq('id', tomaExistente.id);
-          if(error) throw error;
-        } else {
-          const { error } = await sb.from('tomas_medicamentos').insert(payloadToma);
-          if(error) throw error;
+      // Insertar o actualizar cada toma incluida
+      for(const medId of includedIds){
+        const draft = State.medCapture.drafts[medId] || { dosis:'', estatus:'normal', comentarios:'' };
+        const payloadToma = {
+          evento_id: eventoId,
+          medicamento_id: medId,
+          dosis_referencia: draft.dosis || null,
+          estatus: draft.estatus,
+          comentarios: draft.comentarios || null
+        };
+
+        try{
+          const existente = tomasExistentesMap[medId];
+          if(existente){
+            const { error } = await sb.from('tomas_medicamentos')
+              .update(payloadToma)
+              .eq('id', existente.id)
+              .eq('evento_id', eventoId);
+            if(error) throw error;
+          } else {
+            const { error } = await sb.from('tomas_medicamentos').insert(payloadToma);
+            if(error) throw error;
+          }
+        }catch(tErr){
+          const med = State.medicamentos.find(m => m.id === medId);
+          erroresTomas.push((med?.nombre || 'Medicamento') + ': ' + (tErr.message || 'error'));
         }
-        tomaOk = true;
-      }catch(tErr){
-        tomaErr = tErr;
       }
 
-      if(!tomaOk){
-        toast('El evento se guardó pero la toma de medicamento no pudo registrarse: ' + (tomaErr?.message || 'error desconocido'), 'err', 6000);
-        await loadRegistrosYEventos();
-        renderChart();
-        renderHistorial();
-        updateDaySummary();
-        State.savingEvento = false;
-        $('#btnSaveEvento').disabled = false;
-        return;
+      // Eliminar tomas de medicamentos excluidos
+      for(const medId of State.medCapture.excludedIds){
+        const existente = tomasExistentesMap[medId];
+        if(existente){
+          try{
+            await sb.from('tomas_medicamentos')
+              .delete()
+              .eq('id', existente.id)
+              .eq('evento_id', eventoId);
+          }catch(e){
+            console.warn('No se pudo eliminar toma excluida:', e);
+          }
+        }
+      }
+
+      // Si hubo errores en algunas tomas, informar pero no considerar fracaso total
+      if(erroresTomas.length > 0){
+        toast('Evento guardado, pero fallaron algunas tomas: ' + erroresTomas.join('; '), 'warn', 7000);
+      } else {
+        toast(editId ? 'Evento actualizado' : 'Evento registrado', 'ok');
       }
     } else {
-      const tomaExistente = State.tomas.find(t => t.evento_id === eventoId);
-      if(tomaExistente){
+      // Si el evento ya NO es de tipo medicamento, eliminar tomas huérfanas
+      const tomasExistentes = State.tomas.filter(t => t.evento_id === eventoId);
+      for(const toma of tomasExistentes){
         try{
           await sb.from('tomas_medicamentos')
             .delete()
-            .eq('id', tomaExistente.id)
+            .eq('id', toma.id)
             .eq('evento_id', eventoId);
         }catch(e){
           console.warn('No se pudo eliminar toma huérfana:', e);
         }
       }
+      toast(editId ? 'Evento actualizado' : 'Evento registrado', 'ok');
     }
 
-    toast(editId ? 'Evento actualizado' : 'Evento registrado', 'ok');
     modalEvento.hide();
     await loadRegistrosYEventos();
     renderChart();
