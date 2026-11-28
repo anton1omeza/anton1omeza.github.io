@@ -1,9 +1,8 @@
-
 {
   "id": "./",
-  "name": "Electrocardiograma Emocional",
-  "short_name": "Electrocardiograma",
-  "description": "Registro y seguimiento personal de mediciones, emociones y eventos.",
+  "name": "Mental ECG",
+  "short_name": "Mental ECG",
+  "description": "Registro y seguimiento personal de estados emocionales, mediciones y acontecimientos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
